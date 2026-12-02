@@ -1,6 +1,5 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { Cormorant_Garamond, Jost } from "next/font/google";
 import {
   BRAND,
   BUILT,
@@ -26,8 +25,8 @@ import {
   WEEK_ONE,
 } from "./strategy";
 
-const serif = Cormorant_Garamond({ subsets: ["latin"], weight: ["500", "600", "700"], style: ["normal", "italic"], variable: "--ot-serif" });
-const sans = Jost({ subsets: ["latin"], weight: ["300", "400", "500", "600"], variable: "--ot-sans" });
+// Fonts load in the browser from Google Fonts, like the root layout does, so the
+// build never has to download them (next/font/google fetches at build time).
 
 export const metadata: Metadata = {
   title: "Growth Strategy for Organized Therapy",
@@ -40,7 +39,7 @@ export const metadata: Metadata = {
 const DOCS = "/resumes/organized-therapy";
 
 const css = `
-.ot{--linen:${BRAND.linen};--cream:${BRAND.cream};--sand:${BRAND.sand};--sage:${BRAND.sage};--sage-deep:${BRAND.sageDeep};--forest:${BRAND.forest};--ink:${BRAND.ink};--clay:${BRAND.clay};--muted:${BRAND.muted};
+.ot{--linen:${BRAND.linen};--cream:${BRAND.cream};--sand:${BRAND.sand};--sage:${BRAND.sage};--sage-deep:${BRAND.sageDeep};--forest:${BRAND.forest};--ink:${BRAND.ink};--clay:${BRAND.clay};--muted:${BRAND.muted};--ot-serif:"Cormorant Garamond";--ot-sans:"Jost";
   background:var(--linen);color:var(--ink);font-family:var(--ot-sans),system-ui,sans-serif;min-height:100vh}
 .ot .ot-serif{font-family:var(--ot-serif),Georgia,serif}
 .ot a{color:inherit}
@@ -75,7 +74,8 @@ function Section({ id, children, dark = false }: { id?: string; children: React.
 
 export default function OrganizedTherapyPage() {
   return (
-    <div className={`ot ${serif.variable} ${sans.variable}`}>
+    <div className="ot">
+      <link rel="stylesheet" href={BRAND.fontsUrl} precedence="default" />
       <style>{css}</style>
 
       <header className="mx-auto flex max-w-5xl items-center justify-between gap-4 px-4 pt-6">
