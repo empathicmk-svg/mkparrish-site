@@ -15,27 +15,27 @@ import Script from "next/script";
 
 export const metadata: Metadata = {
   title: {
-    default: "MK Parrish · Luxury Concierge for Cars, Code, Content & Creative",
+    default: "MK Parrish · Marketer, Writer & Founder",
     template: "%s — MK Parrish",
   },
   description:
-    "The Four C's, one concierge: Mercedes-Benz at Smithtown, websites engineered to convert, content and growth that get finished, and brand and copy people remember.",
+    "Marketer, writer and founder. Content, creative, code and commerce: marketing that sounds like you, words people keep, and the build that sells it.",
   applicationName: "MK Parrish",
   metadataBase: new URL("https://www.mkparrish.com"),
   openGraph: {
-    title: "MK Parrish · Luxury Concierge for Cars, Code, Content & Creative",
+    title: "MK Parrish · Marketer, Writer & Founder",
     description:
-      "The Four C's, one concierge: Mercedes-Benz at Smithtown, websites engineered to convert, content and growth that get finished, and brand and copy people remember.",
+      "Marketer, writer and founder. Content, creative, code and commerce: marketing that sounds like you, words people keep, and the build that sells it.",
     url: "https://www.mkparrish.com",
     siteName: "MK Parrish",
     type: "website",
-    images: [{ url: "/og/default.png", width: 1200, height: 630, alt: "MK Parrish, Luxury Concierge" }],
+    images: [{ url: "/og/default.png", width: 1200, height: 630, alt: "MK Parrish, marketer, writer and founder" }],
   },
   twitter: {
     card: "summary_large_image",
-    title: "MK Parrish · Luxury Concierge for Cars, Code, Content & Creative",
+    title: "MK Parrish · Marketer, Writer & Founder",
     description:
-      "The Four C's, one concierge: Mercedes-Benz at Smithtown, websites engineered to convert, content and growth that get finished, and brand and copy people remember.",
+      "Marketer, writer and founder. Content, creative, code and commerce: marketing that sounds like you, words people keep, and the build that sells it.",
     images: ["/og/default.png"],
   },
   appleWebApp: {

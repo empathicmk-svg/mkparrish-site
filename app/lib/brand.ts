@@ -6,15 +6,16 @@
 
 export const BRAND = {
   name: "MK Parrish",
-  title: "MK Parrish · Luxury Concierge",
+  title: "MK Parrish · Marketer, Writer, Founder",
   /** The Four C's, in the order they're always said. */
-  line: "Cars. Code. Content. Creative.",
-  promise: "One concierge for the car, the code, the content and the creative.",
-  short: "The Four C's, one concierge.",
+  line: "Content. Creative. Code. Commerce.",
+  promise: "Marketing that sounds like you, words people keep, and the build that sells it.",
+  short: "Four C's. One founder.",
+  roles: "Marketer · Writer · Founder",
   location: "Long Island, NY",
 } as const;
 
-export type LaneId = "cars" | "code" | "content" | "creative";
+export type LaneId = "content" | "creative" | "code" | "commerce";
 
 export const FOUR_CS: {
   id: LaneId;
@@ -26,28 +27,10 @@ export const FOUR_CS: {
   cta: string;
 }[] = [
   {
-    id: "cars",
-    word: "Cars",
-    tagline: "Mercedes-Benz, handled with a straight answer.",
-    text: "New, lease or trade-in at Mercedes-Benz of Smithtown. Test drive any day, with the numbers explained before you sign anything.",
-    points: ["Test drives, any day", "Trade-in values explained", "Straight answers on payments"],
-    href: "/test-drive",
-    cta: "Reserve a test drive",
-  },
-  {
-    id: "code",
-    word: "Code",
-    tagline: "Websites engineered to convert.",
-    text: "Strategy, copy, design and code in one engagement. Fast, mobile-first, interactive, and yours to keep.",
-    points: ["Custom builds from $6,000", "Launch in 3–4 weeks", "Hosting and upkeep from $300/mo"],
-    href: "/studio",
-    cta: "Start your build",
-  },
-  {
     id: "content",
     word: "Content",
-    tagline: "Reels, posts and growth that get finished.",
-    text: "Short-form video, social and full-funnel marketing, run as one motion by the person who built the pages.",
+    tagline: "Marketing that gets finished.",
+    text: "Short-form video, social and full-funnel marketing, run as one motion by the person who wrote the strategy.",
     points: ["Social from $2,000/mo", "Outbound from $2,500/mo", "Full-funnel growth from $6,500/mo"],
     href: "/growth",
     cta: "Grow your audience",
@@ -61,12 +44,30 @@ export const FOUR_CS: {
     href: "/brand",
     cta: "Sharpen your brand",
   },
+  {
+    id: "code",
+    word: "Code",
+    tagline: "Websites engineered to convert.",
+    text: "Strategy, copy, design and code in one engagement. Fast, mobile-first, interactive, and yours to keep.",
+    points: ["Custom builds from $6,000", "Launch in 3–4 weeks", "Hosting and upkeep from $300/mo"],
+    href: "/studio",
+    cta: "Start your build",
+  },
+  {
+    id: "commerce",
+    word: "Commerce",
+    tagline: "Books, products and the business behind them.",
+    text: "The founder side: my books, journals and digital products, written, built and sold on my own storefront. I run what I recommend.",
+    points: ["Books and journals", "Digital playbooks and downloads", "Written, built and sold in-house"],
+    href: "/shop",
+    cta: "Visit the shop",
+  },
 ];
 
 /** Short, consistent calls to action. Use these words, not variations. */
 export const CTA = {
-  concierge: "Book your concierge call",
-  testDrive: "Reserve a test drive",
+  concierge: "Book a call with MK",
+  shop: "Visit the shop",
   build: "Start your build",
   audit: "Get the $97 audit",
   callText: "Call or text MK",
@@ -76,10 +77,10 @@ export const CTA = {
 
 /** Rotating promotions: one line each, with where they go. */
 export const PROMOS: { label: string; text: string; href: string; cta: string }[] = [
-  { label: "Cars", text: "Test drives any day at Mercedes-Benz of Smithtown. Ask for MK.", href: "/test-drive", cta: "Reserve" },
   { label: "Code", text: "Founding Redesign: a few full site rebuilds this quarter, discounted.", href: "/redesign", cta: "Claim a spot" },
   { label: "Creative", text: "The 48-Hour Positioning Audit: $97, no call required.", href: "/audit", cta: "Get the audit" },
   { label: "Content", text: "Free: the 12-point Positioning Checklist I run before client work.", href: "#follow", cta: "Get it free" },
+  { label: "Commerce", text: "Books, journals and playbooks by MK, on the shelf now.", href: "/shop", cta: "Browse" },
 ];
 
 /**
@@ -111,7 +112,7 @@ export const NEON_LINES: { lines: string[]; pink: number; from: string }[] = [
 export const BRAND_BEATS: string[] = [
   BRAND.line,
   BRAND.promise,
-  "The Four C's, one concierge.",
+  "Four C's. One founder.",
   "No handoffs. No account managers. You get MK.",
 ];
 

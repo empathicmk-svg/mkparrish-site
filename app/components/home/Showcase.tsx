@@ -7,11 +7,11 @@ import { FOUR_CS, type LaneId } from "@/app/lib/brand";
 import { NeonHeart } from "./Motifs";
 
 function Visual({ id }: { id: LaneId }) {
-  if (id === "cars") {
+  if (id === "commerce") {
     return (
       <Image
-        src="/home/g580-side.jpg"
-        alt="A Mercedes-Benz G 580 on the showroom floor"
+        src="/og/shop.png"
+        alt="Books and journals from the MK Parrish shop"
         fill
         sizes="(min-width: 1024px) 40vw, 100vw"
         className="mk-panel-img -z-10 object-cover"
@@ -38,7 +38,7 @@ const lead = await fetch("/api/inquiry", {
     return (
       <div className="mk-content-bg absolute inset-0 -z-10 flex items-start justify-center overflow-hidden pt-10" aria-hidden="true">
         <div className="mk-phone relative h-[17rem] w-[9.5rem] overflow-hidden">
-          <Image src="/home/corvette-rear.jpg" alt="" fill sizes="160px" className="object-cover" />
+          <Image src="/home/quote-attention.jpg" alt="" fill sizes="160px" className="object-cover" />
           <span className="absolute left-2 top-2 bg-void/70 px-1.5 py-0.5 font-body text-[0.5rem] font-bold uppercase tracking-[0.2em] text-petal">
             Reel
           </span>
@@ -71,7 +71,7 @@ export default function Showcase() {
     <div className="flex flex-col gap-px bg-graphite lg:h-[36rem] lg:flex-row">
       {FOUR_CS.map((p, i) => {
         const open = i === active;
-        const tall = p.id !== "cars";
+        const tall = p.id !== "commerce";
         return (
           <article
             key={p.id}

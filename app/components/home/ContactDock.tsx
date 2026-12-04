@@ -29,8 +29,8 @@ export default function ContactDock({ phone, tel, sms }: { phone: string; tel: s
       <a href={sms} tabIndex={show ? 0 : -1} className="mk-dock-btn">
         Text
       </a>
-      <Link href="/test-drive" tabIndex={show ? 0 : -1} className="mk-dock-btn">
-        Test drive
+      <Link href="/shop" tabIndex={show ? 0 : -1} className="mk-dock-btn">
+        Shop
       </Link>
       <Link href="/book" tabIndex={show ? 0 : -1} className="mk-dock-btn mk-dock-primary">
         Book

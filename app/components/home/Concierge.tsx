@@ -8,10 +8,10 @@ import { CONTACT } from "@/app/lib/config";
 type Topic = LaneId;
 
 const LABELS: Record<LaneId, { label: string; title: string; placeholder: string }> = {
-  cars: { label: "A Mercedes-Benz", title: "Let's find your car.", placeholder: "Which model, or what are you driving now?" },
   code: { label: "A website", title: "A site built to convert.", placeholder: "What does the site need to do for you?" },
   content: { label: "Content & growth", title: "Get seen. Get booked.", placeholder: "Who do you want to reach, and where are leads stalling?" },
   creative: { label: "Brand & copy", title: "Be the obvious choice.", placeholder: "What do you want people to remember about you?" },
+  commerce: { label: "Books & products", title: "Let's talk shop.", placeholder: "A book, a bulk order, a collaboration or a product idea?" },
 };
 
 const TOPICS = FOUR_CS.map((l) => ({
@@ -27,7 +27,7 @@ const TOPICS = FOUR_CS.map((l) => ({
 type Status = "idle" | "sending" | "sent" | "drafted" | "error";
 
 export default function Concierge({ email, phoneHref }: { email: string; phoneHref: string }) {
-  const [topic, setTopic] = useState<Topic>("cars");
+  const [topic, setTopic] = useState<Topic>("content");
   const [status, setStatus] = useState<Status>("idle");
   const [error, setError] = useState("");
   const t = TOPICS.find((x) => x.id === topic) ?? TOPICS[0];

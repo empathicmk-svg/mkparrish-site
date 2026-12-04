@@ -28,17 +28,6 @@
   --font-serif: "Playfair Display", "Cormorant Garamond", Georgia, serif;
   --font-body: "DM Sans", "Inter", system-ui, sans-serif;
   --font-mono: "JetBrains Mono", "Fira Code", monospace;
-  /* Competition Automotive Group (LIBI Builder Pass at /libi): dark navy and white, with a
-     bright blue accent. Montserrat stands in for the logo's geometric sans. */
-  --color-cag-ink: #06142E;
-  --color-cag-panel: #0C2247;
-  --color-cag-charcoal: #12305F;
-  --color-cag-line: #24467F;
-  --color-cag-accent: #5EB0FF;
-  --color-cag-silver: #B9C9E4;
-  --color-cag-mist: #DCE6F5;
-  --color-cag-fog: #8FA5C8;
-  --font-cag: "Montserrat", "Helvetica Neue", Arial, sans-serif;
 }
 
 /* ── CSS CUSTOM PROPERTIES ─────────────────────────────────────── */
@@ -1171,11 +1160,8 @@ label {
 .main-mobile-pad { padding-bottom: 4rem; }
 @media (min-width: 768px) { .main-mobile-pad { padding-bottom: 0; } }
 
-/* /libi: once a guest has unlocked their pass, drop the sample certificate further down the page. */
-.libi-root:has(#libi-scratch) #libi-cert-preview { display: none; }
-
 /* ═══════════════════════════════════════════════════════════════
-   HOMEPAGE: interactive layer (MK Parrish · Cars. Content. Consulting.)
+   HOMEPAGE: interactive layer (MK Parrish · Content. Creative. Code. Commerce.)
    Black, grey, white and pink only. Motion respects prefers-reduced-motion.
    ═══════════════════════════════════════════════════════════════ */
 

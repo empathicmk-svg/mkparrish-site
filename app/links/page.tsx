@@ -5,7 +5,7 @@ import Link from "next/link";
 export const metadata: Metadata = {
   title: "Links",
   description:
-    "MK Parrish — Mercedes-Benz specialist at Mercedes-Benz of Smithtown, and marketing & web design for brands that want to be seen.",
+    "MK Parrish — marketer, writer and founder. Marketing, brand voice and websites for people who want to be remembered, plus books and playbooks on the shelf.",
   alternates: { canonical: "/links" },
 };
 
@@ -13,23 +13,18 @@ type LinkItem = { label: string; note: string; href: string };
 
 const IG_DM = "https://ig.me/m/mk_parrish";
 
-const mercedes: LinkItem[] = [
-  { label: "Book a test drive", note: "Pick the car and the time. I’ll have it ready.", href: "/test-drive" },
-  { label: "DM me “PINK” for a test drive", note: "Pink Bow October — every car on the floor wears one", href: IG_DM },
-  { label: "Shop the inventory", note: "Mercedes-Benz of Smithtown · Competition Automotive Group", href: "https://www.mbofsmithtown.com" },
-  {
-    label: "Visit the showroom",
-    note: "630 Middle Country Rd, St. James, NY · ask for MK",
-    href: "https://www.google.com/maps/search/?api=1&query=Mercedes-Benz+of+Smithtown+630+Middle+Country+Rd+St+James+NY+11780",
-  },
-  { label: "Lease ending? Let’s talk options", note: "DM me “LEASE” with your model and maturity month", href: IG_DM },
+const writing: LinkItem[] = [
+  { label: "The Shelf", note: "Books, journals and playbooks by MK", href: "/shelf" },
+  { label: "The shop", note: "Digital downloads and guides", href: "/shop" },
+  { label: "Writing", note: "Essays, poems and notes", href: "/writing" },
+  { label: "DM me “HELLO”", note: "Say hi, ask a question, pitch a collab", href: IG_DM },
 ];
 
 const marketing: LinkItem[] = [
   { label: "Work with me", note: "Websites, messaging and growth strategy", href: "/services" },
   { label: "Book a call", note: "Pick a time that works for you", href: "/book" },
   { label: "Get a website audit", note: "See what’s costing you leads", href: "/audit" },
-  { label: "The Shelf", note: "Books, guides and playbooks", href: "/shelf" },
+  { label: "Free positioning checklist", note: "The 12 points I check before client work", href: "/#follow" },
 ];
 
 const socials = [
@@ -95,29 +90,15 @@ export default function LinksPage() {
           </div>
           <h1 className="mt-5 font-display text-5xl uppercase tracking-[0.04em] text-pearl">MK Parrish</h1>
           <p className="mt-2 font-serif text-lg italic text-petal">
-            Selling Mercedes-Benz. Building brands.
+            Marketer. Writer. Founder.
           </p>
           <p className="mt-3 font-body text-[0.7rem] font-semibold uppercase tracking-[0.25em] text-ash">
-            Smithtown, NY · Marketing &amp; web design
-          </p>
-          <p className="mt-6 inline-flex items-center gap-2 border border-petal/50 bg-void/60 px-4 py-1.5 font-body text-[0.72rem] font-semibold uppercase tracking-[0.2em] text-petal">
-            🎀 Pink Bow October
+            Long Island, NY · Content · Creative · Code · Commerce
           </p>
         </header>
 
-        <Group title="Mercedes-Benz" items={mercedes} />
-        <Group title="Marketing & web" items={marketing} />
-
-        <section className="mt-10 border border-petal/25 bg-petal px-5 py-5">
-          {/* Inline colour: the site's global text styles otherwise wash this out on pink. */}
-          <p className="font-display text-2xl uppercase tracking-[0.04em]" style={{ color: "#080808" }}>
-            Early detection saves lives.
-          </p>
-          <p className="mt-1 font-body text-sm" style={{ color: "#080808" }}>
-            Every pink bow on our floor this month is a reminder. Talk to your doctor about the screening that’s right
-            for you.
-          </p>
-        </section>
+        <Group title="Hire MK" items={marketing} />
+        <Group title="Read & shop" items={writing} />
 
         <nav aria-label="Social profiles" className="mt-10 flex justify-center gap-6">
           {socials.map((s) =>
