@@ -1,25 +1,27 @@
-# MK Parrish · Luxury Concierge: brand and CTA playbook
+# MK Parrish · Marketer, Writer, Founder: brand and CTA playbook
 
-The site's copy lives in `app/lib/brand.ts`. Change a line there and the homepage, concierge, hero and promotions all update together.
+The site's copy lives in `app/lib/brand.ts`. Change a line there and the homepage, hero, work-with-me form and promotions all update together.
 
 ## The name and the line
 
 - **Name:** MK Parrish
-- **Descriptor:** Luxury Concierge
-- **The Four C's:** Cars. Code. Content. Creative. Always in that order, always with periods.
-- **Promise:** One concierge for the car, the code, the content and the creative.
-- **Short form:** The Four C's, one concierge.
+- **Descriptor:** Marketer · Writer · Founder
+- **The Four C's:** Content. Creative. Code. Commerce. Always in that order, always with periods.
+- **Promise:** Marketing that sounds like you, words people keep, and the build that sells it.
+- **Short form:** Four C's. One founder.
 
-**Why "Code" and not "Coding":** "Code" is one syllable and a noun, like the other three C's. The set reads as a brand ("Cars. Code. Content. Creative.") rather than a list of services. "The Four C's" also borrows the language of diamonds (cut, color, clarity, carat), which signals luxury without saying it.
+**Why these four:** each C is one of the roles. Content is the marketer, Creative is the writer, Code is the builder, and Commerce is the founder who sells her own books and products. The order runs from the most-hired work (content) to the proof behind it (commerce: "I run what I recommend").
+
+**What changed (December 2026):** the brand used to be "Luxury Concierge · Cars. Code. Content. Creative." The car lane, the test-drive page, the sales desk and the LIBI builder pass are retired. Their old URLs redirect to the homepage (`next.config.ts`).
 
 ## The four lanes
 
 | C | Tagline | What it covers | CTA | Goes to |
 |---|---|---|---|---|
-| Cars | Mercedes-Benz, handled with a straight answer. | Sales, leases, trade-ins and test drives at Mercedes-Benz of Smithtown | Reserve a test drive | `/test-drive` |
-| Code | Websites engineered to convert. | Custom sites, redesigns, hosting and upkeep | Start your build | `/studio` |
-| Content | Reels, posts and growth that get finished. | Social, short-form video, outbound and full-funnel growth | Grow your audience | `/growth` |
+| Content | Marketing that gets finished. | Social, short-form video, outbound and full-funnel growth | Grow your audience | `/growth` |
 | Creative | Brand, voice and words people remember. | Positioning, messaging, copy, the audit, books and poems | Sharpen your brand | `/brand` |
+| Code | Websites engineered to convert. | Custom sites, redesigns, hosting and upkeep | Start your build | `/studio` |
+| Commerce | Books, products and the business behind them. | MK's own books, journals, playbooks and downloads | Visit the shop | `/shop` |
 
 ## The CTA library
 
@@ -27,8 +29,8 @@ Use these exact words, so every page asks the same way.
 
 | Use | CTA |
 |---|---|
-| Main ask, anywhere | **Book your concierge call** |
-| Cars | **Reserve a test drive** |
+| Main ask, anywhere | **Book a call with MK** |
+| Commerce | **Visit the shop** |
 | Code | **Start your build** |
 | Creative entry offer | **Get the $97 audit** |
 | Phone | **Call or text MK** |
@@ -44,26 +46,28 @@ Rules:
 
 | Lane | Promotion | Button |
 |---|---|---|
-| Cars | Test drives any day at Mercedes-Benz of Smithtown. Ask for MK. | Reserve |
 | Code | Founding Redesign: a few full site rebuilds this quarter, discounted. | Claim a spot |
 | Creative | The 48-Hour Positioning Audit: $97, no call required. | Get the audit |
 | Content | Free: the 12-point Positioning Checklist I run before client work. | Get it free |
+| Commerce | Books, journals and playbooks by MK, on the shelf now. | Browse |
 
 ## Ready-to-use lines
 
 **Bios**
-- Instagram / TikTok: `MK Parrish · Luxury Concierge 🖤 Cars. Code. Content. Creative. Mercedes-Benz of Smithtown · Call or text 347.853.4238`
-- LinkedIn headline: `Luxury Concierge for Cars, Code, Content & Creative | Mercedes-Benz of Smithtown | Websites, growth and brand voice`
-- YouTube (@mk.parrish): `The Four C's, one concierge: cars, code, content and creative. New videos from the showroom and the studio.`
+- Instagram / TikTok: `MK Parrish · Marketer · Writer · Founder 🖤 Content. Creative. Code. Commerce. Books + playbooks ↓`
+- LinkedIn headline: `Marketer, writer and founder | Brand voice, content and websites that convert | Author`
+- YouTube (@mk.parrish): `Marketing, writing and building in public. Four C's, one founder.`
 
-**Email signature:** `MK Parrish · Luxury Concierge · Cars. Code. Content. Creative. · 347.853.4238 · mkparrish.com`
+**Email signature:** `MK Parrish · Marketer · Writer · Founder · mkparrish.com`
 
-**Post sign-offs:** `Your concierge for the Four C's. Call or text MK.` / `Ask for MK.`
+**Post sign-offs:** `Four C's. One founder.` / `Write yourself into the room.`
 
 **Hooks**
-- "One concierge. Four C's. Zero handoffs."
-- "The car, the code, the content and the creative, from one desk."
-- "Not an agency. Your concierge."
+- "Four C's. One founder. Zero handoffs."
+- "The content, the creative, the code and the commerce, from one desk."
+- "Not an agency. A founder."
+
+**"Blondepreneur":** use it as a playful series name or hashtag on social (#blondepreneur, "Blondepreneur Notes"), never as the title on the site, a résumé or LinkedIn. It is a wink that works in a feed and undersells you in a hiring manager's inbox.
 
 ## Visual motifs
 

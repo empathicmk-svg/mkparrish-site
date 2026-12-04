@@ -3,12 +3,12 @@ import { SOCIALS } from "@/app/lib/config";
 import Reveal from "./Reveal";
 
 const TILES = [
-  { src: "/home/g580-1.jpg", alt: "The electric G 580 at Mercedes-Benz of Smithtown", tag: "Cars", label: "The G-Wagon went electric" },
   { src: "/home/quote-never-dim.jpg", alt: "A neon quote card: i will never dim another soul to make my own look brighter", tag: "Poems", label: "Make My Own Light" },
-  { src: "/home/corvette-1.jpg", alt: "A red Corvette that just came in on trade", tag: "Cars", label: "Just traded in" },
+  { src: "/social/the-repurposing-engine-feed.png", alt: "The Repurposing Engine, a content playbook by MK Parrish", tag: "Content", label: "The Repurposing Engine" },
   { src: "/home/quote-attention.jpg", alt: "A neon quote card about attention and care", tag: "Books", label: "Still Here, Still Hers" },
-  { src: "/home/g580-3.jpg", alt: "The rear of the G 580 with the spare tire and badge", tag: "Cars", label: "Spare tire. Still there." },
-  { src: "/home/corvette-4.jpg", alt: "The front of the Corvette with the crossed-flags badge", tag: "Cars", label: "Crossed flags" },
+  { src: "/social/the-ai-content-twin-feed.png", alt: "The AI Content Twin, a playbook by MK Parrish", tag: "Content", label: "The AI Content Twin" },
+  { src: "/social/creator-revenue-stack-carousel-01.png", alt: "The Creator Revenue Stack carousel, slide one", tag: "Strategy", label: "The Creator Revenue Stack" },
+  { src: "/social/the-services-vault-feed.png", alt: "The Services Vault, a playbook by MK Parrish", tag: "Commerce", label: "The Services Vault" },
 ] as const;
 
 /** A wall of recent posts that links out to where they live. */

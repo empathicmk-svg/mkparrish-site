@@ -60,12 +60,6 @@ const nextConfig: NextConfig = {
         headers: securityHeaders,
       },
       {
-        // Static files in public/ are served as octet-stream by default;
-        // browsers need the manifest MIME type to honour start_url.
-        source: "/desk.webmanifest",
-        headers: [{ key: "Content-Type", value: "application/manifest+json" }],
-      },
-      {
         // The IPX case study is a standalone HTML file in public/, reached at
         // /ipx via the rewrite below. Same octet-stream caveat as above: without
         // an explicit type the browser downloads it instead of rendering it.
@@ -122,6 +116,13 @@ const nextConfig: NextConfig = {
         destination: "/book",
         permanent: true,
       },
+      // Retired car pages (the dealership test-drive form, the sales desk and the
+      // LIBI builder pass). Old links, QR codes and bookmarks land on the homepage.
+      { source: "/test-drive", destination: "/", permanent: true },
+      { source: "/desk/:path*", destination: "/", permanent: true },
+      { source: "/desk", destination: "/", permanent: true },
+      { source: "/libi/:path*", destination: "/", permanent: true },
+      { source: "/libi", destination: "/", permanent: true },
     ];
   },
 };

@@ -20,9 +20,9 @@ import { featuredTestimonials } from "@/app/lib/testimonials";
 const HOME_TESTIMONIALS = featuredTestimonials();
 
 export const metadata: Metadata = {
-  title: { absolute: "MK Parrish · Luxury Concierge for Cars, Code, Content & Creative" },
+  title: { absolute: "MK Parrish · Marketer, Writer & Founder" },
   description:
-    "The Four C's, one concierge: Mercedes-Benz at Smithtown, websites engineered to convert, content and growth that get finished, and brand and copy people remember. Book your concierge call.",
+    "Marketer, writer and founder. Content, creative, code and commerce: marketing that sounds like you, words people keep, and the build that sells it. Book a call with MK.",
 };
 
 const DIGITS = CONTACT.phone.replace(/\D/g, "");
@@ -31,22 +31,24 @@ const SMS = `sms:+1${DIGITS}`;
 
 const MARQUEE_ITEMS = [
   "MK Parrish",
-  "Luxury Concierge",
-  "Cars",
-  "Code",
+  "Marketer",
+  "Writer",
+  "Founder",
   "Content",
   "Creative",
-  "Mercedes-Benz of Smithtown",
+  "Code",
+  "Commerce",
   "Websites Engineered to Convert",
   "Reels, Social & Growth",
   "Brand, Voice & Books",
+  "Books, Journals & Playbooks",
   "The 48-Hour Audit · $97",
 ];
 
 const ONE_PERSON = [
-  { title: "One concierge, start to finish", text: "The person you meet on the first call is the person who does the work. No account managers, no juniors, no telephone game." },
-  { title: "Four C's, one desk", text: "The car, the code, the content and the creative come from the same desk, so nothing gets lost between a brief and a build." },
-  { title: "Straight answers", text: "Numbers explained before you sign, scopes agreed before work starts, and plain answers when the answer is no." },
+  { title: "One person, start to finish", text: "The person you meet on the first call is the person who does the work. No account managers, no juniors, no telephone game." },
+  { title: "Four C's, one desk", text: "The content, the creative, the code and the commerce come from the same desk, so nothing gets lost between a brief and a build." },
+  { title: "A founder's eye", text: "I build and sell products of my own, so every recommendation has been tested on my own money first." },
   { title: "Yours to keep", text: "You own the code, the domain, the content and the keys. There is no proprietary builder and no lock-in." },
 ] as const;
 
@@ -113,7 +115,7 @@ export default function HomePage() {
         <div className="relative mx-auto max-w-[1400px] px-6 lg:px-10">
           <Reveal>
             <SectionHead kicker="The Four C's" sub="Point at a lane to open it. Start with one; the other three are a conversation away.">
-              Cars. Code. Content. <span className="text-petal">Creative.</span>
+              Content. Creative. Code. <span className="text-petal">Commerce.</span>
             </SectionHead>
           </Reveal>
           <Reveal delay={120}>
@@ -130,7 +132,7 @@ export default function HomePage() {
         <MotifField items={[{ kind: "cross", x: 93, y: 8, size: 42 }, { kind: "heart", x: 80, y: 16, size: 24, pink: true }]} />
         <div className="relative mx-auto max-w-[1400px] px-6 lg:px-10">
           <Reveal>
-            <SectionHead kicker="Your concierge" sub="Choose a C, tell me a little, and I'll reply personally, usually within one business day.">
+            <SectionHead kicker="Work with MK" sub="Choose a C, tell me a little, and I'll reply personally, usually within one business day.">
               What can I <span className="text-petal">handle for you?</span>
             </SectionHead>
           </Reveal>
@@ -145,7 +147,7 @@ export default function HomePage() {
         <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_top_right,rgba(242,175,198,0.08),transparent_55%)]" />
         <div className="relative mx-auto max-w-[1400px] px-6 lg:px-10">
           <Reveal>
-            <SectionHead kicker="Run your own numbers" sub="Two quick tools: what a Mercedes could cost each month, and what a project could start at. No sign-up.">
+            <SectionHead kicker="Run your own numbers" sub="Pick what you need and see where a project would start. No sign-up.">
               Know the number <span className="text-petal">before the call.</span>
             </SectionHead>
           </Reveal>
@@ -161,7 +163,7 @@ export default function HomePage() {
       <section className="relative overflow-hidden bg-void py-16 md:py-24">
         <div className="relative mx-auto max-w-[1400px] px-6 lg:px-10">
           <Reveal>
-            <SectionHead kicker="Content" sub="Showroom reels, quote cards and poems. Tap any tile to see where it lives.">
+            <SectionHead kicker="Content" sub="Playbooks, quote cards and poems. Tap any tile to see where it lives.">
               Seen on the <span className="text-petal">feed.</span>
             </SectionHead>
           </Reveal>
@@ -174,8 +176,8 @@ export default function HomePage() {
         <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_top,rgba(242,175,198,0.07),transparent_55%)]" />
         <div className="relative mx-auto max-w-[1400px] px-6 lg:px-10">
           <Reveal>
-            <SectionHead kicker="Why a concierge" sub="Global brands and small businesses get the same thing: one senior person who owns the outcome.">
-              Not an agency. <span className="text-petal">Your concierge.</span>
+            <SectionHead kicker="Why MK" sub="Global brands and small businesses get the same thing: one senior person who owns the outcome.">
+              Not an agency. <span className="text-petal">A founder.</span>
             </SectionHead>
           </Reveal>
           <div className="grid gap-px bg-graphite sm:grid-cols-2 lg:grid-cols-4">
@@ -299,7 +301,7 @@ export default function HomePage() {
               See it <span className="text-petal">before you ask.</span>
             </h2>
             <p className="mt-5 max-w-md font-body text-base font-light leading-8 text-smoke">
-              New cars, showroom reels, quotes and writing go up on these accounts first.
+              Marketing lessons, writing and what I&apos;m building go up on these accounts first.
             </p>
             <ul className="mt-7 grid gap-px bg-graphite sm:grid-cols-2">
               {SOCIALS.map((s) => (
@@ -326,17 +328,17 @@ export default function HomePage() {
           <Reveal>
             <p className="font-body text-[0.65rem] font-bold uppercase tracking-[0.3em] text-petal">Ready when you are</p>
             <h2 className="mx-auto mt-5 max-w-4xl font-display text-5xl uppercase leading-[0.92] tracking-[0.02em] text-white md:text-7xl">
-              The Four C&apos;s. <span className="text-petal text-glow">One concierge.</span>
+              Four C&apos;s. <span className="text-petal text-glow">One founder.</span>
             </h2>
             <p className="mx-auto mt-6 max-w-2xl font-serif text-lg italic leading-8 text-smoke md:text-xl">
               {BRAND.line} Tell me what you need and I&apos;ll tell you where I&apos;d start.
             </p>
             <div className="mt-9 flex flex-col justify-center gap-3 sm:flex-row">
-              <Link href="/test-drive" className="btn-primary inline-flex justify-center px-8 py-4 font-body text-[0.72rem] font-bold uppercase tracking-[0.18em] text-void">
-                {CTA.testDrive} →
+              <Link href="/book" className="btn-primary inline-flex justify-center px-8 py-4 font-body text-[0.72rem] font-bold uppercase tracking-[0.18em] text-void">
+                {CTA.concierge} →
               </Link>
-              <Link href="/book" className="inline-flex justify-center border border-petal/60 bg-void/30 px-8 py-4 font-body text-[0.72rem] font-bold uppercase tracking-[0.18em] text-petal transition hover:bg-petal/5">
-                {CTA.concierge}
+              <Link href="/shop" className="inline-flex justify-center border border-petal/60 bg-void/30 px-8 py-4 font-body text-[0.72rem] font-bold uppercase tracking-[0.18em] text-petal transition hover:bg-petal/5">
+                {CTA.shop}
               </Link>
               <a href={TEL} className="inline-flex justify-center border border-graphite bg-void/30 px-8 py-4 font-body text-[0.72rem] font-bold uppercase tracking-[0.18em] text-pearl transition hover:border-petal hover:text-petal">
                 Call or text {CONTACT.phone}

@@ -11,7 +11,7 @@ const NOTIFY_EMAIL = process.env.LEAD_NOTIFY_EMAIL || "mkp414@icloud.com";
 const MAX_BODY_BYTES = 12 * 1024;
 const RATE_WINDOW_MS = 10 * 60 * 1000;
 const MAX_REQUESTS_PER_IP = 8;
-const TOPICS = new Set(["cars", "code", "content", "creative", "website", "marketing", "other"]);
+const TOPICS = new Set(["commerce", "code", "content", "creative", "website", "marketing", "other"]);
 
 const recentByIp = new Map<string, { count: number; expiresAt: number }>();
 
@@ -68,7 +68,7 @@ function rateLimited(req: NextRequest) {
   return entry.count > MAX_REQUESTS_PER_IP;
 }
 
-/** A project or car inquiry from the homepage: emailed to MK with the visitor's address as the reply-to. */
+/** A project inquiry from the homepage: emailed to MK with the visitor's address as the reply-to. */
 export async function POST(req: NextRequest) {
   if (!isAllowedOrigin(req)) return json({ error: "Forbidden" }, { status: 403 });
   if (!req.headers.get("content-type")?.toLowerCase().includes("application/json")) {

@@ -33,7 +33,7 @@ export default function HeroStage({ phone, phoneHref }: { phone: string; phoneHr
   const [i, setI] = useState(0);
   const [paused, setPaused] = useState(false);
 
-  // Cycle Cars → Code → Content → Creative.
+  // Cycle Content → Creative → Code → Commerce.
   useEffect(() => {
     if (paused) return;
     const id = window.setInterval(() => setI((n) => (n + 1) % FOUR_CS.length), 2600);
@@ -77,13 +77,13 @@ export default function HeroStage({ phone, phoneHref }: { phone: string; phoneHr
       <div className="relative mx-auto max-w-[1400px] px-6 lg:px-10">
         <p className="flex items-center gap-3 font-body text-[0.68rem] font-bold uppercase tracking-[0.34em] text-petal">
           <NeonHeart size={16} className="mk-flicker" />
-          Luxury Concierge · {BRAND.location}
+          {BRAND.roles} · {BRAND.location}
         </p>
 
         <h1 className="mt-6 font-display uppercase leading-[0.86] tracking-[0.01em] text-pearl">
           <span className="mk-neon-title relative block text-[clamp(4.2rem,15vw,12.5rem)]">
             MK Parrish
-            <span className="mk-concierge">concierge</span>
+            <span className="mk-concierge">founder</span>
           </span>
           <span
             className="mt-2 block min-h-[1em] text-[clamp(2.6rem,9vw,7.4rem)]"
@@ -122,7 +122,7 @@ export default function HeroStage({ phone, phoneHref }: { phone: string; phoneHr
         </div>
 
         <p className="mt-8 max-w-2xl font-body text-base font-light leading-8 text-smoke">
-          {BRAND.line} One concierge for all four, so nothing gets lost between a handoff and a launch. No agency, no account managers. You get MK.
+          {BRAND.line} I write the strategy, the words and the code, and I build businesses of my own, so nothing gets lost between an idea and a launch. No agency, no account managers. You get MK.
         </p>
 
         <div className="mt-10 flex flex-col gap-3 sm:flex-row sm:flex-wrap">
@@ -136,10 +136,10 @@ export default function HeroStage({ phone, phoneHref }: { phone: string; phoneHr
           </Magnetic>
           <Magnetic>
             <Link
-              href="/test-drive"
+              href="/shop"
               className="inline-flex w-full justify-center border border-petal/60 px-8 py-4 font-body text-[0.72rem] font-bold uppercase tracking-[0.18em] text-petal transition hover:border-petal hover:bg-petal/5 sm:w-auto"
             >
-              {CTA.testDrive}
+              {CTA.shop}
             </Link>
           </Magnetic>
           <Magnetic>
