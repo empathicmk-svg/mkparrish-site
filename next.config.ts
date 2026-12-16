@@ -48,6 +48,12 @@ const securityHeaders = [
   },
 ];
 
+// Organized Therapy working pages: self-contained HTML files in public/ot/, shared
+// by link only with the Organized Therapy team. Each gets a clean /ot/<page> URL
+// through the rewrites below, an explicit HTML type and a noindex header. Like
+// /ipx, they are deliberately absent from Nav, Footer and sitemap.
+const otPages = ["strategy", "schedule", "campaign", "reels", "showcase"];
+
 const nextConfig: NextConfig = {
   turbopack: {
     root: projectRoot,
@@ -78,6 +84,14 @@ const nextConfig: NextConfig = {
         ],
       },
       {
+        source: "/ot/:path*",
+        headers: [{ key: "X-Robots-Tag", value: "noindex, nofollow" }],
+      },
+      ...["/ot", "/ot/index.html", ...otPages.flatMap((p) => [`/ot/${p}`, `/ot/${p}.html`])].map((source) => ({
+        source,
+        headers: [{ key: "Content-Type", value: "text/html; charset=utf-8" }],
+      })),
+      {
         // Serve the one-pager with its real type so it opens in the browser's
         // PDF viewer rather than downloading as an unnamed blob.
         source: "/downloads/IPX-Digital-Media-Plan-MK-Parrish.pdf",
@@ -98,6 +112,8 @@ const nextConfig: NextConfig = {
         source: "/ipx",
         destination: "/ipx.html",
       },
+      { source: "/ot", destination: "/ot/index.html" },
+      ...otPages.map((p) => ({ source: `/ot/${p}`, destination: `/ot/${p}.html` })),
     ];
   },
   async redirects() {

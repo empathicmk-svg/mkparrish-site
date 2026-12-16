@@ -1,0 +1,531 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex, nofollow">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Organized Therapy brand and social campaign</title>
+<meta name="claude:search" content="A brand strategy and social media campaign for a luxury home organizing and move management company: the niche positioning, a positioning map, brand voice, five content pillars, a smart home setup add-on offer, a TikTok trend map, platform roles for TikTok, Instagram, Facebook and Pinterest, a three-phase campaign calendar, a launch plan, a hook bank and success measures. Calm black, white, greige and sage pages with a geometric sans and an outlined monogram.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&family=Poppins:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* Organized Therapy branding kit: Light #FDFAFA, Light Accent #F1ECE6, Accent #D6C5B1 (rules, highlights),
+   Dark Accent #EDDED8, Dark #414141 (all text). Montserrat for headings and body, Poppins for accents.
+   The supplied logo file, unaltered, on Light. Dark mode uses the same five colors, inverted. */
+:root{color-scheme:light;--bg:light-dark(#FDFAFA,#414141);--ink:light-dark(#414141,#FDFAFA);--soft:var(--ink);--line:light-dark(#D6C5B1,color-mix(in srgb,#D6C5B1 45%,#414141));--greige:light-dark(#F1ECE6,color-mix(in srgb,#414141 86%,#D6C5B1));--sage:light-dark(#EDDED8,color-mix(in srgb,#414141 80%,#EDDED8));--acc:#D6C5B1;--panel:light-dark(#FDFAFA,color-mix(in srgb,#414141 92%,#FDFAFA))}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:light}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.65 Montserrat,system-ui,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
+.band{padding-block:clamp(30px,4.5vw,64px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1180px;margin:0 auto}
+.greige{background:var(--greige)}.sage{background:var(--sage)}
+.black{background:#414141;color:#FDFAFA;--ink:#FDFAFA;--bg:#414141;--soft:#FDFAFA;--line:color-mix(in srgb,#D6C5B1 45%,#414141);--sage:color-mix(in srgb,#414141 80%,#EDDED8)}
+h1,h2,h3{font-family:Montserrat,system-ui,sans-serif;margin:0;text-wrap:balance}
+h1{font-size:clamp(30px,4vw,46px);line-height:1.1;font-weight:600;letter-spacing:-.01em}
+h2{font-size:clamp(25px,2.8vw,34px);line-height:1.15;font-weight:600;letter-spacing:-.005em;margin-bottom:14px}
+h3{font-size:18px;font-weight:600;margin-bottom:4px}
+p{margin:0 0 12px;max-width:68ch}
+a{color:var(--ink);text-decoration-color:var(--acc);text-decoration-thickness:2px;text-underline-offset:3px}
+.muted{color:var(--soft)}.small{font-size:14px}
+.logo{display:block;width:150px;height:auto;padding:10px;background:#FDFAFA;border-radius:2px}
+.top{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,4vw,56px);align-items:center}
+.from{font:400 14px/1.5 Poppins,sans-serif;letter-spacing:.02em;margin:18px 0 10px}
+.draft{display:inline-block;font:500 13px/1.5 Poppins,sans-serif;background:#EDDED8;color:#414141;padding:3px 10px;border-radius:999px}
+.lede{font-size:18px;margin-top:16px;max-width:58ch}
+.state{font-family:Montserrat,sans-serif;font-weight:600;font-size:clamp(18px,2vw,22px);line-height:1.45;border-left:4px solid var(--acc);padding:4px 0 4px 18px;margin:18px 0;max-width:60ch}
+/* positioning map */
+.map{position:relative;aspect-ratio:1/1;max-height:560px;width:100%;border:1.5px solid currentColor;background:linear-gradient(var(--line),var(--line)) 50% 0/1px 100% no-repeat,linear-gradient(var(--line),var(--line)) 0 50%/100% 1px no-repeat}
+.map .gap{position:absolute;right:0;top:0;width:50%;height:50%;background:var(--sage)}
+.map .gap span{position:absolute;right:10px;bottom:8px;font:500 13px Poppins,sans-serif;color:var(--ink)}
+.dot{position:absolute;transform:translate(-8px,-8px);display:flex;gap:8px;align-items:flex-start;font-size:13.5px;line-height:1.3;max-width:46%}
+.dot i{flex:none;width:16px;height:16px;border-radius:50%;background:transparent;border:2px solid var(--ink);margin-top:1px}
+.dot.ot{font:600 16px/1.25 Montserrat,sans-serif}
+.dot.ot i{width:26px;height:26px;background:var(--ink);border:0;margin-top:-4px;box-shadow:0 0 0 6px var(--acc)}
+.ax{position:absolute;font-size:13px;color:var(--soft)}
+.ax.x{left:0;right:0;bottom:-26px;display:flex;justify-content:space-between}
+.ax.y{top:0;bottom:0;left:-26px;writing-mode:vertical-rl;transform:rotate(180deg);display:flex;justify-content:space-between}
+.mapwrap{padding:0 0 30px 30px}
+nav.scroll{display:flex;gap:6px;overflow-x:auto;padding:10px max(5vw,16px);border-block:1px solid var(--line);background:var(--bg)}
+nav.scroll a{flex:none;font-size:14px;text-decoration:none;color:var(--ink);padding:10px 12px;border-radius:999px;min-height:44px;display:inline-flex;align-items:center}
+nav.scroll a:hover,nav.scroll a:focus-visible{background:var(--greige);outline:none}
+@media(min-width:900px){nav.scroll{position:sticky;top:0;z-index:5}}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(20px,4vw,48px)}
+.cards{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:1px;background:var(--line);border:1px solid var(--line);margin-top:8px}
+.cards>div{background:var(--bg);padding:18px}
+.greige .cards>div{background:var(--greige)}.sage .cards>div{background:var(--sage)}
+.cards.three{grid-template-columns:repeat(3,minmax(0,1fr))}
+.cards b{display:block;font:600 19px/1.25 Montserrat,sans-serif;margin-bottom:6px}
+.cards span{font-size:15px;color:var(--soft);display:block}
+.list{margin:0;padding:0;list-style:none}
+.list li{padding:10px 0;border-top:1px solid var(--line)}
+.list li b{display:block}
+q{font-style:italic}
+table{border-collapse:collapse;width:100%;font-size:15px}
+th{text-align:left;font:500 13px Poppins,sans-serif;color:var(--soft);letter-spacing:.03em;padding:8px 10px;border-bottom:1.5px solid currentColor}
+td{padding:11px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+td.n{font-weight:600;white-space:nowrap}
+.bar{display:grid;grid-template-columns:minmax(0,12em) minmax(0,1fr) 3.5em;gap:12px;align-items:center;margin:10px 0}
+.bar i{display:block;height:30px;background:var(--ink);border-radius:2px}
+.bar:first-child i{background:var(--acc)}
+.bar b{font-weight:600;font-size:15px}
+.bar span{text-align:right;font-weight:600;font-variant-numeric:tabular-nums}
+.pillar{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr) minmax(0,1.3fr);gap:18px;padding:16px 0;border-top:1px solid var(--line)}
+.pillar h3{font-size:20px}
+.chip{display:inline-block;font:500 13px/1.6 Poppins,sans-serif;background:var(--sage);color:var(--ink);padding:2px 10px;border-radius:999px;margin:0 6px 6px 0}
+.black .chip{background:#EDDED8;color:#414141}
+.tl{position:relative;margin-top:10px}
+.tlhead{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));font-size:13px;color:var(--soft);border-bottom:1px solid var(--line);padding-bottom:6px;margin-bottom:10px}
+.ph{position:relative;height:auto;margin:10px 0;padding:12px 14px;border-radius:4px;background:var(--ink);color:var(--bg)}
+.ph b{font:600 17px/1.3 Montserrat,sans-serif;display:block}
+.ph span{font-size:14px;opacity:.85}
+.ph.p1{background:var(--acc);color:#414141}
+.black .ph.p1{color:#414141}
+.ph.p3{background:#EDDED8;color:#414141}
+.swatches{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px;margin:12px 0}
+.sw{border:1px solid var(--line);border-radius:4px;overflow:hidden;font-size:13px}
+.sw i{display:block;height:56px}
+.sw span{display:block;padding:6px 8px;line-height:1.3}
+.hooks{columns:2 300px;column-gap:32px;padding:0;margin:0;list-style:none}
+.hooks li{break-inside:avoid;padding:8px 0;border-top:1px solid var(--line);font-size:15.5px}
+.hooks li small{display:block;color:var(--soft);font-size:13px}
+.copy{font:500 14px Poppins,sans-serif;min-height:44px;padding:8px 16px;border-radius:2px;border:0;background:var(--ink);color:var(--bg);cursor:pointer}
+.copy:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+.bio{white-space:pre-wrap;background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:14px 16px;font-size:15px;margin:8px 0}
+.status{font:500 14px Poppins,sans-serif;color:var(--ink);margin-left:10px}
+footer{border-top:1px solid var(--line)}
+@media(max-width:900px){.top{grid-template-columns:minmax(0,1fr)}.cards.three{grid-template-columns:minmax(0,1fr)}.cards{grid-template-columns:repeat(2,minmax(0,1fr))}.pillar{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.pillar>div:first-child{grid-column:1/-1}}
+@media(max-width:720px){.two{grid-template-columns:minmax(0,1fr)}.swatches{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:600px){.cards,.cards.three,.pillar{grid-template-columns:minmax(0,1fr)}table{font-size:14px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:block;border:0;padding:3px 0}.stack td::before{content:attr(data-l);display:block;font-size:13px;color:var(--soft)}.stack td.n{white-space:normal}.bar{grid-template-columns:minmax(0,1fr) 3em}.bar i{grid-column:1/-1;grid-row:2}.dot{font-size:12.5px}.dot.ot{font-size:14px}.tlhead{display:none}}
+@media print{nav.scroll{display:none}.band{padding-block:18px}}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+
+<header class="band">
+  <div class="wrap top">
+    <div>
+      <img class="logo" src="/ot/ot-logo.png" alt="Organized Therapy logo" width="150" height="135">
+      <div class="from">Brand and social campaign for Organized Therapy · prepared by MK Parrish for Victoria · updated December 16, 2026 with the 2027 Marketing Vision</div>
+      <span class="draft">Draft for discussion</span>
+      <h1 style="margin-top:14px">We don't sell tidy shelves. We give people their calm back.</h1>
+      <p class="lede">Most organizers sell a pretty pantry. Organized Therapy sells something rarer: calm, delivered luxury, white-glove and bespoke. Victoria's 2027 Marketing Vision puts the THERAPY at the heart of it: honest, not polished-perfect, and always leading with emotion instead of a list of services. This page sets out the niche, the voice, the weekly rhythm and the give-back plan for December 16 to March 31 on TikTok, Instagram, Facebook, Nextdoor and Pinterest.</p>
+    </div>
+    <figure style="margin:0">
+      <div class="mapwrap"><div class="map" id="map" role="img" aria-label="Positioning map: Organized Therapy alone in the corner that sells the feeling across whole life changes">
+        <div class="gap"><span>Open space</span></div>
+        <div class="ax x"><span>Sells the look</span><span>Sells the feeling</span></div>
+        <div class="ax y"><span>One room</span><span>Whole life change</span></div>
+      </div></div>
+      <figcaption class="small muted">Where each kind of business sits is my read of the Long Island category, not survey data.</figcaption>
+    </figure>
+  </div>
+</header>
+
+<nav class="scroll" aria-label="Sections">
+  <a href="#niche">The niche</a><a href="#who">Who it's for</a><a href="#voice">Voice and look</a><a href="#heart">The heart of 2027</a><a href="#bigmoves">Big Moves</a><a href="#pillars">Content pillars</a><a href="#trends">TikTok trend map</a><a href="#platforms">Platforms</a><a href="#calendar">Calendar</a><a href="#launch">TikTok launch</a><a href="#connected">Connected Home</a><a href="#hooks">Hook bank</a><a href="#measure">Measures</a><a href="#ops">Guardrails</a>
+</nav>
+
+<section class="band" id="niche">
+  <div class="wrap two">
+    <div>
+      <h2>The niche: therapeutic organizing for life's big moves</h2>
+      <p class="state">For Long Island households in the middle of a big change, Organized Therapy is the luxury organizing and move management team that makes home feel calm again: judgment-free, done for you, and built around how you actually live.</p>
+      <p>"Luxury organizer" is a crowded label on Long Island. "The team you call when life is changing and the house has to keep up" is not. It suits the name, the reviews and the move management service Organized Therapy already sells, and it attracts the highest-value jobs: whole-home moves, downsizing and multi-day projects instead of a single shelf.</p>
+    </div>
+    <div>
+      <h3>Why Organized Therapy can own it: the proof is already on the website</h3>
+      <ul class="list" id="proof"></ul>
+    </div>
+  </div>
+</section>
+
+<section class="band greige" id="who">
+  <div class="wrap">
+    <h2>Who it's for: four households, one need for things to feel calm again</h2>
+    <div class="cards" id="personas"></div>
+    <p class="small muted" style="margin-top:12px">Spring moving season, January resets and the holidays are when each of these households is most likely to book. The calendar below follows them.</p>
+  </div>
+</section>
+
+<section class="band" id="voice">
+  <div class="wrap two">
+    <div>
+      <h2>Voice: calm, expert and never judging</h2>
+      <div style="overflow-x:auto"><table class="stack" id="voiceTbl"><thead><tr><th>We are</th><th>We're never</th></tr></thead><tbody></tbody></table></div>
+      <h3 style="margin-top:22px">Words to use</h3>
+      <p id="wordsUse"></p>
+      <h3>Words to leave out</h3>
+      <p id="wordsAvoid"></p>
+    </div>
+    <div>
+      <h2>Look: Organized Therapy's own identity, everywhere</h2>
+      <p>From the Organized Therapy branding kit: light first, on warm white, with soft greige and blush sections, the tan accent kept for rules and highlights, and all type in Dark #414141. Social matches it exactly, so a reel, the website and a consult proposal read as one brand.</p>
+      <div class="swatches" id="sw"></div>
+      <ul class="list" id="lookList"></ul>
+    </div>
+  </div>
+</section>
+
+<section class="band black" id="heart">
+  <div class="wrap two">
+    <div>
+      <h2>The heart of 2027: the THERAPY in Organized Therapy</h2>
+      <p>Clients always say, &ldquo;Your house must be so organized.&rdquo; Victoria's honest answer is no. Her oven is full of pots and pans, she has a six- and an eight-year-old, and some days she's just as overwhelmed as anyone. She chooses to live lighter. That honesty is the brand: vulnerable, not polished-perfect.</p>
+      <p>Service is the other half. Organized Therapy gives back every season, and what clients let go of keeps doing good.</p>
+      <p class="small muted">Victoria's own story, including recovery and the 12 steps, belongs on her new podcast, in her words and at her pace. Captions point to it; they never retell it.</p>
+    </div>
+    <ul class="list" id="heartList"></ul>
+  </div>
+</section>
+
+<section class="band black" id="bigmoves">
+  <div class="wrap two">
+    <div>
+      <h2>The niche in every video: Big Moves</h2>
+      <p>Every piece of content says who Organized Therapy is for in the first second: people in the middle of a move, a downsize or a new chapter. Hooks name the moment ("Moving in 2027?", "Downsizing after 30 years?", "POV: you booked white-glove move management"), and every video ends on the same brand card, which leads with the feeling: <b>We give you your calm back · Luxury, white-glove, bespoke home organizing · Long Island · NYC · Westchester · NJ</b>, with one clear call to book a complimentary consult.</p>
+      <p>The campaign line is the brand kit's tagline: <b>Creating space for what matters most.</b></p>
+      <p class="small muted">Hashtag <b>#movemanagement</b> on every post, alongside the location and service hashtags. Check that it's unused before launch.</p>
+    </div>
+    <ul class="list" id="device"></ul>
+  </div>
+</section>
+
+<section class="band" id="pillars">
+  <div class="wrap">
+    <h2>Five content pillars, weighted toward the transformation and the method</h2>
+    <div id="mix" style="max-width:820px;margin-bottom:18px"></div>
+    <div id="pill"></div>
+  </div>
+</section>
+
+<section class="band sage" id="trends">
+  <div class="wrap">
+    <h2>TikTok trend map: what's working in organizing now, and Organized Therapy's version of it</h2>
+    <p class="muted">Formats outlast sounds. Pick the trending sound in the app each week; use these formats all season.</p>
+    <div style="overflow-x:auto"><table class="stack" id="trendTbl"><thead><tr><th>Trend or format</th><th>What it is</th><th>Organized Therapy's version</th><th>Pillar</th></tr></thead><tbody></tbody></table></div>
+    <p class="small muted" style="margin-top:12px">Trend sources: <a href="https://www.livingetc.com/advice/tik-tok-organization-trends-to-avoid">Living Etc on trends pros avoid</a> · <a href="https://www.aol.com/lifestyle/4-tiktok-organizing-trends-pros-112300734.html">AOL on trends pros dislike</a> · <a href="https://www.aol.com/lifestyle/decluttering-expert-shares-2026-habits-164021098.html">AOL on 2026 habits</a> · <a href="https://www.homesandgardens.com/solved/easy-organizing-trends-editors-trying-2026">Homes &amp; Gardens 2026 trends</a> · <a href="https://dailydot.com/minimalism-is-making-a-comeback-on-tiktok">Daily Dot on minimalism</a> · <a href="https://www.freedoniagroup.com/blog/don-t-fear-the-mess-how-cluttercore-other-tiktok-trends-can-spark-growth-in-home-organization">Freedonia on cluttercore</a> · <a href="https://blog.hootsuite.com/tiktok-trends/">Hootsuite TikTok trends</a></p>
+  </div>
+</section>
+
+<section class="band" id="platforms">
+  <div class="wrap">
+    <h2>Each platform has one job, and TikTok is the open door</h2>
+    <p class="muted">Organized Therapy is on Instagram, Facebook and Pinterest today, with no TikTok account linked from the website. That's the biggest single gap.</p>
+    <div class="cards" id="plat"></div>
+    <div class="two" style="margin-top:28px">
+      <div>
+        <h3>Instagram bio, rewritten for the niche</h3>
+        <p class="bio" id="bioIg"></p>
+        <button class="copy" type="button" data-copy="bioIg">Copy Instagram bio</button><span class="status" id="st-bioIg" aria-live="polite"></span>
+      </div>
+      <div>
+        <h3>TikTok bio</h3>
+        <p class="bio" id="bioTt"></p>
+        <button class="copy" type="button" data-copy="bioTt">Copy TikTok bio</button><span class="status" id="st-bioTt" aria-live="polite"></span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="band greige" id="calendar">
+  <div class="wrap">
+    <h2>Victoria's calendar: one theme a month, one rhythm every week</h2>
+    <div class="tl"><div class="tlhead"><span>December</span><span>January</span><span>February</span><span>March</span></div><div id="phases"></div></div>
+    <h3 style="margin-top:26px">The weekly rhythm</h3>
+    <div style="overflow-x:auto"><table class="stack" id="week"><thead><tr><th>Day</th><th>Series</th><th>Where</th></tr></thead><tbody></tbody></table></div>
+    <p class="small muted" style="margin-top:10px">Every post has one job: <b>Show</b> (real finished work), <b>Serve</b> (free help), <b>Start</b> (open a conversation) or <b>Stay</b> (keep people close). Comment keywords open the door: <b>READY</b> for a peek at the consult package, <b>CALM</b> for the Calm Start Guide, <b>RESET</b> for the seasonal checklist, <b>NEIGHBOR</b> for what's possible on your street. $0 on ads. Every post is in the <a href="/ot/schedule">schedule</a>.</p>
+    <h3 style="margin-top:26px">The rest of 2027</h3>
+    <div style="overflow-x:auto"><table class="stack" id="year"><thead><tr><th>Month</th><th>Focus</th><th>The play</th></tr></thead><tbody></tbody></table></div>
+  </div>
+</section>
+
+<section class="band" id="launch">
+  <div class="wrap two">
+    <div>
+      <h2>TikTok launch: the first nine posts set up the series</h2>
+      <p>A new account is judged on its first few weeks. These nine posts introduce each series once, so viewers who like one know there's more of it. Post them over three weeks from December 16.</p>
+      <p class="small muted">Claim the handle that matches Instagram (organizedtherapy_), or the closest available, and link it from the website footer next to Instagram, Facebook and Pinterest.</p>
+    </div>
+    <div style="overflow-x:auto"><table class="stack" id="nine"><thead><tr><th>#</th><th>Post</th><th>Series</th></tr></thead><tbody></tbody></table></div>
+  </div>
+</section>
+
+<section class="band greige" id="connected">
+  <div class="wrap">
+    <h2>New offer: The Connected Home, organizing for the tech too</h2>
+    <p class="state">Yes, add it, as part of move management and whole-home projects. Keep it to plug-in and app setup, and send anything hardwired to a licensed partner. A home only feels calm on day one when the lights, Wi-Fi and TV just work.</p>
+    <div class="two">
+      <div>
+        <h3>Why it fits the niche</h3>
+        <ul class="list" id="ctWhy"></ul>
+      </div>
+      <div>
+        <h3>What's in, and what goes to a licensed partner</h3>
+        <ul class="list" id="ctScope"></ul>
+      </div>
+    </div>
+    <h3 style="margin-top:28px">Three ways to sell it</h3>
+    <div class="cards three" id="ctPacks"></div>
+    <p class="small muted" style="margin-top:10px">Package names, hours and prices are starting points for Victoria to set. At the website's published $100 per organizer-hour, a four-hour Smart Start with one organizer comes to $400 before devices.</p>
+    <div class="two" style="margin-top:28px">
+      <div>
+        <h3>Before the first booking</h3>
+        <ul class="list" id="ctPrep"></ul>
+      </div>
+      <div>
+        <h3>Launch content: it films beautifully</h3>
+        <ul class="list" id="ctContent"></ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="band sage" id="hooks">
+  <div class="wrap">
+    <h2>Hook bank: thirty opening lines, by pillar</h2>
+    <p class="muted">Film only true stories: change the details to fit the job and get the client's OK.</p>
+    <ul class="hooks" id="hookList"></ul>
+  </div>
+</section>
+
+<section class="band" id="measure">
+  <div class="wrap two">
+    <div>
+      <h2>Measure bookings, not likes</h2>
+      <p>Saves and shares predict reach; profile visits and link clicks predict consults. The only number that pays is consult requests tagged with a social source, which the Jobber lead-source field already makes possible.</p>
+    </div>
+    <div style="overflow-x:auto"><table class="stack" id="kpi"><thead><tr><th>Measure</th><th>Where it comes from</th><th>Target by March 31</th></tr></thead><tbody></tbody></table></div>
+  </div>
+</section>
+
+<section class="band black" id="ops">
+  <div class="wrap two">
+    <div>
+      <h2>Guardrails that protect a brand called Therapy</h2>
+      <ul class="list" id="guard"></ul>
+    </div>
+    <div>
+      <h2>How it gets made</h2>
+      <ul class="list" id="make"></ul>
+    </div>
+  </div>
+</section>
+
+<footer class="band">
+  <div class="wrap two small">
+    <div><b>Prepared by MK Parrish for Organized Therapy</b><br><a href="https://mkparrish.com/book">mkparrish.com/book</a></div>
+    <div class="muted">Positioning, campaign and calendar are recommendations for Victoria's approval. Brand details come from organizedtherapy.com as saved on December 15, 2026. Package names are suggestions until Organized Therapy decides to offer them. Targets are set against a week-one baseline.</div>
+  </div>
+</footer>
+
+<script>
+{
+const $=s=>document.querySelector(s);
+const li=e=>`<li><b>${e[0]}</b>${e[1]}</li>`;
+
+[["Movers and cleanout crews",8,16],["Home stagers",8,34],["Closet and garage installers",8,56],["Pretty-pantry organizers",28,70],["Container stores and DIY hacks",8,86]]
+ .forEach(([t,x,y])=>$("#map").insertAdjacentHTML("beforeend",`<div class="dot" style="left:${x}%;top:${y}%"><i></i>${t}</div>`));
+$("#map").insertAdjacentHTML("beforeend",`<div class="dot ot" style="left:66%;top:16%"><i></i>Organized Therapy</div>`);
+
+$("#proof").innerHTML=[
+ ["The name","“Organized Therapy” already promises a feeling, not a product."],
+ ["The homepage promise","<q>We don't just organize your space, we will change how it feels to be in it.</q>"],
+ ["The process","<q>We take the anxiety and stress out of the organizing process so you can find the calm you crave.</q>"],
+ ["The reviews","<q>Professional, kind and not judgmental.</q> <q>It's life changing.</q> <q>We are clients for life.</q> Plus 140 five-star Google reviews."],
+ ["The service mix","Move management, closets, garages and holiday décor already cover a household's biggest moments. A Connected Home add-on (below) finishes the job."],
+ ["The people","Victoria, Mary Ellen, Ellie and Abigail are named in reviews. A face people trust is the strongest asset on TikTok."]
+].map(li).join("");
+
+$("#personas").innerHTML=[
+ ["The big move","Families relocating, and empty nesters leaving a home of 20 or 30 years. Need: someone to manage the whole move and unpack them into calm on day one."],
+ ["The full calendar","Two careers, kids and activities. The house never gets a weekend. Need: done-for-you systems and a maintenance visit, not another weekend project."],
+ ["The new chapter","A new baby, blended families, a divorce or the loss of a parent. Need: a kind, discreet team that never judges. Handle with the most care, and never as content without explicit consent."],
+ ["The collection","Wardrobes, handbags, keepsakes and décor worth displaying. Need: storage that protects and shows what they own, like the walk-in closet in this month's reels."]
+].map(p=>`<div><b>${p[0]}</b><span>${p[1]}</span></div>`).join("");
+
+$("#voiceTbl tbody").innerHTML=[
+ ["Calm: short sentences, slow cuts, room to breathe","Loud: shouting text, fast zooms, sirens"],
+ ["Kind: “every home gets here”","Shaming: “hoarder,” “disgusting,” “disaster”"],
+ ["Expert: the why behind each system","Hack-y: “one trick,” product hauls"],
+ ["Discreet: the client's privacy comes first","Gossipy: naming clients, brands or neighborhoods"],
+ ["Warm luxury: quality and ease","Flashy: price tags, logos as the subject"]
+].map(r=>`<tr><td>${r[0]}</td><td>${r[1]}</td></tr>`).join("");
+$("#wordsUse").textContent="Calm, relief, reset, white-glove, ease, a place for everything, done for you, judgment-free, systems that work for you, rediscover.";
+$("#wordsAvoid").textContent="Treatment, heal, anxiety disorder, hoarding, mess shaming, “cheap,” and any clinical or mental-health claim.";
+
+$("#sw").innerHTML=[["#FDFAFA","Light #FDFAFA","Primary background"],["#F1ECE6","Light Accent #F1ECE6","Soft sections"],["#D6C5B1","Accent #D6C5B1","Rules, highlights, sparingly"],["#EDDED8","Dark Accent #EDDED8","Soft accent backgrounds"],["#414141","Dark #414141","All text, logo lockup"]]
+ .map(s=>`<div class="sw"><i style="background:${s[0]}"></i><span><b>${s[1]}</b><br>${s[2]}</span></div>`).join("");
+$("#lookList").innerHTML=[
+ ["Type","On posts: letterspaced serif capitals (Cormorant Garamond) with one script accent word (Pinyon Script), body lines in EB Garamond, and condensed capitals inside the blush arch on reel covers, as the live feed does. Montserrat and Poppins stay for the website and documents."],
+ ["Logo","The supplied logo file as-is: never recolored, stretched, outlined or redrawn, always with clear space on Light #FDFAFA, never over a busy photo. The transparent file for print and overlays. The old gold script graphics are retired."],
+ ["Footage","Real projects, finished after images only. Natural light, warm whites, slow pans."],
+ ["The reels","All launch reels use these colors and fonts and close on the logo card with the move-management offer."]
+].map(li).join("");
+
+$("#device").innerHTML=[
+ ["The end card","Every reel closes on the logo card on Light #FDFAFA: the feeling first (We give you your calm back), then the service area and one call to action."],
+ ["The sound","A consistent soft track under the final shot, so the brand is recognizable with or without the trending sound."],
+ ["The client reaction","When a client agrees, film their first reaction to the room. This is the most persuasive footage the brand can own."],
+ ["The series names","Throwback Reels, Love Notes, Quiet Feed, Saturday Showcase, Sunday Softening. Same names on every platform."],
+ ["The offer","Every post points to one action: book a complimentary consultation."]
+].map(li).join("");
+
+const pillars=[
+ {n:"The relief",w:30,what:"Transformations and walk-throughs that end on the finished room.",series:["The Reveal","Door-open reveals","Closet tours"],ex:"“She hadn't used this closet in two years. Watch her walk in today.”"},
+ {n:"The method",w:25,what:"Expert teaching: edit first, then contain; systems that fit how you live.",series:["Edit First","The 10-Minute Reset","Myth vs method"],ex:"“Stop buying bins. Do this first.”"},
+ {n:"Big moves",w:20,what:"Move management, downsizing and new-chapter projects: the niche's engine.",series:["Big Moves","Moving day in 60 seconds","The first box we unpack"],ex:"“Packed Friday. Unpacked, organized and beds made by Sunday night.”"},
+ {n:"The people",w:15,what:"Victoria, Mary Ellen and the organizers on camera. Judgment-free care, shown.",series:["Ask Victoria","A day on the job","No Judgment Zone"],ex:"“Things clients apologize for that we never even notice.”"},
+ {n:"The season",w:10,what:"Holiday décor and takedown, January resets, spring moves, back to school.",series:["Holiday takedown","Get Organized Month","Spring move season"],ex:"“Your décor, packed and labeled by January 2.”"}
+];
+$("#mix").innerHTML=pillars.map(p=>`<div class="bar"><b>${p.n}</b><i style="width:${p.w/30*100}%"></i><span>${p.w}%</span></div>`).join("");
+$("#pill").innerHTML=pillars.map(p=>`<div class="pillar"><div><h3>${p.n}</h3><span class="small muted">${p.w}% of posts</span></div><div><p style="margin-bottom:8px">${p.what}</p>${p.series.map(s=>`<span class="chip">${s}</span>`).join("")}</div><div><p class="small muted" style="margin:0">Example hook</p><p style="margin:0">${p.ex}</p></div></div>`).join("");
+
+$("#trendTbl tbody").innerHTML=[
+ ["Micro-decluttering and timed resets","10 to 15 minute bursts on one small area, a popular 2026 habit","The 10-Minute Reset: a weekly one-drawer, one-shelf challenge from an organizer, with a timer on screen","The method"],
+ ["Edit first, not more bins","Pros pushing back on storage-first hauls and the “tiny bin epidemic”","Edit First: short myth-busting, with the drawer reel as proof that bins come last","The method"],
+ ["Real homes and cluttercore","Imperfect, lived-in homes instead of showroom perfection","No Judgment Zone: real (client-approved) befores, told with kindness; “every home gets here”","The people"],
+ ["Door-open reveal","The door opens on the beat onto a finished room","The Reveal: walk in slowly, end on the finished room (finished rooms only, per the brand kit)","The relief"],
+ ["Day in my life","Follow one person through a working day","A day on the job with Ellie or Abigail: drive, consult, the reveal","The people"],
+ ["Sunday reset series","A weekly reset ritual people return to","Sunday Reset: one quick reset each Sunday evening","The method"],
+ ["Reply-to-comment videos","Answering a viewer's comment on camera","Ask Victoria: pricing, timing, what to keep, what an organizer actually does","The people"],
+ ["Organizing ASMR","Quiet, satisfying restocks and label reveals","Label-maker ASMR: bins filled and labeled, no music","The relief"],
+ ["POV, “this is your sign”, “tell me without telling me”, “things that just make sense”","Fill-in-the-blank hooks with a trending sound","Already built: the six reels in this month's kit","The relief and the season"],
+ ["Minimalism and calm surfaces","Clear counters and fewer, better things","Calm-surface shots: the bare dining table, the four-item vanity","The relief"]
+].map(r=>`<tr><td><b>${r[0]}</b></td><td>${r[1]}</td><td>${r[2]}</td><td>${r[3]}</td></tr>`).join("");
+
+$("#plat").innerHTML=[
+ ["TikTok · new","Discovery. Reach homeowners who don't know they can hire this. People on camera, raw and warm; about four posts a week; series and reply videos."],
+ ["Instagram · organizedtherapy_","The portfolio and the trust check. Reels, finished-room carousels, the four-step process, daily Stories, and Highlights for Services, Reviews, Moves, Closets and Book."],
+ ["Facebook · OrganizedTherapy","Local word of mouth for 35+ homeowners: reviews, gift cards, cross-posted Reels and helpful posts in community groups where allowed."],
+ ["Pinterest · organizedtherapy","Evergreen search. Pins of systems (pantry, closet, garage, moving checklist) that link to service pages and keep working for months."]
+].map(p=>`<div><b>${p[0]}</b><span>${p[1]}</span></div>`).join("");
+$("#bioIg").textContent="Luxury home organizing + move management\nLong Island · NYC · Westchester · NJ\nWe don't just organize your space. We change how it feels.\nBook a complimentary consultation below";
+$("#bioTt").textContent="The calm-home team. Long Island, NYC, Westchester, NJ. Organizing + moves, judgment-free. #movemanagement";
+
+const phases=[
+ {c:"p1",l:0,w:13,n:"Holidays with Heart · Dec 16–31",d:"Give Calm. The winter drive for hats, scarves and jackets begins, building to an OT community awareness day."},
+ {c:"",l:13,w:29,n:"January Reset · Jan",d:"Holidays packed away, entryways and pantries reset. RESET leads, a Reset pop-by, and a pro bono project for someone in need."},
+ {c:"p3",l:42,w:29,n:"Calm for the People You Love · Feb",d:"Gentler bedrooms and closets. Organizing given as a gift. Give Calm and Love Notes."},
+ {c:"p1",l:71,w:29,n:"Spring Refresh · Mar",d:"Closet rotation, lighter layers, one room at a time back to easy. Spring pop-by and RESET: closets."}
+];
+$("#phases").innerHTML=phases.map(p=>`<div class="ph ${p.c}" style="margin-left:min(${p.l}%,calc(100% - ${p.w<30?"max(45%,"+p.w+"%)":p.w+"%"}));width:${p.w<30?"max(45%,"+p.w+"%)":p.w+"%"}"><b>${p.n}</b><span>${p.d}</span></div>`).join("");
+
+$("#week tbody").innerHTML=[
+ ["Monday","Throwback Reel: an original from the archive, untouched","TikTok, Instagram, Facebook"],
+ ["Tuesday","Love Notes: a note from Victoria or a client's review, word for word","Instagram, Facebook"],
+ ["Wednesday","Quiet Feed: a helpful guide or give-back in stories, groups and Nextdoor","Stories, Facebook groups, Nextdoor"],
+ ["Thursday","Throwback Reel, themed to the month","TikTok, Instagram, Facebook"],
+ ["Friday","Quiet Feed follow-up: DM every keyword comment, then one story","Stories"],
+ ["Saturday","Saturday Showcase: a new edit of real, finished work","TikTok, Instagram, Facebook"],
+ ["Sunday","Sunday Softening: a short reflection on letting go","Instagram, Facebook, Stories"]
+].map(r=>`<tr><td class="n">${r[0]}</td><td>${r[1]}</td><td>${r[2]}</td></tr>`).join("");
+
+$("#year tbody").innerHTML=[
+ ["April","Pantries and kitchens","CALM guide, Saturday Showcase"],
+ ["May","Move season and Mother's Day","NEIGHBOR, street drops"],
+ ["June","Summer-ready homes","READY consult peek"],
+ ["July","Garages and storage","Throwbacks, NEIGHBOR"],
+ ["August","Back to school","RESET: entryway"],
+ ["September","Fall Settle-In","Fall pop-by, CALM"],
+ ["October","Holidays, early and calm","READY, Holiday Helper"],
+ ["November","Holiday Helper in full","Frame It Forward"],
+ ["December","Holidays with heart","Adopt a Reindeer, Give Calm"]
+].map(r=>`<tr><td class="n">${r[0]}</td><td>${r[1]}</td><td>${r[2]}</td></tr>`).join("");
+$("#heartList").innerHTML=[
+ ["Lead with emotion","Calm, relief, room for what matters. Never a list of services."],
+ ["Daily Therapy, twice a week","Love Notes on Tuesday and Sunday Softening on Sunday, fresh every week and never repeated."],
+ ["Give back, all year","The winter drive, a pro bono project every January, and client donations to a homeless shelter."],
+ ["Show up in person","Neighbor cookie bags, seasonal pop-bys and a gift at every consultation."],
+ ["New: the podcast","Every week or two, honest and vulnerable."],
+ ["Real work, real words","Real OT photos with light, natural edits. Reviews from Google, quoted word for word."],
+ ["Who does what","Victoria owns brand direction. Bree Weston approves every post. Mary Kate posts, pulls photos and brings ideas."],
+ ["Who we learn from","@sellingthesuburbs, @gracefulspacesorganizing, @bmooreorganized and @bmooremoving for content; The Minimalists, Mel Robbins and The Language of Letting Go for Sunday Softening."]
+].map(li).join("");
+$("#nine tbody").innerHTML=[
+ ["1","Holiday décor: up, then away (ready)","The season"],
+ ["2","Meet Victoria: why it's called Organized Therapy","The people"],
+ ["3","One drawer, ten bins (ready)","The method"],
+ ["4","Tell me you have a home organizer without telling me (ready)","The relief"],
+ ["5","No Judgment Zone: what we never notice in your home","The people"],
+ ["6","POV: your closet works like a boutique (ready)","The relief"],
+ ["7","This is your sign to start 2027 organized (ready)","The season"],
+ ["8","Ask Victoria: what does an organizer cost?","The people"],
+ ["9","Things that just make sense: the keepsake closet (ready)","The relief"]
+].map(r=>`<tr><td class="n">${r[0]}</td><td>${r[1]}</td><td>${r[2]}</td></tr>`).join("");
+
+const hooks={
+ "The relief":["She hadn't used this closet in two years. Watch her walk in today.","The before stays between us. The after is all hers.","We don't organize spaces. We change how they feel.","Ten seconds of calm. You're welcome.","This closet used to make her late every morning.","Same spot. Same day. Six hours apart."],
+ "The method":["Stop buying bins. Do this first.","A pro organizer's rule: edit, then contain.","Why your pantry falls apart in two weeks.","Ten minutes, one drawer, no excuses.","The tiny-bin trap, and what we do instead.","If you only fix one drawer this year, fix this one."],
+ "Big moves":["Moving day in 60 seconds.","Packed Friday. Unpacked, organized and beds made by Sunday night.","Thirty years in one house. Here's how we help them leave it well.","What a move manager actually does.","The first box we unpack in every move, and why.","Downsizing? Start with the room you use least."],
+ "The people":["A day on the job with Ellie.","Things clients apologize for that we never even notice.","Victoria answers: how much does a home organizer cost?","Why we never say “hoarder.”","What happens in a complimentary consult.","Meet the team that will see your junk drawer, and love it anyway."],
+ "The season":["Your holiday décor, packed and labeled by January 2.","This is your sign to start 2027 organized.","Spring moving season starts now. Here's the timeline.","The gift of calm: give an organizing session.","Back-to-school mudroom in one afternoon.","The garage reset, before the summer cars come out."]
+};
+$("#hookList").innerHTML=Object.entries(hooks).flatMap(([p,hs])=>hs.map(h=>`<li><small>${p}</small>${h}</li>`)).join("");
+
+$("#kpi tbody").innerHTML=[
+ ["Consult requests from social","Jobber lead-source field","5 or more a month, up from the baseline"],
+ ["Profile visits and link clicks","Each app's insights","Doubled from the December baseline"],
+ ["Saves and shares per reel","Each app's insights","Rising month on month; the best signal of reach"],
+ ["TikTok followers","TikTok analytics","A first 1,000 local-leaning followers"],
+ ["Move management inquiries","Jobber requests","Up on the same period last year"],
+ ["Response to comments and DMs","Inbox","Within one business day, every time"]
+].map(r=>`<tr><td><b>${r[0]}</b></td><td>${r[1]}</td><td>${r[2]}</td></tr>`).join("");
+
+$("#guard").innerHTML=[
+ ["Consent first","A signed media release before any home is filmed. No faces, family photos, mail, house numbers or street views without explicit OK."],
+ ["“Therapy” is a feeling, not a treatment","Never imply clinical or mental-health care. Calm, relief and reset are the words."],
+ ["Never shame a home","No “hoarder,” no messy befores on any feed. The brand kit allows finished after images only; befores stay private."],
+ ["Discretion is the luxury","No client names, neighborhoods or price tags. Don't tag luxury brands shown in a closet."],
+ ["New chapters need extra care","Divorce, loss and estate work are told only in general terms, never from a specific client's story without their written wish."]
+].map(li).join("");
+$("#make").innerHTML=[
+ ["Capture on every job","The door opening on the finished room, a label printing, the last bin sliding in, one slow pan. Under five minutes."],
+ ["One content day a month","Victoria and one organizer film Ask Victoria, Edit First and people posts in two hours."],
+ ["MK edits and schedules","Clips become reels through the reel code, then get scheduled in Metricool for Victoria's review."],
+ ["48-hour approval","Bree Weston approves each week's posts in one batch; nothing posts without her yes. Victoria signs off anything in her voice."],
+ ["Monthly review","One page: what was posted, what was saved and shared, and which consults came from social."]
+].map(li).join("");
+
+
+$("#ctWhy").innerHTML=[
+ ["Move-in day is the moment","Families judge the first night by whether the lights, Wi-Fi and TV work. Finishing that turns “unpacked” into “home.”"],
+ ["Tech clutter is clutter","Tangled cords, mystery chargers and five remotes are the junk drawer of the 2020s. The method already applies: edit, then contain, then label."],
+ ["It fits all four households","Movers get a working house, busy families get one app and simple routines, downsizers get fewer, simpler controls, and collectors get display lighting on a schedule."],
+ ["Bigger, longer jobs","An add-on to moves and whole-home projects raises the average job without a new client to find."],
+ ["It sets Organized Therapy apart","Organizers who stop at the shelves can't promise a home that works. Organized Therapy can."]
+].map(li).join("");
+$("#ctScope").innerHTML=[
+ ["In: lights and plugs","Smart bulbs, lamps and plugs paired, grouped by room and named the way the family talks, with scenes like Good morning, Movie night and Away."],
+ ["In: Wi-Fi and devices","Router and mesh placement, phones, tablets, TVs, streaming, speakers and printers connected, plus a guest network."],
+ ["In: cords and chargers","Cable management, a family charging drop zone, every cord and charger labeled."],
+ ["In: the Home Manual","A printed and digital guide to every device by room: what it does, how to reset it, where the warranty lives. No passwords on paper."],
+ ["Partner: anything hardwired","Wall switches, fixtures, thermostats, doorbells, wired cameras and anything at the panel go to a licensed electrician partner."],
+ ["Partner: security systems","Monitored alarm and camera systems go to a licensed security installer."]
+].map(li).join("");
+$("#ctPacks").innerHTML=[
+ ["Tech Tidy · about 2 hours","Cords, chargers and remotes edited, contained and labeled, plus one charging drop zone. Sells on its own and suits a closet or office project."],
+ ["Smart Start · about half a day","Up to about 15 plug-in devices paired, grouped by room and set up with scenes and voice routines, plus the Home Manual and a 20-minute family walk-through."],
+ ["Move-In Connected · add-on to any move","Wi-Fi, lights, TV and speakers working before the first night in the new house, then the Home Manual. The niche's signature offer."]
+].map(p=>`<div><b>${p[0]}</b><span>${p[1]}</span></div>`).join("");
+$("#ctPrep").innerHTML=[
+ ["Train two people, or partner","Have one or two organizers learn one short list of systems well, or bring in a local tech pro as a subcontractor. Expertise is the brand."],
+ ["Pick the ecosystems","Support Apple Home, Google Home and Amazon Alexa, and recommend Matter-compatible devices so things keep working together."],
+ ["Check insurance and licensing","Confirm general liability covers device setup, and agree referral terms with a county-licensed electrician for hardwired work."],
+ ["Privacy protocol","Clients type their own passwords, every account stays in the client's name, and Organized Therapy never keeps logins. Put it in writing on the quote."],
+ ["Pilot first","Offer it to three past clients at an introductory rate, film each one with permission, and set final prices from real hours."]
+].map(li).join("");
+$("#ctContent").innerHTML=[
+ ["“Every light in the house, one tap”","The final shot becomes the lights fading on, room by room, at dusk."],
+ ["“Move-in night: Wi-Fi, lights and TV on before the first box”","A Big Moves reel that shows what no mover does."],
+ ["“The cord drawer, fixed”","Label-maker ASMR on chargers and cables: Tech Tidy in 15 seconds."],
+ ["“What's in our Home Manual”","A carousel of the guide, with no real addresses or account details shown."],
+ ["“Ask Victoria: should my organizer set up my smart home?”","A reply video that introduces the offer in her voice."]
+].map(li).join("");
+document.addEventListener("click",async e=>{const b=e.target.closest("[data-copy]");if(!b)return;const id=b.dataset.copy,box=$("#"+id),st=$("#st-"+id);
+ try{await navigator.clipboard.writeText(box.textContent);st.textContent="Copied"}catch{const r=document.createRange();r.selectNodeContents(box);const s=getSelection();s.removeAllRanges();s.addRange(r);st.textContent="Selected: press Ctrl+C or ⌘C"}});
+}
+</script>
+</body>
+</html>
