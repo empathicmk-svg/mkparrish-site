@@ -1,0 +1,291 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex, nofollow">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Organized Therapy project showcase</title>
+<meta name="claude:search" content="A room-by-room showcase of a finished luxury home organizing project: foyer, dining room, primary bath, a labeled vanity drawer, a storage closet and a walk-in closet, with two closet walk-through videos. White and petal-pink pages with bold condensed headlines, a shelving-unit room index and label-maker tags placed on the photos. A portfolio, case study or before-and-after style gallery for a home organizing business.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700&family=Poppins:wght@400;500&display=swap" rel="stylesheet">
+<style>
+/* Organized Therapy branding kit: Light #FDFAFA ground, Light Accent #F1ECE6 and Dark Accent #EDDED8 fields,
+   Accent #D6C5B1 for rules only, Dark #414141 for all text. Montserrat for headings and body, Poppins for labels.
+   Light first in every theme. The room index is a shelving unit: every room is a labeled bin. */
+:root{color-scheme:light;--bg:#FDFAFA;--ink:#414141;--soft:#414141;--line:#D6C5B1;--field:#F1ECE6;--rose:#414141;--petal:#D6C5B1;--wood:#414141;--tape:#414141;--tapeink:#FDFAFA;--blush:#EDDED8}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:light}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.6 Montserrat,system-ui,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
+img,video{max-width:100%;display:block}
+.band{padding-block:clamp(28px,4vw,60px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1180px;margin:0 auto}
+h1,h2{font-family:Montserrat,system-ui,sans-serif;font-weight:600;line-height:1.08;letter-spacing:-.01em;text-wrap:balance;margin:0}
+h1{font-size:clamp(34px,4.6vw,52px)}
+h2{font-size:clamp(26px,3vw,36px);margin-bottom:14px}
+h3{font-size:18px;margin:0 0 4px}
+p{margin:0 0 12px;max-width:68ch}
+a{color:var(--rose)}
+.muted{color:var(--soft)}
+.small{font-size:14px}
+.pink{background:var(--field)}
+img:not(.logo){filter:saturate(.85) sepia(.05)}
+nav.scroll{display:flex;gap:6px;overflow-x:auto;padding:10px max(5vw,16px);border-bottom:1px solid var(--line);border-top:1px solid var(--line);background:var(--bg)}
+nav.scroll a{flex:none;font-size:14px;text-decoration:none;color:var(--ink);padding:10px 12px;border-radius:999px;min-height:44px;display:inline-flex;align-items:center}
+nav.scroll a:hover,nav.scroll a:focus-visible{background:var(--field);outline:none}
+@media(min-width:900px){nav.scroll{position:sticky;top:0;z-index:5}}
+.top{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:clamp(20px,4vw,56px);align-items:center}
+.from{font-size:15px;color:var(--soft);margin-bottom:14px}
+.lede{font-size:18px;margin-top:16px;max-width:52ch}
+.quote{font-family:Poppins,system-ui,sans-serif;font-weight:400;font-size:21px;line-height:1.35;margin:18px 0 6px;max-width:34ch}
+.btn{display:inline-flex;align-items:center;min-height:48px;padding:10px 22px;border-radius:2px;background:var(--ink);color:var(--bg);text-decoration:none;font-family:Poppins,system-ui,sans-serif;font-weight:500;margin-top:14px}
+.btn:hover,.btn:focus-visible{background:var(--ink);text-decoration:underline;outline:3px solid var(--line);outline-offset:2px}
+.hero{margin:0;position:relative}
+.hero img{width:100%;height:min(78vh,680px);object-fit:cover;border-radius:4px}
+.draft{display:inline-block;font-size:13px;background:var(--field);padding:3px 10px;border-radius:999px;margin-bottom:12px}
+/* shelving unit, from the proposal */
+.unit{margin-top:clamp(22px,3vw,36px);border:10px solid var(--wood);border-top-width:12px;background:var(--field);padding:0 clamp(8px,1.5vw,18px)}
+.shelf{display:grid;grid-template-columns:165px minmax(0,1fr);gap:14px;padding:16px 0 0;border-bottom:8px solid var(--wood);box-shadow:0 6px 0 -2px color-mix(in srgb,var(--wood) 18%,transparent)}
+.shelf:last-child{border-bottom:0;box-shadow:none;padding-bottom:4px}
+.sh{padding-bottom:16px}
+.sh h3{font-family:Montserrat,system-ui,sans-serif;font-weight:600;font-size:19px;line-height:1.15}
+.sh span{font-size:14px;color:var(--soft);display:block;margin-top:4px;line-height:1.35}
+.bins{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;align-items:stretch;padding-bottom:12px}
+.bin{position:relative;display:block;color:var(--ink);text-decoration:none;background:color-mix(in srgb,var(--bg) 70%,transparent);border:1.5px solid color-mix(in srgb,var(--ink) 55%,transparent);border-bottom-width:3px;border-radius:6px 6px 3px 3px;padding:20px 8px 10px;font-size:14px;line-height:1.35;transform-origin:bottom}
+.bin::before{content:"";position:absolute;left:18%;right:18%;top:6px;height:5px;border-radius:3px;background:color-mix(in srgb,var(--ink) 22%,transparent)}
+.bin img{width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:3px;margin-bottom:8px}
+.bin:hover,.bin:focus-visible{outline:3px solid var(--petal);outline-offset:2px}
+.tag{display:inline-block;background:var(--tape);color:var(--tapeink);font-family:Poppins,system-ui,sans-serif;font-weight:500;font-size:13px;padding:2px 7px;border-radius:2px;margin-bottom:6px;letter-spacing:.02em;white-space:nowrap}
+@media (prefers-reduced-motion:no-preference){.bin{animation:drop .5s cubic-bezier(.2,.9,.3,1.2) both;animation-delay:calc(var(--i)*60ms)}@keyframes drop{from{transform:translateY(-14px);opacity:0}to{transform:none;opacity:1}}}
+/* rooms */
+.room{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.35fr);gap:clamp(20px,4vw,48px);align-items:start}
+.room.flip{grid-template-columns:minmax(0,1.35fr) minmax(0,1fr)}
+.room.flip .txt{order:2}
+.list{margin:14px 0 0;padding:0;list-style:none}
+.list li{padding:10px 0;border-top:1px solid var(--line)}
+.list li b{display:block}
+.shots{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.shots figure{margin:0}
+.shots img{width:100%;aspect-ratio:3/4;object-fit:cover;border-radius:4px}
+.shots .wide{grid-column:1/-1}
+.shots .wide img{aspect-ratio:4/3}
+figcaption{font-size:14px;color:var(--soft);margin-top:6px;line-height:1.4}
+/* labeled photos: tags placed on the picture */
+.labeled{position:relative;margin:0}
+.labeled img{width:100%;border-radius:4px}
+.labeled .tag{position:absolute;left:var(--x);top:var(--y);box-shadow:0 1px 3px rgb(0 0 0/.35)}
+.labels{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px}
+.labels .tag{margin:0}
+.vids{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin-top:22px}
+.vids figure{margin:0}
+.vids video{width:100%;aspect-ratio:9/16;object-fit:cover;border-radius:4px;background:#414141}
+.services{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:1px;background:var(--line);border:1px solid var(--line);margin-top:22px}
+.services div{background:var(--bg);padding:16px}
+.services b{display:block;font-family:Montserrat,system-ui,sans-serif;font-weight:600;font-size:20px;line-height:1.2}
+.services span{font-size:14px;color:var(--soft);display:block;margin-top:4px;line-height:1.4}
+footer{border-top:1px solid var(--line)}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(20px,4vw,48px)}
+@media(max-width:900px){.top,.room,.room.flip{grid-template-columns:minmax(0,1fr)}.room.flip .txt{order:0}.hero img{height:min(70vh,560px)}.services{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:720px){.two{grid-template-columns:minmax(0,1fr)}.shelf{grid-template-columns:minmax(0,1fr);gap:4px}.sh{padding-bottom:4px}.bins{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:480px){.vids{grid-template-columns:minmax(0,1fr)}.vids video{max-height:80vh}.services{grid-template-columns:minmax(0,1fr)}}
+@media print{nav.scroll,.vids{display:none}.band{padding-block:18px}.bin{animation:none}.unit,figure{break-inside:avoid}}
+</style>
+</head>
+<body>
+
+<header class="band">
+  <div class="wrap">
+    <div class="top">
+      <div>
+        <img class="logo" src="/ot/showcase/img/ot-logo.png" alt="Organized Therapy, home organizing and move management" width="180" style="width:180px;height:auto;margin:0 0 22px">
+        <span class="draft">Draft for review · homeowner details withheld</span>
+        <div class="from">Organized Therapy · Project showcase · Long Island</div>
+        <h1>Six rooms, one calm home: a finished project, room by room</h1>
+        <p class="lede">From a holiday-ready foyer to a vanity drawer where every product has its own bin, this is what a finished Organized Therapy home looks like. Walk through it room by room below, or jump straight to the closet videos.</p>
+        <p class="quote">Creating space for what matters most.</p>
+        <a class="btn" href="https://organizedtherapy.com">Book a consult at organizedtherapy.com</a>
+      </div>
+      <figure class="hero"><img src="/ot/showcase/img/foyer.jpg" alt="Two-story marble foyer with a tiered crystal chandelier and a curved staircase wrapped in lit garland and chocolate satin bows" fetchpriority="high"></figure>
+    </div>
+
+    <nav class="unit" id="shelves" aria-label="Rooms in this project"></nav>
+  </div>
+</header>
+
+<nav class="scroll" aria-label="Sections">
+  <a href="#foyer">Foyer</a><a href="#dining">Dining room</a><a href="#bath">Primary bath</a><a href="#drawer">Vanity drawer</a><a href="#storage">Storage closet</a><a href="#closet">Walk-in closet</a><a href="#videos">Closet videos</a><a href="#book">Book a consult</a>
+</nav>
+
+<section class="band" id="foyer">
+  <div class="wrap room">
+    <div class="txt">
+      <h2>The foyer is dressed for the season without a single cluttered surface</h2>
+      <p>Garland follows the full curve of the stair and the balcony rail, so the decorating reads as part of the architecture. Everything else stays clear: the marble floor, the console and the round table under the stair.</p>
+      <ul class="list" id="foyerList"></ul>
+    </div>
+    <div class="shots">
+      <figure class="wide"><img src="/ot/showcase/img/foyer-2.jpg" alt="The staircase from the front door, with framed art and a dark console along the right wall" loading="lazy" style="aspect-ratio:auto;max-height:720px;width:100%;object-fit:cover"><figcaption>From the front door: art and console on one wall, the garlanded stair on the other.</figcaption></figure>
+    </div>
+  </div>
+</section>
+
+<section class="band pink" id="dining">
+  <div class="wrap room flip">
+    <div class="txt">
+      <h2>The dining room is set for guests, with the serving pieces on display</h2>
+      <p>The table stays bare so the room is ready the moment company arrives. Serving boards and glassware live in the built-in beside the door, where they can be seen and reached.</p>
+      <ul class="list" id="diningList"></ul>
+    </div>
+    <div class="shots">
+      <figure class="wide"><img src="/ot/showcase/img/dining.jpg" alt="Long dark wood dining table with cream upholstered chairs, a crystal pendant cluster and a large framed artwork" loading="lazy" style="aspect-ratio:4/3;object-position:50% 40%"><figcaption>Cream chairs, a clear table top and the built-in cabinet at left.</figcaption></figure>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="bath">
+  <div class="wrap room">
+    <div class="txt">
+      <h2>In the primary bath, the counter holds only what gets used every day</h2>
+      <p>A tissue box, hand soap, a diffuser and the charging toothbrush and water flosser are all that stay out. Everything else goes in the drawers below, each one set up like the drawer in the next section.</p>
+      <ul class="list" id="bathList"></ul>
+    </div>
+    <div class="shots">
+      <figure><img src="/ot/showcase/img/vanity.jpg" alt="Grey vanity with a marble top, a few items on the counter and twin glass wall sconces" loading="lazy"><figcaption>The vanity, kept to a few daily items.</figcaption></figure>
+      <figure><img src="/ot/showcase/img/bath.jpg" alt="Freestanding tub between two windows on a marble floor, under a crystal chandelier" loading="lazy"><figcaption>The soaking tub, with the floor kept clear.</figcaption></figure>
+      <figure class="wide"><img src="/ot/showcase/img/chandelier.jpg" alt="Close view of a rectangular crystal chandelier over the bath" loading="lazy"><figcaption>The crystal chandelier over the tub.</figcaption></figure>
+    </div>
+  </div>
+</section>
+
+<section class="band pink" id="drawer">
+  <div class="wrap room flip">
+    <div class="txt">
+      <h2>Inside the vanity, every product category has a bin sized to fit it</h2>
+      <p>Clear acrylic bins split one deep drawer into ten zones. Tall tubes stand in a row, small jars sit together, and spare brush heads stay in their box at the back. Every bin is labeled on the photo where it sits.</p>
+      <ul class="list" id="drawerList"></ul>
+    </div>
+    <figure class="labeled" id="drawerPic"><img src="/ot/showcase/img/drawer.jpg" alt="Open vanity drawer divided by clear acrylic bins holding toothbrushes, toothpaste, floss, serums, masks, cleansers and lip care" loading="lazy"></figure>
+  </div>
+</section>
+
+<section class="band" id="storage">
+  <div class="wrap room">
+    <div class="txt">
+      <h2>The storage closet keeps keepsakes in labeled bins and gives luggage its own shelves</h2>
+      <p>Clear bins mean nothing gets lost in a box, and each one carries a label on the front. Suitcases each get a cubby. Hair and spa tools sit low, where they're easy to reach.</p>
+      <div class="labels" id="storeTags" aria-label="Bin labels"></div>
+      <ul class="list" id="storeList"></ul>
+    </div>
+    <div class="shots">
+      <figure><img src="/ot/showcase/img/storage.jpg" alt="Walk-in storage closet with white shelving, labeled clear bins, suitcases and boxed hair tools" loading="lazy"><figcaption>The full closet from the doorway.</figcaption></figure>
+      <figure><img src="/ot/showcase/img/storage-2.jpg" alt="Closer view of labeled clear bins on white shelves above suitcases" loading="lazy" style="object-position:50% 40%"><figcaption>Labeled bins above, luggage below.</figcaption></figure>
+    </div>
+  </div>
+</section>
+
+<section class="band pink" id="closet">
+  <div class="wrap">
+    <div class="room flip">
+      <div class="txt">
+        <h2>The walk-in closet displays handbags like a boutique and keeps belts and sunglasses under glass</h2>
+        <p>Handbags stand upright, spaced so each can be lifted out without moving the others. The island's glass top shows every belt and pair of sunglasses in its own compartment, so getting dressed starts with seeing everything at once.</p>
+        <ul class="list" id="closetList"></ul>
+      </div>
+      <div class="shots">
+        <figure class="wide"><img src="/ot/showcase/img/walkin.jpg" alt="Walk-in closet with a handbag tower, hanging clothes and a glass-topped island of compartments" loading="lazy" style="object-position:50% 45%"><figcaption>The handbag tower, hanging rods and glass-top island.</figcaption></figure>
+      </div>
+    </div>
+    <div id="videos">
+      <h2 style="margin-top:clamp(28px,4vw,48px)">Walk through the closet</h2>
+      <p class="muted">Two short phone clips, without sound.</p>
+      <div class="vids">
+        <figure><video controls muted playsinline loop preload="metadata" poster="/ot/showcase/video/walkin.jpg"><source src="/ot/showcase/video/walkin.mp4" type="video/mp4"></video><figcaption>The full walk-in: island, hanging, shoe wall and handbags. 33 seconds.</figcaption></figure>
+        <figure><video controls muted playsinline loop preload="metadata" poster="/ot/showcase/video/handbags.jpg"><source src="/ot/showcase/video/handbags.mp4" type="video/mp4"></video><figcaption>The handbag shelves up close. 10 seconds.</figcaption></figure>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="book">
+  <div class="wrap">
+    <h2>Every room here started as a consult. Yours can too.</h2>
+    <p>Organized Therapy offers luxury home organizing and move management across Nassau and Suffolk.</p>
+    <div class="services" id="services"></div>
+    <a class="btn" href="https://organizedtherapy.com">Book a consult at organizedtherapy.com</a>
+  </div>
+</section>
+
+<footer class="band">
+  <div class="wrap two small">
+    <div><b>Prepared by MK Parrish for Organized Therapy</b><br>mkparrish.com</div>
+    <div class="muted">A draft for review. The homeowner's name and town are left out, and photo location data has been removed. Confirm the homeowner's permission before this is shared publicly or posted.</div>
+  </div>
+</footer>
+
+<script>
+{
+const $=s=>document.querySelector(s);
+const li=e=>`<li><b>${e[0]}</b>${e[1]}</li>`;
+
+const rooms=[
+ {t:"Living spaces",d:"Where guests arrive<br>and gather",b:[["Foyer","foyer","/ot/showcase/img/foyer-2.jpg","Holiday garland on the stair and landing"],["Dining","dining","/ot/showcase/img/dining.jpg","A table set for guests"]]},
+ {t:"Private spaces",d:"Behind closed doors,<br>where order shows",b:[["Primary bath","bath","/ot/showcase/img/vanity.jpg","Only daily items on the counter"],["Vanity drawer","drawer","/ot/showcase/img/drawer.jpg","Ten bins in one drawer"],["Storage closet","storage","/ot/showcase/img/storage.jpg","Labeled keepsakes and luggage"],["Walk-in closet","closet","/ot/showcase/img/walkin.jpg","Handbags, belts and shoes on display"]]}
+];
+let k=0;
+$("#shelves").innerHTML=rooms.map(s=>`<div class="shelf"><div class="sh"><h3>${s.t}</h3><span>${s.d}</span></div><div class="bins">${s.b.map(b=>`<a class="bin" href="#${b[1]}" style="--i:${k++}"><img src="${b[2]}" alt="" loading="lazy"><span class="tag">${b[0]}</span><br>${b[3]}</a>`).join("")}</div></div>`).join("");
+
+$("#foyerList").innerHTML=[
+ ["Garland that follows the architecture","Lit greenery traced along the curved rail and across the balcony, so it reads as one line."],
+ ["Bows at a steady rhythm","Chocolate satin bows at each post and along the landing, in one color."],
+ ["A centerpiece under the stair","A tall winter arrangement on the round table fills the curve without blocking the walkway."],
+ ["A clear console","Two framed photos and a diffuser, nothing more."]
+].map(li).join("");
+
+$("#diningList").innerHTML=[
+ ["A clear table","Nothing on the surface between meals."],
+ ["Serving pieces on show","Glass-front cabinets with wine storage above, and boards on display below."],
+ ["One styled surface","The sideboard holds orchids and little else."]
+].map(li).join("");
+
+$("#bathList").innerHTML=[
+ ["Grouped by task","Tooth care and charging stay together at the end of the counter by the outlet."],
+ ["Cords contained","Chargers sit on their bases instead of trailing across the marble."],
+ ["A clear floor","Bath mats only, with nothing stored on the tile."]
+].map(li).join("");
+
+const drawer=[
+ ["Brush heads",13,21.5],["Floss",8,33],["Packets",20,41],["Serums",34,33],["Masks & jars",49,21.5],
+ ["Cleansers",51,42],["Toothbrushes",7,52],["Toothpaste",7,62],["Lip",47,66.5],["Moisturizer",65,66.5]
+];
+$("#drawerPic").insertAdjacentHTML("beforeend",drawer.map(d=>`<span class="tag" style="--x:${d[1]}%;--y:${d[2]}%">${d[0]}</span>`).join(""));
+$("#drawerList").innerHTML=[
+ ["One category per bin","Floss, serums, masks, cleansers and toothpaste each have their own place, so nothing gets buried."],
+ ["Sized to what lives there","Long bins hold toothbrushes and tubes; small ones hold lip balm and travel sizes."],
+ ["Spares at the back","Backup brush heads stay boxed in the back row until they're needed."]
+].map(li).join("");
+
+$("#storeTags").innerHTML=["Memories","Cards","Frames","Photos","Books","Trophies & awards"].map(t=>`<span class="tag">${t}</span>`).join("");
+$("#storeList").innerHTML=[
+ ["Clear bins, labeled fronts","Keepsakes are easy to find without opening every box."],
+ ["A cubby for each suitcase","Luggage stands on its side, one piece per shelf, ready to pull out."],
+ ["Tools low, bulky boxes high","Hair and spa tools sit on the bottom shelves; the bonnet dryer and a spare bag go up top."],
+ ["Hooks by the door","Wall hooks for the bag or coat you grab on the way out."]
+].map(li).join("");
+
+$("#closetList").innerHTML=[
+ ["Handbags on display","Upright, spaced and grouped by size, with the largest totes on the top shelf."],
+ ["Belts and sunglasses under glass","Rolled belts and sunglasses each sit in their own compartment in the island."],
+ ["Double-hang rods","Tops above and pants below, on matching velvet hangers."],
+ ["A shoe wall","Sneakers, flats and heels in rows of cubbies, shown in the walk-through video."]
+].map(li).join("");
+
+$("#services").innerHTML=[
+ ["Home organizing","Room by room, from closets to storage."],
+ ["Move management","Getting the new home set up and settled."],
+ ["Custom closets","Shelving, islands and display storage."],
+ ["Holiday décor","Seasonal decorating, takedown and storage."]
+].map(s=>`<div><b>${s[0]}</b><span>${s[1]}</span></div>`).join("");
+}
+</script>
+</body>
+</html>
