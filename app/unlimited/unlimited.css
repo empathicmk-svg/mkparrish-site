@@ -1,0 +1,67 @@
+/* Scoped overrides for /unlimited.
+   The site's global form styles (globals.css, "FORM ELEMENTS") are unlayered, so
+   they beat Tailwind utilities. Ordinary field labels keep the site's eyebrow
+   look; these rules only cover the app's checkbox rows and bare inputs. */
+
+.unl input,
+.unl textarea,
+.unl select {
+  font-size: 1rem; /* 16px keeps iOS from zooming on focus */
+}
+
+.unl label.unl-row {
+  display: flex;
+  margin: 0;
+  font-size: inherit;
+  font-weight: inherit;
+  letter-spacing: normal;
+  text-transform: none;
+  color: inherit;
+}
+
+.unl input[type="checkbox"] {
+  width: 1.25rem;
+  height: 1.25rem;
+  padding: 0;
+  border: 0;
+  background: none;
+  flex: none;
+  accent-color: var(--color-petal);
+}
+
+.unl input[type="range"] {
+  padding: 0;
+  border: 0;
+  background: none;
+  accent-color: var(--color-petal);
+}
+
+.unl input[type="file"] {
+  padding: 0.5rem 0;
+  border: 0;
+  background: none;
+}
+
+.unl input.unl-bare {
+  border: 0;
+  background: transparent;
+  padding: 0.25rem 0;
+  box-shadow: none;
+}
+
+.unl input.unl-word {
+  border: 0;
+  border-bottom: 2px solid var(--color-petal);
+  background: transparent;
+  padding: 0 0 0.25rem;
+  font-family: var(--font-serif);
+  font-size: 2.25rem;
+  font-style: italic;
+  font-weight: 700;
+  color: var(--color-white);
+  box-shadow: none;
+}
+
+.unl dialog::backdrop {
+  background: rgba(0, 0, 0, 0.75);
+}

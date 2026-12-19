@@ -6,9 +6,9 @@ import { usePathname } from "next/navigation";
  * Hides the marketing chrome (nav, footer, drawers, popups) on standalone
  * routes. `/links` is the Instagram/TikTok link-in-bio page and should open as
  * a single clean card; `/natures-value`, `/ideals` and `/adp` are private pitch
- * pages linked from resumes.
+ * pages linked from resumes; `/unlimited` is a private planner app.
  */
-const BARE_ROUTES = ["/adp", "/ideals", "/links", "/natures-value"];
+const BARE_ROUTES = ["/adp", "/ideals", "/links", "/natures-value", "/unlimited"];
 
 export default function SiteChrome({ children }: { children: React.ReactNode }) {
   const pathname = usePathname();
