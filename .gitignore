@@ -69,3 +69,8 @@ sales/data/
 /.venv-upscale/
 /esrgan/
 realesrgan-ncnn-vulkan-*.zip
+
+# Customer thank-you letters: names stay out of this public repo
+/marketing/mercedes-smithtown/letters/*.json
+!/marketing/mercedes-smithtown/letters/example.json
+/output/mercedes-smithtown/letters/

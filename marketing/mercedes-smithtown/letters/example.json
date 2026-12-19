@@ -1,0 +1,25 @@
+{
+  "slug": "example-gla250",
+  "date": "December 19, 2026",
+  "to": [
+    "First Customer",
+    "Second Customer"
+  ],
+  "salutation": "Dear First and Second,",
+  "vehicle": "2026 Mercedes-Benz GLA 250",
+  "body": [
+    "Thank you for choosing Mercedes-Benz of Smithtown, and for letting me be part of bringing home your new <strong>2026 GLA 250</strong>. It was a pleasure working with you both, and I hope driving it home felt every bit as good as it looked.",
+    "Your GLA is built to make every drive a little easier and a lot more enjoyable, from the turbocharged punch when you merge onto the LIE to the MBUX system that learns your favorites and answers to “Hey Mercedes.” Over the next few weeks you’ll keep finding new things you love about it. Whenever a question comes up, big or small, I’m only a call or text away.",
+    "I’m always happy to help you:"
+  ],
+  "list": [
+    "Pair a phone, set up driver profiles or fine-tune your MBUX settings",
+    "Get the most out of the Mercedes me connect app: remote start, lock and vehicle status",
+    "Book your first scheduled service with our team when the time comes"
+  ],
+  "closing": [
+    "Wishing you both a wonderful holiday season and many happy miles ahead in your new Mercedes. If a friend or family member is thinking about a Mercedes-Benz of their own, I would be honored if you sent them my way.",
+    "Welcome to the Mercedes-Benz family."
+  ],
+  "signoff": "With gratitude,"
+}
