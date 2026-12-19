@@ -1,24 +1,24 @@
 import { useId } from "react";
 import type { TileKind } from "./data";
 
-// Flat illustrations for the vision board, drawn in the site palette:
-// void → lipstick backgrounds, blush and petal forms, rose highlights.
+// Flat illustrations for the vision board in the pastel rainbow theme:
+// one rainbow hue per dream, white and blush forms, plum details.
 
 const BG: Record<TileKind, [string, string]> = {
-  home: ["#B43259", "#1A0710"],
-  heart: ["#D94F7C", "#2A0A17"],
-  body: ["#B43259", "#110308"],
-  style: ["#8E2246", "#080808"],
-  career: ["#5E1A31", "#080808"],
-  car: ["#B43259", "#170510"],
-  grow: ["#7A2140", "#0C0306"],
-  money: ["#D94F7C", "#1A0710"],
+  home: ["#FFA9D6", "#C779E0"],
+  heart: ["#FFC08A", "#FF7FAE"],
+  body: ["#FFE380", "#FF9F6B"],
+  style: ["#FF95CC", "#9A72FF"],
+  career: ["#8DD3FF", "#7B82FF"],
+  car: ["#94E8BC", "#3FB4D0"],
+  grow: ["#BDF2A4", "#3FBF8F"],
+  money: ["#FFE380", "#F6A93B"],
 };
 
-const B = "#FFE0EC"; // blush, lit face
-const P = "#FFB5D0"; // petal, shade face
-const R = "#F58CAD"; // rose
-const V = "#2A0A17"; // deep wine detail
+const B = "#FFFFFF"; // lit face
+const P = "#FFE3F2"; // shade face
+const R = "#FFD36E"; // sunshine highlight
+const V = "#5B3A8C"; // plum detail
 
 function Shapes({ k }: { k: TileKind }) {
   switch (k) {
@@ -56,7 +56,7 @@ function Shapes({ k }: { k: TileKind }) {
           <path d="M70 200 C90 200 110 150 150 120 L200 95 C215 90 225 100 218 112 L180 175 L180 225 H170 L168 180 C140 205 110 215 70 215Z" fill={B} />
           <path d="M70 200 C90 200 110 150 150 120 L160 140 C130 165 105 200 70 215Z" fill={P} />
           <rect x="204" y="140" width="20" height="70" fill={R} />
-          <path d="M204 140 L214 108 L224 140Z" fill="#D94F7C" />
+          <path d="M204 140 L214 108 L224 140Z" fill="#FF6FAE" />
         </>
       );
     case "career":
@@ -73,8 +73,8 @@ function Shapes({ k }: { k: TileKind }) {
         <>
           <path d="M50 185 C55 160 75 150 95 148 L120 120 C128 112 138 110 150 110 H185 C200 110 210 118 218 130 L232 150 C245 154 250 165 250 185Z" fill={B} />
           <path d="M128 125 H180 L195 148 H110Z" fill={V} />
-          <circle cx="95" cy="190" r="20" fill="#080808" />
-          <circle cx="205" cy="190" r="20" fill="#080808" />
+          <circle cx="95" cy="190" r="20" fill="#3D2A5C" />
+          <circle cx="205" cy="190" r="20" fill="#3D2A5C" />
           <circle cx="95" cy="190" r="8" fill={R} />
           <circle cx="205" cy="190" r="8" fill={R} />
           <rect x="30" y="215" width="220" height="5" fill={P} />
@@ -116,7 +116,7 @@ export default function TileArt({ k }: { k: TileKind }) {
         </linearGradient>
       </defs>
       <rect width="280" height="260" fill={`url(#${id})`} />
-      <circle cx="230" cy="40" r="90" fill="#FFB5D0" opacity="0.08" />
+      <circle cx="230" cy="40" r="90" fill="#FFFFFF" opacity="0.18" />
       <Shapes k={k} />
     </svg>
   );
