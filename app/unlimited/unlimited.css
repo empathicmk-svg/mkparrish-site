@@ -1,67 +1,330 @@
-/* Scoped overrides for /unlimited.
-   The site's global form styles (globals.css, "FORM ELEMENTS") are unlayered, so
-   they beat Tailwind utilities. Ordinary field labels keep the site's eyebrow
-   look; these rules only cover the app's checkbox rows and bare inputs. */
+/* ═══════════════════════════════════════════════════════════════
+   /unlimited — "Me, Unlimited" theme: pastel rainbow, soft and rounded.
 
+   Every colour in UnlimitedApp.tsx is a named role (unl-ink, unl-accent,
+   unl-card…). To recolour the app, change the variables in `.unl` below;
+   nothing in the component needs to change.
+
+   Why the !important and the scoped overrides: the site's globals.css is
+   unlayered and sets `* { border-radius: 0 !important }`, dark form fields,
+   uppercase labels and Bebas display type. Unlayered rules beat Tailwind
+   utilities, so this route restates what it needs inside `.unl`.
+   ═══════════════════════════════════════════════════════════════ */
+
+.unl {
+  /* Palette */
+  --bg: #fff8fd;
+  --ink-strong: #2e1a47;
+  --ink: #3d2a5c;
+  --soft: #5f4b7c;
+  --mute: #8a77a3;
+  --accent: #c2367f;         /* bubblegum, AA on white */
+  --accent-soft: #ffe3f2;
+  --line: #eadcf5;
+  --card: rgba(255, 255, 255, 0.82);
+  --field: #ffffff;
+  --track: #f1e6fa;
+
+  --r1: #ff8fc8; /* pink */
+  --r2: #ffb37a; /* peach */
+  --r3: #ffe07a; /* lemon */
+  --r4: #8ee3b0; /* mint */
+  --r5: #7ccbff; /* sky */
+  --r6: #b39cff; /* lavender */
+  --rainbow: linear-gradient(90deg, var(--r1), var(--r2), var(--r3), var(--r4), var(--r5), var(--r6));
+  --rainbow-deep: linear-gradient(90deg, #e2559b, #f07c3a, #d9a400, #23a866, #2b8fe0, #8a5cf6);
+
+  /* Shape */
+  --radius: 24px;
+  --radius-sm: 16px;
+
+  /* Type: Fredoka for headings, Nunito for text (loaded with next/font) */
+  --font-display: var(--font-fredoka), "Fredoka", ui-rounded, system-ui, sans-serif;
+  --font-text: var(--font-nunito), "Nunito", ui-rounded, system-ui, sans-serif;
+
+  background: var(--bg);
+  color: var(--ink);
+  font-family: var(--font-text);
+  cursor: auto;
+}
+
+/* Dreamy sky behind the header */
+.unl-sky {
+  background:
+    radial-gradient(40% 50% at 8% 10%, rgba(255, 143, 200, 0.45), transparent 70%),
+    radial-gradient(35% 45% at 38% 0%, rgba(255, 224, 122, 0.45), transparent 70%),
+    radial-gradient(40% 50% at 70% 8%, rgba(124, 203, 255, 0.45), transparent 70%),
+    radial-gradient(35% 45% at 96% 18%, rgba(179, 156, 255, 0.5), transparent 70%),
+    radial-gradient(45% 40% at 55% 45%, rgba(142, 227, 176, 0.3), transparent 70%);
+}
+
+/* ── Type ─────────────────────────────────────────────────────── */
+.unl [class*="font-display"] {
+  font-family: var(--font-display) !important;
+  font-weight: 600 !important;
+  letter-spacing: -0.01em;
+  text-transform: none;
+}
+.unl .font-serif {
+  font-family: var(--font-display);
+  font-style: normal;
+}
+.unl .font-body,
+.unl .font-mono {
+  font-family: var(--font-text);
+}
+.unl .font-mono { font-variant-numeric: tabular-nums; }
+.unl h1.font-display { letter-spacing: -0.03em; line-height: 0.95 !important; }
+
+.unl .eyebrow {
+  font-family: var(--font-display);
+  font-size: 0.95rem;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  text-transform: none;
+  color: var(--accent);
+}
+.unl .unl-lead { color: var(--soft); font-size: clamp(1.05rem, 2vw, 1.3rem); line-height: 1.6; }
+.unl .unl-rainbow-text {
+  background: var(--rainbow-deep);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+/* ── Colour roles ─────────────────────────────────────────────── */
+.unl .unl-ink-strong { color: var(--ink-strong); }
+.unl .unl-ink { color: var(--ink); }
+.unl .unl-soft { color: var(--soft); }
+.unl .unl-mute { color: var(--mute); }
+.unl .unl-accent { color: var(--accent); }
+.unl .unl-accent-soft { color: var(--accent-soft); }
+.unl .unl-on-fill { color: var(--ink-strong); }
+.unl .unl-line { border-color: var(--line); }
+.unl .unl-line-accent { border-color: var(--r1); }
+.unl .unl-card { background: var(--card); }
+.unl .unl-field { background: var(--field); }
+.unl .unl-track { background: var(--track); border-radius: 999px !important; }
+.unl .unl-fill { background: var(--rainbow); border-radius: 999px !important; }
+.unl .unl-fill-warn { background: linear-gradient(90deg, var(--r2), #ff7a7a); border-radius: 999px !important; }
+.unl .unl-hover-accent:hover,
+.unl .group:hover .unl-group-accent { color: var(--accent); }
+.unl .unl-hover-ink:hover { color: var(--ink-strong); }
+.unl .unl-hover-line:hover { border-color: var(--r1); }
+.unl .unl-glow { box-shadow: 0 10px 40px rgba(255, 143, 200, 0.35); }
+
+.unl a { color: var(--accent); }
+.unl a:hover { color: var(--ink-strong); }
+.unl p { color: inherit; }
+.unl :focus-visible { outline: 3px solid var(--r6); outline-offset: 3px; }
+.unl ::selection { background: var(--r3); color: var(--ink-strong); }
+
+/* ── Surfaces ─────────────────────────────────────────────────── */
+.unl .unl-panel {
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: var(--radius) !important;
+  box-shadow: 0 8px 30px rgba(140, 100, 200, 0.08);
+  backdrop-filter: blur(8px);
+}
+.unl .unl-hero-card {
+  border-radius: calc(var(--radius) + 8px) !important;
+  background:
+    radial-gradient(70% 60% at 0% 0%, rgba(255, 143, 200, 0.55), transparent 70%),
+    radial-gradient(60% 60% at 100% 0%, rgba(124, 203, 255, 0.5), transparent 70%),
+    radial-gradient(70% 70% at 50% 100%, rgba(255, 224, 122, 0.5), transparent 70%),
+    #fff;
+  border: 1px solid #fff;
+  box-shadow: 0 20px 60px rgba(179, 156, 255, 0.3);
+}
+.unl .unl-release {
+  border-radius: calc(var(--radius) + 8px) !important;
+  background:
+    radial-gradient(60% 50% at 50% 0%, rgba(179, 156, 255, 0.35), transparent 70%),
+    linear-gradient(180deg, #f6efff, #fff6fb);
+  border: 1px solid var(--line);
+}
+.unl .border-l-2.unl-line-accent { border-left-width: 4px; border-image: linear-gradient(180deg, var(--r1), var(--r6)) 1; }
+
+.unl .unl-tile-shade { background: linear-gradient(180deg, transparent 30%, rgba(46, 26, 71, 0.78)); }
+.unl button.group { border-radius: var(--radius) !important; border-color: transparent; box-shadow: 0 10px 30px rgba(140, 100, 200, 0.18); transition: transform 0.3s, box-shadow 0.3s; }
+.unl button.group:hover { transform: translateY(-3px); box-shadow: 0 16px 40px rgba(255, 143, 200, 0.4); }
+.unl button.group .unl-accent-soft { color: #fff; opacity: 0.92; }
+.unl button.group .unl-ink-strong { color: #fff; text-shadow: 0 2px 12px rgba(46, 26, 71, 0.35); }
+.unl button.group .unl-track { background: rgba(255, 255, 255, 0.35); }
+
+/* ── Navigation ───────────────────────────────────────────────── */
+.unl .unl-nav {
+  background: rgba(255, 248, 253, 0.85);
+  backdrop-filter: blur(14px);
+  border-block: 1px solid var(--line);
+}
+.unl .unl-tab {
+  flex: none;
+  display: flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 0 18px;
+  border-radius: 999px !important;
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: 0.95rem;
+  color: var(--soft);
+  transition: background 0.2s, color 0.2s;
+}
+.unl .unl-tab:hover { background: var(--accent-soft); color: var(--ink-strong); }
+.unl .unl-tab.is-on { background: var(--rainbow); color: var(--ink-strong); box-shadow: 0 4px 16px rgba(255, 143, 200, 0.35); }
+
+/* ── Controls ─────────────────────────────────────────────────── */
+.unl .unl-btn,
+.unl .unl-btn-ghost,
+.unl .unl-chip {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  min-height: 44px;
+  border-radius: 999px !important;
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: 0.98rem;
+  cursor: pointer;
+  transition: transform 0.2s, box-shadow 0.2s, background 0.2s;
+}
+.unl .unl-btn {
+  padding: 0 1.5rem;
+  border: 0;
+  background: var(--rainbow);
+  color: var(--ink-strong);
+  box-shadow: 0 6px 20px rgba(255, 143, 200, 0.4);
+}
+.unl .unl-btn:hover { transform: translateY(-2px); box-shadow: 0 10px 28px rgba(179, 156, 255, 0.5); color: var(--ink-strong); }
+.unl .unl-btn-ghost {
+  padding: 0 1.25rem;
+  border: 2px solid var(--line);
+  background: #fff;
+  color: var(--ink);
+}
+.unl .unl-btn-ghost:hover { border-color: var(--r6); color: var(--ink-strong); }
+.unl .unl-chip {
+  padding: 0 1rem;
+  border: 2px solid var(--line);
+  background: #fff;
+  color: var(--soft);
+  font-size: 0.92rem;
+}
+.unl .unl-chip:hover { border-color: var(--r1); color: var(--ink-strong); }
+.unl .unl-chip.is-on { background: var(--rainbow); border-color: transparent; color: var(--ink-strong); }
+.unl .unl-link-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  background: none;
+  border: 0;
+  padding: 0;
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: 0.95rem;
+  color: var(--accent);
+  cursor: pointer;
+}
+.unl .unl-link-btn:hover { color: var(--ink-strong); }
+
+.unl .tag {
+  display: inline-block;
+  padding: 0.2rem 0.75rem;
+  border-radius: 999px !important;
+  border: 0;
+  background: var(--track);
+  color: var(--soft);
+  font-family: var(--font-display);
+  font-size: 0.8rem;
+  font-weight: 600;
+  letter-spacing: 0;
+  text-transform: none;
+}
+.unl .tag.unl-tag-accent { background: #fff; color: var(--accent); box-shadow: 0 2px 10px rgba(255, 143, 200, 0.25); }
+
+/* ── Form fields ──────────────────────────────────────────────── */
+.unl label {
+  font-family: var(--font-text);
+  font-size: 0.9rem;
+  font-weight: 600;
+  letter-spacing: 0;
+  text-transform: none;
+  color: var(--soft);
+}
 .unl input,
 .unl textarea,
 .unl select {
+  font-family: var(--font-text);
   font-size: 1rem; /* 16px keeps iOS from zooming on focus */
+  color: var(--ink);
 }
+.unl .unl-input {
+  width: 100%;
+  padding: 0.8rem 1rem;
+  background: var(--field);
+  border: 2px solid var(--line);
+  border-radius: var(--radius-sm) !important;
+  box-shadow: none;
+}
+.unl .unl-input:focus { border-color: var(--r6); box-shadow: 0 0 0 4px rgba(179, 156, 255, 0.2); }
+.unl .unl-input::placeholder { color: var(--mute); letter-spacing: 0; font-size: 0.95rem; }
 
 .unl label.unl-row {
   display: flex;
   margin: 0;
   font-size: inherit;
   font-weight: inherit;
-  letter-spacing: normal;
-  text-transform: none;
   color: inherit;
 }
-
 .unl input[type="checkbox"] {
-  width: 1.25rem;
-  height: 1.25rem;
+  width: 1.3rem;
+  height: 1.3rem;
   padding: 0;
   border: 0;
   background: none;
   flex: none;
-  accent-color: var(--color-petal);
+  accent-color: var(--accent);
 }
-
-.unl input[type="range"] {
-  padding: 0;
-  border: 0;
-  background: none;
-  accent-color: var(--color-petal);
+.unl input[type="range"] { padding: 0; border: 0; background: none; accent-color: var(--accent); }
+.unl input[type="file"] { padding: 0.5rem 0; border: 0; background: none; color: var(--soft); }
+.unl .unl-file::file-selector-button {
+  margin-right: 0.75rem;
+  padding: 0.5rem 1rem;
+  border: 2px solid var(--line);
+  border-radius: 999px;
+  background: #fff;
+  color: var(--ink);
+  font-family: var(--font-display);
+  font-weight: 600;
+  cursor: pointer;
 }
-
-.unl input[type="file"] {
-  padding: 0.5rem 0;
-  border: 0;
-  background: none;
-}
-
-.unl input.unl-bare {
-  border: 0;
-  background: transparent;
-  padding: 0.25rem 0;
-  box-shadow: none;
-}
-
+.unl input.unl-bare { border: 0; background: transparent; padding: 0.25rem 0; box-shadow: none; }
 .unl input.unl-word {
   border: 0;
-  border-bottom: 2px solid var(--color-petal);
+  border-bottom: 3px solid var(--r1);
+  border-image: var(--rainbow) 1;
   background: transparent;
   padding: 0 0 0.25rem;
-  font-family: var(--font-serif);
+  font-family: var(--font-display);
   font-size: 2.25rem;
-  font-style: italic;
-  font-weight: 700;
-  color: var(--color-white);
+  font-weight: 600;
+  color: var(--ink-strong);
   box-shadow: none;
 }
 
-.unl dialog::backdrop {
-  background: rgba(0, 0, 0, 0.75);
+/* ── Dialog ───────────────────────────────────────────────────── */
+.unl dialog {
+  border: 0 !important;
+  border-radius: var(--radius) !important;
+  background: #fff;
+  color: var(--ink);
+  box-shadow: 0 30px 80px rgba(46, 26, 71, 0.3);
+}
+.unl dialog::backdrop { background: rgba(46, 26, 71, 0.45); backdrop-filter: blur(4px); }
+
+@media (prefers-reduced-motion: reduce) {
+  .unl * { transition: none !important; }
 }
