@@ -8,19 +8,19 @@ import "./one-day.css";
 const URL = `${SITE_URL}/one-day-at-a-time`;
 
 export const metadata: Metadata = {
-  title: `${TITLE}: A Self-Love and Health Book and App by MK Parrish`,
+  title: `${TITLE}: A Love and Health Book and App for Couples by MK Parrish`,
   description:
-    "One Day at a Time is a self-love and health book written as a single day, hour by hour, with a companion app for a five-minute daily check-in. By MK Parrish.",
+    "One Day at a Time is a love and health book for couples, written as a single day together, hour by hour, with a shared app for a five-minute daily check-in. By MK Parrish.",
   alternates: { canonical: URL },
   openGraph: {
     title: `${TITLE} · MK Parrish`,
-    description: "You don't have to fix your whole life. You have to get through today. A book and an app for that.",
+    description: "You don't have to fix the whole relationship. You have to love each other today. A book and an app for two.",
     url: URL,
     type: "website",
   },
 };
 
-const STATEMENT = ["You don't have to", "fix your whole life.", "You have to get", "through today."];
+const STATEMENT = ["You don't have to", "fix the whole relationship.", "You have to love", "each other today."];
 
 export default function OneDayAtATimePage() {
   return (
@@ -28,20 +28,21 @@ export default function OneDayAtATimePage() {
       {/* ── HERO: a sunrise in the dark ── */}
       <section className="odt-hero" aria-labelledby="odt-title">
         <div className="odt-hero-sun" aria-hidden="true" />
+        <div className="odt-hero-sun odt-hero-sun-two" aria-hidden="true" />
         <div className="odt-hero-horizon" aria-hidden="true" />
         <div className="odt-grain" aria-hidden="true" />
 
         <div className="odt-hero-inner">
-          <p className="odt-kicker">A book and an app by MK Parrish</p>
+          <p className="odt-kicker">A book and an app for two, by MK Parrish</p>
           <h1 id="odt-title" className="odt-title">
             <span className="odt-title-line" style={{ animationDelay: "200ms" }}>One Day</span>
             <span className="odt-title-line odt-title-pink" style={{ animationDelay: "650ms" }}>At a Time</span>
           </h1>
-          <p className="odt-hero-sub">Self-love isn&rsquo;t a makeover. It&rsquo;s a morning.</p>
+          <p className="odt-hero-sub">Love isn&rsquo;t a grand gesture. It&rsquo;s a Tuesday.</p>
           <p className="odt-hero-body">{SUBTITLE}</p>
           <div className="odt-cta-row">
-            <a href="#odt-offers" className="odt-btn odt-btn-solid">Reserve your copy</a>
-            <a href="#odt-app" className="odt-btn odt-btn-ghost">Try the app</a>
+            <a href="#odt-offers" className="odt-btn odt-btn-solid">Reserve your copies</a>
+            <a href="#odt-app" className="odt-btn odt-btn-ghost">Try the app together</a>
           </div>
         </div>
 
@@ -58,7 +59,7 @@ export default function OneDayAtATimePage() {
           </Reveal>
         ))}
         <Reveal delay={800} className="odt-statement-coda">
-          Then do it again tomorrow.
+          Then do it again tomorrow, together.
         </Reveal>
       </section>
 
@@ -68,6 +69,7 @@ export default function OneDayAtATimePage() {
           <Reveal className="odt-cover-wrap">
             <div className="odt-cover" role="img" aria-label={`${TITLE} book cover`}>
               <div className="odt-cover-sun" />
+              <div className="odt-cover-sun odt-cover-sun-two" />
               <div className="odt-cover-line" />
               <p className="odt-cover-author">MK Parrish</p>
               <p className="odt-cover-title">
@@ -75,7 +77,7 @@ export default function OneDayAtATimePage() {
                 <br />
                 <span>At a Time</span>
               </p>
-              <p className="odt-cover-sub">a book about loving yourself back to health</p>
+              <p className="odt-cover-sub">a book for two people loving each other well</p>
             </div>
           </Reveal>
 
@@ -85,18 +87,18 @@ export default function OneDayAtATimePage() {
               <h2 id="odt-book-title" className="odt-h2">
                 Twelve chapters.
                 <br />
-                <em>One day.</em>
+                <em>One day, together.</em>
               </h2>
             </Reveal>
             <Reveal delay={150}>
               <p className="odt-lede">
-                Most self-help asks you to overhaul everything by Monday. This book asks for one day. It is written
-                hour by hour, from the alarm you didn&rsquo;t want to the moment you finally put the phone down, with
-                one small, kind, doable thing in every hour.
+                Most relationship advice asks you to overhaul everything by the weekend. This book asks for one day.
+                It is written hour by hour, from waking up next to each other to the moment you both put the phones
+                down, with one small, kind, doable thing to do for each other in every hour.
               </p>
               <p className="odt-lede">
-                It&rsquo;s about health without punishment, love without losing yourself, and the quiet discipline of
-                coming back. Read it in one sitting, or live it one hour at a time.
+                It&rsquo;s about getting healthy side by side, loving without losing yourselves, and the quiet discipline
+                of coming back to each other. Read it aloud, read it apart, or live it one hour at a time.
               </p>
             </Reveal>
           </div>
@@ -129,7 +131,7 @@ export default function OneDayAtATimePage() {
       {/* ── THE FOUR KINDNESSES ── */}
       <section className="odt-section" aria-labelledby="odt-pillars-title">
         <Reveal>
-          <p className="odt-eyebrow">What it comes back to</p>
+          <p className="odt-eyebrow">What you practice, as a pair</p>
           <h2 id="odt-pillars-title" className="odt-h2">
             The four <em>kindnesses.</em>
           </h2>
@@ -151,13 +153,13 @@ export default function OneDayAtATimePage() {
         <div className="odt-app-grid">
           <div>
             <Reveal>
-              <p className="odt-eyebrow">The companion app</p>
+              <p className="odt-eyebrow">The app for two</p>
               <h2 id="odt-app-title" className="odt-h2">
-                The book, <em>in your pocket.</em>
+                The book, <em>in both your pockets.</em>
               </h2>
               <p className="odt-lede">
-                Five kindnesses a day. Check them off and watch the sun come up. This preview works: try it, and
-                it will remember today in this browser.
+                Five kindnesses each, every day. Check off yours, watch theirs, and see two suns come up together.
+                This preview works: put in your names, try it, and it will remember today in this browser.
               </p>
             </Reveal>
             <ul className="odt-features">
@@ -192,9 +194,9 @@ export default function OneDayAtATimePage() {
         <Reveal>
           <p className="odt-eyebrow">Reserve yours</p>
           <h2 id="odt-offers-title" className="odt-h2">
-            Start <em>today.</em>
+            Start <em>today, together.</em>
           </h2>
-          <p className="odt-lede">Reserve a copy now and MK will send your link the moment it&rsquo;s ready.</p>
+          <p className="odt-lede">Reserve yours now and MK will send your links the moment they&rsquo;re ready.</p>
         </Reveal>
         <div className="odt-offers">
           {OFFERS.map((o, i) => (
@@ -219,19 +221,21 @@ export default function OneDayAtATimePage() {
       {/* ── FINALE ── */}
       <section className="odt-finale" aria-label="Closing">
         <div className="odt-finale-moon" aria-hidden="true" />
+        <div className="odt-finale-moon odt-finale-moon-two" aria-hidden="true" />
         <Reveal>
           <p className="odt-finale-time">11:59 PM</p>
           <p className="odt-finale-line">
-            You got through today.
+            You loved each other today.
             <br />
             <em>Tomorrow can wait.</em>
           </p>
-          <a href="#odt-offers" className="odt-btn odt-btn-solid">Reserve your copy</a>
+          <a href="#odt-offers" className="odt-btn odt-btn-solid">Reserve your copies</a>
         </Reveal>
         <p className="odt-care">
-          This book and app are about everyday self-care, not medical treatment. If you&rsquo;re struggling, please
-          talk to a doctor or someone you trust. In the US, you can call or text <a href="tel:988">988</a> any time
-          to reach the Suicide &amp; Crisis Lifeline.
+          This book and app are about everyday care between partners, not medical treatment or therapy. If a
+          relationship ever feels unsafe, the National Domestic Violence Hotline is free and confidential at{" "}
+          <a href="tel:18007997233">1-800-799-7233</a>, or text START to 88788. If you&rsquo;re struggling, you can
+          call or text <a href="tel:988">988</a> any time to reach the Suicide &amp; Crisis Lifeline.
         </p>
       </section>
     </div>

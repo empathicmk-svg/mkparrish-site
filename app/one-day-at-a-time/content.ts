@@ -1,78 +1,79 @@
 // ─────────────────────────────────────────────────────────────────────────────
-// One Day at a Time: the words on the page, kept apart from the layout so the
-// book's chapters, the app's check-ins and the offers can be edited in one place.
+// One Day at a Time, for couples: the words on the page, kept apart from the
+// layout so the book's chapters, the app's check-ins and the offers can be
+// edited in one place.
 // ─────────────────────────────────────────────────────────────────────────────
 
 import { CONTACT } from "@/app/lib/config";
 
 export const TITLE = "One Day at a Time";
-export const SUBTITLE = "A self-love and health book, and the app that keeps it with you.";
+export const SUBTITLE = "A love and health book for couples, and the app you share.";
 
-/** The book is laid out as one day: each chapter is an hour you live through. */
+/** The book is laid out as one day together: each chapter is an hour you share. */
 export const CHAPTERS: { time: string; title: string; text: string }[] = [
-  { time: "5:47 AM", title: "Wake Up Anyway", text: "You don't have to feel ready. You have to put your feet on the floor." },
-  { time: "6:30 AM", title: "The Glass of Water Is the Whole Ceremony", text: "Small rituals beat big resolutions. Start with the one already in the kitchen." },
-  { time: "7:15 AM", title: "Mirror Rules", text: "Talk to your reflection the way you would talk to your best friend on her worst day." },
-  { time: "9:00 AM", title: "Feed Yourself Like Someone You Love", text: "Not a diet. A decision to stop skipping yourself." },
-  { time: "11:20 AM", title: "Walk It Off, Literally", text: "Ten minutes outside will not fix your life. It will make the next hour lighter." },
-  { time: "1:00 PM", title: "The Slump Is Not a Character Flaw", text: "Low energy is information, not a verdict on who you are." },
-  { time: "3:33 PM", title: "Boundaries Are a Health Practice", text: "Every yes you didn't mean costs your body something. Start counting." },
-  { time: "5:30 PM", title: "Move the Body You Have", text: "Not the one from the photos. The one carrying you right now." },
-  { time: "7:00 PM", title: "Love That Doesn't Cost You Yourself", text: "The loves that heal you and the ones that only keep you busy." },
-  { time: "9:00 PM", title: "The Shower Counts", text: "Some days the victory is small and it is still a victory." },
-  { time: "10:45 PM", title: "Put the Phone in Another Room", text: "Rest is not a reward you earn. It's the ground everything stands on." },
-  { time: "11:59 PM", title: "Tomorrow Can Wait", text: "You got through today. That was the whole assignment." },
+  { time: "6:10 AM", title: "Wake Up on the Same Side", text: "Before the phones, before the news, one minute that belongs to the two of you." },
+  { time: "6:45 AM", title: "Make Two Cups", text: "Love is mostly small, repeated and noticed. Start with the coffee." },
+  { time: "7:30 AM", title: "The Goodbye Kiss Counts", text: "Six seconds, not a peck. Leave the house like it matters, because it does." },
+  { time: "10:00 AM", title: "The Midday Text", text: "Not logistics. One line that says: I'm thinking about you, not the grocery list." },
+  { time: "12:30 PM", title: "Feed Each Other Well", text: "Health is easier when it's shared. Eat like you want the other one around for a long time." },
+  { time: "3:00 PM", title: "Your Moods Are Not a Verdict", text: "A bad afternoon is information, not proof the relationship is failing." },
+  { time: "5:45 PM", title: "The Reunion", text: "The first ten minutes home set the whole night. Arrive on purpose." },
+  { time: "6:30 PM", title: "Move Together", text: "A walk around the block is a workout, a date and a check-in at once." },
+  { time: "8:00 PM", title: "Fight Fair, or Don't Fight Tonight", text: "Say the hard thing kindly, or agree to say it tomorrow. Both are love." },
+  { time: "9:30 PM", title: "Love That Doesn't Cost Either of You Yourself", text: "Two whole people, not two halves. Keep your own light on." },
+  { time: "10:45 PM", title: "Phones Down, Faces Up", text: "Rest is a shared practice. Protect the last hour like a promise." },
+  { time: "11:59 PM", title: "Tomorrow Can Wait", text: "You loved each other today. That was the whole assignment." },
 ];
 
-/** The four kindnesses: what the book and the app come back to every day. */
+/** The four kindnesses, practiced as a pair. */
 export const PILLARS: { word: string; line: string; text: string }[] = [
-  { word: "Body", line: "Water. Food. Movement.", text: "The basics, done gently and done daily, without punishment dressed up as discipline." },
-  { word: "Mind", line: "One thought at a time.", text: "Catch the voice that calls you lazy, and answer it with what's true instead." },
-  { word: "Heart", line: "Love that stays.", text: "Learn which relationships fill you and which only drain you, starting with the one you have with yourself." },
-  { word: "Rest", line: "Permission granted.", text: "Sleep, stillness and the radical act of doing nothing on purpose." },
+  { word: "Body", line: "Healthy, together.", text: "Water, real food and movement are easier to keep when someone you love is keeping them too." },
+  { word: "Mind", line: "Assume the best.", text: "Catch the story that says they don't care, and ask the question instead of writing the ending." },
+  { word: "Heart", line: "Love that stays.", text: "Small, daily attention beats the grand gesture. Notice each other on purpose, every single day." },
+  { word: "Rest", line: "Soft landings.", text: "Sleep, stillness and a home that feels like relief, for both of you." },
 ];
 
-/** The daily check-in in the app. */
+/** The daily check-in in the app. Each partner checks their own. */
 export const CHECKS: { id: string; label: string; hint: string }[] = [
-  { id: "water", label: "Drink water", hint: "One full glass counts." },
-  { id: "nourish", label: "Eat something real", hint: "Something that loves you back." },
-  { id: "move", label: "Move for ten minutes", hint: "A walk, a stretch, a dance." },
-  { id: "rest", label: "Rest on purpose", hint: "Five minutes of nothing at all." },
-  { id: "kind", label: "Say one kind thing to yourself", hint: "Out loud, if you can." },
+  { id: "water", label: "Drink water", hint: "Remind each other." },
+  { id: "meal", label: "Share one real meal", hint: "Phones away for this one." },
+  { id: "move", label: "Move for ten minutes", hint: "Together counts double." },
+  { id: "kiss", label: "A six-second kiss", hint: "Not a peck. Count it." },
+  { id: "thanks", label: "Say one thing you appreciate", hint: "Out loud, specific." },
 ];
 
 /** One line for each day; the app picks today's from the date. */
 export const DAILY_LINES: string[] = [
-  "You don't have to fix your whole life today. Just this hour.",
-  "Drink the water. That's a love letter too.",
-  "Rest is not quitting. It's how you keep going.",
-  "You are allowed to start over at 3 p.m.",
-  "Be the soft place you keep looking for.",
-  "Progress you can't see is still progress.",
-  "Today, choose the version of care you can actually keep.",
-  "Your body is not a project. It's your home.",
-  "Say no to one thing that costs you yourself.",
-  "Small and steady will outlast big and burnt out.",
-  "You made it to today. That counts.",
-  "Love yourself like it's a habit, because it is one.",
-  "Nobody gets it right every day. Just come back.",
-  "Tomorrow can wait. Tonight, rest.",
+  "You don't have to fix the whole relationship today. Just love each other in this hour.",
+  "Ask a real question tonight, then actually listen to the answer.",
+  "Two whole people make a better love than two halves.",
+  "Say thank you for something small. Small is where love lives.",
+  "You can start over at 3 p.m. So can they.",
+  "Be the soft place you both keep looking for.",
+  "A walk together is a date, a workout and a conversation.",
+  "Assume the best about them today. Ask before you decide.",
+  "Protect the last hour of the night. It belongs to you two.",
+  "Love is a habit before it's a feeling.",
+  "Notice them like you did at the beginning.",
+  "Nobody gets it right every day. Just come back to each other.",
+  "Fight the problem, not the person.",
+  "Tomorrow can wait. Tonight, rest together.",
 ];
 
 /** MK's own lines from her published books, quoted word for word. */
 export const QUOTES: { line: string; from: string }[] = [
-  { line: "you take a shower and call it a victory because it is.", from: "Still Here, Still Hers" },
-  { line: "confidence is a gift i am learning to give myself, since no one ever wrapped it for me.", from: "Make My Own Light" },
+  { line: "i know which loves are load-bearing and which are only decorative.", from: "Make My Own Light" },
+  { line: "i will never dim another soul to make my own look brighter.", from: "Make My Own Light" },
+  { line: "i would rather see and ache than be comfortable and asleep.", from: "Make My Own Light" },
   { line: "you are not late. you are simply not on a schedule that was ever yours.", from: "The Meantime" },
   { line: "to be continued is just a longer way of saying i survived.", from: "Make My Own Light" },
-  { line: "i know which loves are load-bearing and which are only decorative.", from: "Make My Own Light" },
 ];
 
 export const APP_FEATURES: { title: string; text: string }[] = [
-  { title: "A five-minute check-in", text: "Water, food, movement, rest and one kind sentence. Nothing more is asked of you." },
-  { title: "Today's line", text: "A sentence from the book each morning, so the words are there when you need them." },
-  { title: "Days, not streaks", text: "The app counts the days you showed up. Miss one and nothing resets. You just come back." },
-  { title: "Private by design", text: "Your check-ins stay on your phone. No feed, no followers, no one keeping score." },
+  { title: "One check-in, two of you", text: "Five small kindnesses each. You see their day, they see yours, and nobody keeps score." },
+  { title: "Today's line", text: "The same sentence from the book on both phones each morning, so you start the day on the same page." },
+  { title: "Days together, not streaks", text: "The app counts the days you showed up for each other. Miss one and nothing resets." },
+  { title: "Private by design", text: "Your check-ins stay between the two of you. No feed, no followers, no audience." },
 ];
 
 function mailto(subject: string, lines: string[]) {
@@ -94,28 +95,28 @@ export const OFFERS: {
     id: "ebook",
     name: "The Ebook",
     price: "$29",
-    note: "PDF and EPUB",
-    points: ["All twelve hours", "Read it on any device", "Journal prompts after each chapter"],
+    note: "One copy, read together",
+    points: ["All twelve hours", "Read it on any device", "Questions for two after each chapter"],
     cta: "Reserve the ebook",
-    href: mailto("Reserve: One Day at a Time (ebook)", ["Hi MK,", "", "Please save me a copy of the One Day at a Time ebook.", ""]),
+    href: mailto("Reserve: One Day at a Time for couples (ebook)", ["Hi MK,", "", "Please save us a copy of the One Day at a Time ebook.", ""]),
   },
   {
-    id: "bundle",
-    name: "Book + App",
-    price: "$44",
-    note: "Paperback, plus the app",
-    points: ["The paperback, shipped", "The companion app", "The ebook, free"],
-    cta: "Reserve the bundle",
-    href: mailto("Reserve: One Day at a Time (book + app)", ["Hi MK,", "", "Please save me the One Day at a Time paperback and app bundle.", ""]),
+    id: "couples-set",
+    name: "The Couples Set",
+    price: "$64",
+    note: "Two paperbacks, one shared app",
+    points: ["Two paperbacks, shipped", "The app, for both of you", "The ebook, free"],
+    cta: "Reserve the set",
+    href: mailto("Reserve: One Day at a Time Couples Set", ["Hi MK,", "", "Please save us the One Day at a Time Couples Set (two paperbacks and the app).", ""]),
     featured: true,
   },
   {
     id: "app",
-    name: "The App",
+    name: "The App for Two",
     price: "Early list",
-    note: "Be the first in",
-    points: ["The daily check-in", "Today's line, every morning", "Your days, kept private"],
+    note: "Be the first couple in",
+    points: ["The shared daily check-in", "Today's line, on both phones", "Your days together, kept private"],
     cta: "Join the early list",
-    href: mailto("Early list: One Day at a Time app", ["Hi MK,", "", "Please add me to the early list for the One Day at a Time app.", ""]),
+    href: mailto("Early list: One Day at a Time app for couples", ["Hi MK,", "", "Please add us to the early list for the One Day at a Time couples app.", ""]),
   },
 ];

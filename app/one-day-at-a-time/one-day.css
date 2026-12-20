@@ -6,6 +6,11 @@
 
 .odt {
   --odt-pad: clamp(1.25rem, 5vw, 3rem);
+  /* Sun and sky colours for the app preview; swap these to retheme it. */
+  --odt-sun-core: #fff4f8;
+  --odt-sun-mid: #ffb5d0;
+  --odt-sun-edge: #d94f7c;
+  --odt-ground: #080808;
   background: #050505;
   color: var(--color-pearl);
   overflow-x: clip;
@@ -122,6 +127,13 @@
   z-index: -2;
   animation: odt-rise 4.5s var(--ease-luxury) both, odt-breathe 9s ease-in-out 4.5s infinite;
 }
+.odt-hero-sun-two {
+  width: min(110vw, 1150px);
+  margin-left: 14vw;
+  opacity: 0.85;
+  animation-delay: 0.6s, 5.1s;
+}
+.odt-hero-sun:not(.odt-hero-sun-two) { margin-left: -14vw; }
 .odt-hero-horizon {
   position: absolute;
   left: 0;
@@ -279,6 +291,8 @@
   border-radius: 50% !important;
   background: radial-gradient(circle, #fff4f8 0%, #ffb5d0 35%, rgba(217, 79, 124, 0.5) 60%, transparent 72%);
 }
+.odt-cover-sun:not(.odt-cover-sun-two) { left: 38%; }
+.odt-cover-sun-two { left: 62%; opacity: 0.9; mix-blend-mode: screen; }
 .odt-cover-line {
   position: absolute;
   left: 0;
@@ -544,6 +558,9 @@
   transition: background 1.2s var(--ease-luxury);
 }
 .odt-sky svg { position: absolute; inset: 0; width: 100%; height: 100%; }
+.odt-sun-disc { fill: var(--odt-sun-mid); }
+.odt-sky-ground { fill: var(--odt-ground); }
+.odt-sky-horizon { stroke: var(--odt-sun-mid); stroke-opacity: 0.6; }
 .odt-sun { transition: transform 1.2s var(--ease-luxury), opacity 1.2s var(--ease-luxury); }
 .odt-sky-text {
   position: absolute;
@@ -627,6 +644,50 @@
   font-family: var(--font-body);
   font-size: 0.75rem;
   color: var(--color-ash);
+}
+.odt-pair-head,
+.odt-pair-row {
+  display: grid;
+  grid-template-columns: 1fr 64px 64px;
+  align-items: center;
+  gap: 0.25rem;
+}
+.odt-pair-head { margin: 1.25rem 1rem 0; }
+.odt-pair-name {
+  width: 100%;
+  padding: 0.3rem 0.2rem;
+  border: 0;
+  border-bottom: 1px solid rgba(255, 181, 208, 0.35);
+  background: transparent;
+  text-align: center;
+  font-family: var(--font-body);
+  font-size: 0.68rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--color-petal);
+}
+.odt-pair-name:focus-visible { outline: 2px solid var(--color-petal); outline-offset: 2px; }
+.odt-pair-row {
+  padding: 0.6rem 0.4rem 0.6rem 0.9rem;
+  border: 1px solid #222;
+  border-radius: 16px !important;
+  background: #0f0f0f;
+}
+.odt-pair-toggle {
+  justify-self: center;
+  width: 30px;
+  height: 30px;
+  background: transparent;
+  cursor: pointer;
+}
+.odt-pair-toggle:hover { border-color: var(--color-petal); }
+.odt-pair-toggle:focus-visible { outline: 2px solid var(--color-petal); outline-offset: 2px; }
+.odt-pair-toggle[aria-pressed="true"] {
+  background: var(--color-petal);
+  border-color: var(--color-petal);
+  transform: scale(1.08);
+  box-shadow: 0 0 16px rgba(255, 181, 208, 0.6);
 }
 .odt-app-status {
   margin: 1rem 1.5rem 0;
@@ -758,6 +819,8 @@
   box-shadow: inset -18px 6px 0 0 var(--color-blush), 0 0 60px rgba(255, 224, 236, 0.18);
   rotate: -20deg;
 }
+.odt-finale-moon:not(.odt-finale-moon-two) { margin-left: -36px; }
+.odt-finale-moon-two { margin-left: 36px; rotate: 200deg; }
 .odt-finale-time {
   font-family: var(--font-mono);
   font-size: 0.85rem;
