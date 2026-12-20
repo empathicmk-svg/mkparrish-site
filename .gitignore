@@ -69,3 +69,8 @@ sales/data/
 /.venv-upscale/
 /esrgan/
 realesrgan-ncnn-vulkan-*.zip
+
+# Playwright
+/test-results/
+/playwright-report/
+/blob-report/

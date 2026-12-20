@@ -1,26 +1,35 @@
 import { useId } from "react";
-import type { TileKind } from "./data";
+import type { TileKind } from "../lib/schema";
 
-// Flat illustrations for the vision board in the pastel rainbow theme:
-// one rainbow hue per dream, white and blush forms, plum details.
+// Flat editorial illustrations for the vision board, drawn in the MK palette.
+// Tiles alternate between three tones so a board reads as one composed
+// spread rather than eight random colours:
+//   light: blush to petal, obsidian forms
+//   rose:  petal to carmine, blush forms
+//   deep:  obsidian to lipstick, petal forms
 
-const BG: Record<TileKind, [string, string]> = {
-  home: ["#FFA9D6", "#C779E0"],
-  heart: ["#FFC08A", "#FF7FAE"],
-  body: ["#FFE380", "#FF9F6B"],
-  style: ["#FF95CC", "#9A72FF"],
-  career: ["#8DD3FF", "#7B82FF"],
-  car: ["#94E8BC", "#3FB4D0"],
-  grow: ["#BDF2A4", "#3FBF8F"],
-  money: ["#FFE380", "#F6A93B"],
+type Tone = "light" | "rose" | "deep";
+
+const TONE: Record<TileKind, Tone> = {
+  home: "light",
+  heart: "deep",
+  body: "rose",
+  style: "deep",
+  career: "light",
+  car: "deep",
+  grow: "rose",
+  money: "light",
 };
 
-const B = "#FFFFFF"; // lit face
-const P = "#FFE3F2"; // shade face
-const R = "#FFD36E"; // sunshine highlight
-const V = "#5B3A8C"; // plum detail
+/** Background gradient (top-left to bottom-right) and the four form colours. */
+const PALETTE: Record<Tone, { bg: [string, string, string]; B: string; P: string; R: string; V: string; glow: string }> = {
+  light: { bg: ["#FFF1F6", "#FFD3E3", "#F7A3C0"], B: "#111111", P: "#2C2C2C", R: "#D94F7C", V: "#FAFAF8", glow: "#FFFFFF" },
+  rose: { bg: ["#FFC2D7", "#F58CAD", "#B43259"], B: "#FFF1F6", P: "#FFD3E3", R: "#111111", V: "#5C1A2E", glow: "#FFE0EC" },
+  deep: { bg: ["#1A1A1A", "#3A1220", "#B43259"], B: "#FFE0EC", P: "#FFB5D0", R: "#F58CAD", V: "#111111", glow: "#F58CAD" },
+};
 
 function Shapes({ k }: { k: TileKind }) {
+  const { B, P, R, V } = PALETTE[TONE[k]];
   switch (k) {
     case "home":
       return (
@@ -56,7 +65,7 @@ function Shapes({ k }: { k: TileKind }) {
           <path d="M70 200 C90 200 110 150 150 120 L200 95 C215 90 225 100 218 112 L180 175 L180 225 H170 L168 180 C140 205 110 215 70 215Z" fill={B} />
           <path d="M70 200 C90 200 110 150 150 120 L160 140 C130 165 105 200 70 215Z" fill={P} />
           <rect x="204" y="140" width="20" height="70" fill={R} />
-          <path d="M204 140 L214 108 L224 140Z" fill="#FF6FAE" />
+          <path d="M204 140 L214 108 L224 140Z" fill={V} />
         </>
       );
     case "career":
@@ -73,8 +82,8 @@ function Shapes({ k }: { k: TileKind }) {
         <>
           <path d="M50 185 C55 160 75 150 95 148 L120 120 C128 112 138 110 150 110 H185 C200 110 210 118 218 130 L232 150 C245 154 250 165 250 185Z" fill={B} />
           <path d="M128 125 H180 L195 148 H110Z" fill={V} />
-          <circle cx="95" cy="190" r="20" fill="#3D2A5C" />
-          <circle cx="205" cy="190" r="20" fill="#3D2A5C" />
+          <circle cx="95" cy="190" r="20" fill={V} />
+          <circle cx="205" cy="190" r="20" fill={V} />
           <circle cx="95" cy="190" r="8" fill={R} />
           <circle cx="205" cy="190" r="8" fill={R} />
           <rect x="30" y="215" width="220" height="5" fill={P} />
@@ -106,18 +115,27 @@ function Shapes({ k }: { k: TileKind }) {
 
 export default function TileArt({ k }: { k: TileKind }) {
   const id = useId();
-  const [top, bottom] = BG[k] ?? BG.grow;
+  const tone = PALETTE[TONE[k] ?? "deep"];
+  const [a, b, c] = tone.bg;
   return (
-    <svg viewBox="0 0 280 260" preserveAspectRatio="xMidYMin slice" className="absolute inset-0 h-full w-full" aria-hidden>
+    <svg viewBox="0 0 280 260" preserveAspectRatio="xMidYMin slice" className="absolute inset-0 h-full w-full" aria-hidden focusable="false">
       <defs>
-        <linearGradient id={id} x1="0" y1="0" x2="0" y2="1">
-          <stop offset="0" stopColor={top} />
-          <stop offset="1" stopColor={bottom} />
+        <linearGradient id={`${id}-bg`} x1="0" y1="0" x2="1" y2="1">
+          <stop offset="0" stopColor={a} />
+          <stop offset="0.55" stopColor={b} />
+          <stop offset="1" stopColor={c} />
         </linearGradient>
+        <radialGradient id={`${id}-glow`} cx="0.82" cy="0.12" r="0.6">
+          <stop offset="0" stopColor={tone.glow} stopOpacity="0.45" />
+          <stop offset="1" stopColor={tone.glow} stopOpacity="0" />
+        </radialGradient>
       </defs>
-      <rect width="280" height="260" fill={`url(#${id})`} />
-      <circle cx="230" cy="40" r="90" fill="#FFFFFF" opacity="0.18" />
-      <Shapes k={k} />
+      <rect width="280" height="260" fill={`url(#${id}-bg)`} />
+      <rect width="280" height="260" fill={`url(#${id}-glow)`} />
+      {/* Drawn on a 280×260 board, scaled into the top of the tile so the title never covers it. */}
+      <g transform="translate(42 -26) scale(0.7)">
+        <Shapes k={k} />
+      </g>
     </svg>
   );
 }
