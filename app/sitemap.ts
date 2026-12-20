@@ -6,6 +6,7 @@ const lastModified = new Date("2026-07-06");
 const staticRoutes = [
   { path: "/", changeFrequency: "weekly", priority: 1 },
   { path: "/rebecoming", changeFrequency: "weekly", priority: 0.95 },
+  { path: "/one-day-at-a-time", changeFrequency: "weekly", priority: 0.9 },
   { path: "/services", changeFrequency: "monthly", priority: 0.9 },
   { path: "/redesign", changeFrequency: "weekly", priority: 0.85 },
   { path: "/studio", changeFrequency: "monthly", priority: 0.8 },

@@ -148,7 +148,7 @@ function shouldSuppressPopup() {
   if (typeof window === "undefined") return true;
 
   const pathname = window.location.pathname;
-  const suppressedPaths = ["/rebecoming", "/services", "/contact", "/book", "/order-confirmed", "/checkout"];
+  const suppressedPaths = ["/rebecoming", "/one-day-at-a-time", "/services", "/contact", "/book", "/order-confirmed", "/checkout"];
   if (suppressedPaths.some((path) => pathname.startsWith(path))) return true;
 
   const saved = localStorage.getItem(STORAGE_KEY);
