@@ -1,0 +1,429 @@
+/* ─────────────────────────────────────────────────────────────────────────────
+   One Day at a Time, the couples app: the book page's dark, cinematic palette
+   (void, pearl, petal, carmine) in a phone-width column with a bottom tab bar.
+   Every class is prefixed .oda- so nothing leaks into the rest of the site.
+   ───────────────────────────────────────────────────────────────────────────── */
+
+.oda {
+  --oda-line: rgba(255, 255, 255, 0.09);
+  --oda-petal-soft: rgba(255, 181, 208, 0.1);
+  min-height: 100dvh;
+  max-width: 480px;
+  margin: 0 auto;
+  padding-bottom: calc(5.5rem + env(safe-area-inset-bottom));
+  background: #050505;
+  color: var(--color-pearl);
+  font-family: var(--font-body);
+  box-shadow: 0 0 120px rgba(217, 79, 124, 0.12);
+}
+body:has(.oda) { background: #050505; }
+.oda p { max-width: none; }
+.oda button { font: inherit; color: inherit; cursor: pointer; }
+.oda button:disabled { cursor: not-allowed; opacity: 0.45; }
+.oda :focus-visible { outline: 2px solid var(--color-petal); outline-offset: 2px; }
+
+.oda-kicker {
+  font-size: 0.66rem;
+  font-weight: 700;
+  letter-spacing: 0.26em;
+  text-transform: uppercase;
+  color: var(--color-petal);
+}
+
+/* ── Splash and welcome ── */
+.oda-splash { min-height: 100dvh; display: grid; place-items: center; }
+.oda-suns { position: relative; width: 120px; height: 64px; overflow: hidden; border-bottom: 1px solid var(--color-petal); }
+.oda-suns i {
+  position: absolute;
+  bottom: -26px;
+  width: 52px;
+  height: 52px;
+  border-radius: 999px !important;
+  background: radial-gradient(circle, #fff4f8 0%, #ffb5d0 45%, #d94f7c 100%);
+  box-shadow: 0 0 40px rgba(255, 181, 208, 0.55);
+  animation: oda-rise 2.4s var(--ease-luxury) both;
+}
+.oda-suns i:first-child { left: 18px; }
+.oda-suns i:last-child { right: 18px; animation-delay: 0.3s; }
+@keyframes oda-rise { from { transform: translateY(40px); opacity: 0; } to { transform: translateY(0); opacity: 1; } }
+
+.oda-welcome {
+  min-height: 100dvh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 1rem;
+  padding: 2.5rem 1.5rem;
+  text-align: center;
+  background: radial-gradient(ellipse at 50% 30%, rgba(217, 79, 124, 0.22), transparent 60%);
+}
+.oda-welcome-title {
+  font-family: var(--font-display);
+  font-size: clamp(3.6rem, 18vw, 5rem);
+  line-height: 0.9;
+  text-transform: uppercase;
+  color: var(--color-white);
+}
+.oda-welcome-title span { display: block; color: transparent; -webkit-text-stroke: 1px var(--color-petal); }
+.oda-welcome-line {
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-size: 1.1rem;
+  line-height: 1.5;
+  color: var(--color-blush);
+  margin-bottom: 0.5rem;
+}
+.oda-welcome .oda-field,
+.oda-welcome .oda-btn { width: 100%; text-align: left; }
+.oda-welcome .oda-btn { text-align: center; }
+
+/* ── Fields and buttons ── */
+.oda-field { display: grid; gap: 0.35rem; margin-top: 0.75rem; }
+.oda-field span { font-size: 0.72rem; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase; color: var(--color-smoke); }
+.oda-field input,
+.oda-input {
+  width: 100%;
+  padding: 0.85rem 1rem;
+  border: 1px solid var(--oda-line);
+  border-radius: 14px !important;
+  background: rgba(255, 255, 255, 0.04);
+  color: var(--color-white);
+  font: inherit;
+  font-size: 1rem;
+  letter-spacing: normal;
+  text-transform: none;
+  color-scheme: dark;
+}
+.oda-input { resize: vertical; line-height: 1.5; }
+.oda-field input:focus,
+.oda-input:focus { border-color: var(--color-petal); outline: none; }
+
+.oda-btn {
+  display: inline-block;
+  margin-top: 0.75rem;
+  padding: 0.95rem 1.4rem;
+  border: 1px solid var(--color-petal);
+  border-radius: 999px !important;
+  background: var(--color-petal);
+  color: #080808 !important;
+  font-weight: 700;
+  font-size: 0.82rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  text-align: center;
+  text-decoration: none;
+  transition: transform 0.2s var(--ease-luxury), background 0.2s;
+}
+.oda-btn:not(:disabled):active { transform: scale(0.97); }
+.oda-btn-ghost { background: transparent; color: var(--color-petal) !important; }
+.oda-btn-block { display: block; margin: 1.5rem 1rem 0; }
+.oda-link {
+  background: none;
+  border: 0;
+  padding: 0;
+  color: var(--color-petal) !important;
+  font-size: 0.85rem;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.oda-danger { color: var(--color-carmine) !important; margin-top: 1rem; }
+.oda-fine { font-size: 0.82rem; line-height: 1.6; color: var(--color-ash); }
+.oda-row { display: flex; align-items: center; justify-content: space-between; gap: 1rem; }
+.oda-count { font-size: 0.75rem; color: var(--color-ash); }
+
+/* ── Top bar ── */
+.oda-top {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  padding: calc(0.7rem + env(safe-area-inset-top)) 1rem 0.7rem;
+  background: rgba(5, 5, 5, 0.86);
+  backdrop-filter: blur(14px);
+  border-bottom: 1px solid var(--oda-line);
+}
+.oda-brand { font-family: var(--font-display); font-size: 1.35rem; letter-spacing: 0.04em; color: var(--color-white); text-decoration: none; }
+.oda-holder { display: grid; justify-items: end; gap: 0.25rem; min-width: 0; }
+.oda-holder-label { font-size: 0.58rem; font-weight: 700; letter-spacing: 0.2em; text-transform: uppercase; color: var(--color-ash); }
+.oda-seg { display: flex; padding: 3px; border: 1px solid var(--oda-line); border-radius: 999px !important; background: rgba(255, 255, 255, 0.03); }
+.oda-seg button {
+  max-width: 7.5rem;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  padding: 0.4rem 0.8rem;
+  border: 0;
+  border-radius: 999px !important;
+  background: transparent;
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: var(--color-smoke) !important;
+  transition: background 0.25s var(--ease-luxury), color 0.25s;
+}
+.oda-seg button[aria-pressed="true"] { background: var(--color-petal); color: #080808 !important; }
+
+/* ── Sky (Today) ── */
+.oda-sky {
+  position: relative;
+  height: 230px;
+  overflow: hidden;
+  background: linear-gradient(
+    180deg,
+    color-mix(in srgb, #050505 calc(100% - var(--p, 0) * 60%), #3a0f1e) 0%,
+    color-mix(in srgb, #0a0a0a calc(100% - var(--p, 0) * 70%), #b43259) 100%
+  );
+  transition: background 1.2s var(--ease-luxury);
+}
+.oda-sky-art { position: absolute; inset: 0; width: 100%; height: 100%; }
+.oda-sun { transition: transform 1.2s var(--ease-luxury), opacity 1.2s var(--ease-luxury); }
+.oda-sky-text { position: absolute; left: 1.25rem; top: 1.5rem; z-index: 1; }
+.oda-day { font-family: var(--font-display); font-size: 2.8rem; line-height: 1; color: var(--color-white); margin-top: 0.25rem; }
+.oda-line {
+  margin: 1.25rem 1.25rem 0;
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-size: 1.1rem;
+  line-height: 1.5;
+  color: var(--color-blush);
+}
+.oda-whole {
+  display: grid;
+  gap: 0.2rem;
+  margin: 1rem 1rem 0;
+  padding: 1rem 1.25rem;
+  border-radius: 18px !important;
+  background: linear-gradient(135deg, #ffb5d0, #d94f7c);
+  color: #080808;
+  animation: oda-pop 0.6s var(--ease-luxury) both;
+}
+.oda-whole strong { font-family: var(--font-display); font-size: 1.6rem; font-weight: 400; line-height: 1; }
+.oda-whole span { font-family: var(--font-serif); font-style: italic; }
+@keyframes oda-pop { from { transform: scale(0.94); opacity: 0; } to { transform: scale(1); opacity: 1; } }
+
+/* ── Cards ── */
+.oda-card {
+  margin: 1rem 1rem 0;
+  padding: 1.15rem 1.15rem 1.25rem;
+  border: 1px solid var(--oda-line);
+  border-radius: 20px !important;
+  background: rgba(255, 255, 255, 0.025);
+}
+.oda-h {
+  margin-bottom: 0.85rem;
+  font-family: var(--font-display);
+  font-size: 1.55rem;
+  font-weight: 400;
+  line-height: 1;
+  letter-spacing: 0.02em;
+  color: var(--color-white);
+}
+.oda-hero { padding: 1.75rem 1.25rem 0.5rem; }
+.oda-question {
+  margin-top: 0.6rem;
+  font-family: var(--font-serif);
+  font-size: clamp(1.6rem, 7vw, 2rem);
+  font-weight: 500;
+  line-height: 1.2;
+  color: var(--color-white);
+}
+.oda-amp { font-style: italic; color: var(--color-petal); }
+.oda-sub { margin: 0.6rem 0 0.75rem; font-size: 0.92rem; line-height: 1.55; color: var(--color-smoke); }
+.oda-empty { font-size: 0.9rem; color: var(--color-smoke); }
+
+/* moods */
+.oda-moods { display: grid; grid-template-columns: repeat(4, 1fr); gap: 0.5rem; }
+.oda-moods button {
+  display: grid;
+  justify-items: center;
+  gap: 0.2rem;
+  padding: 0.7rem 0.25rem;
+  border: 1px solid var(--oda-line);
+  border-radius: 14px !important;
+  background: transparent;
+  font-size: 0.75rem;
+  color: var(--color-smoke) !important;
+  transition: border-color 0.2s, background 0.2s;
+}
+.oda-moods button span { font-size: 1.4rem; line-height: 1; color: var(--color-petal); }
+.oda-moods button[aria-pressed="true"] { border-color: var(--color-petal); background: var(--oda-petal-soft); color: var(--color-white) !important; }
+.oda-mood-line { margin-top: 0.75rem; font-family: var(--font-serif); font-style: italic; color: var(--color-blush); }
+
+/* checks */
+.oda-checks { display: grid; gap: 0.5rem; list-style: none; margin: 0; padding: 0; }
+.oda-check {
+  display: flex;
+  align-items: center;
+  gap: 0.85rem;
+  width: 100%;
+  padding: 0.8rem 0.9rem;
+  border: 1px solid var(--oda-line);
+  border-radius: 16px !important;
+  background: transparent;
+  text-align: left;
+  transition: border-color 0.2s, background 0.2s;
+}
+.oda-check[aria-pressed="true"] { border-color: rgba(255, 181, 208, 0.6); background: var(--oda-petal-soft); }
+.oda-box {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 28px;
+  height: 28px;
+  border: 1.5px solid rgba(255, 181, 208, 0.5);
+  border-radius: 999px !important;
+  font-size: 0.85rem;
+  font-weight: 700;
+  color: #080808;
+  transition: background 0.25s var(--ease-luxury), transform 0.25s var(--ease-luxury);
+}
+.oda-check[aria-pressed="true"] .oda-box { background: var(--color-petal); border-color: var(--color-petal); transform: scale(1.08); }
+.oda-check-label { display: block; font-weight: 600; color: var(--color-white); }
+.oda-check-hint { display: block; font-size: 0.8rem; color: var(--color-ash); }
+
+/* their day */
+.oda-bar { height: 8px; border-radius: 999px !important; background: rgba(255, 255, 255, 0.07); overflow: hidden; }
+.oda-bar span { display: block; height: 100%; border-radius: 999px !important; background: linear-gradient(90deg, #ffb5d0, #d94f7c); transition: width 0.8s var(--ease-luxury); }
+.oda-them-text { margin-top: 0.7rem; font-size: 0.88rem; line-height: 1.5; color: var(--color-smoke); }
+
+/* ── Ask ── */
+.oda-answer { font-family: var(--font-serif); font-size: 1.1rem; line-height: 1.55; color: var(--color-blush); white-space: pre-wrap; }
+.oda-sealed { font-size: 0.9rem; color: var(--color-smoke); }
+.oda-sealed span { color: var(--color-petal); font-weight: 700; }
+.oda-past { list-style: none; margin: 0; padding: 0; display: grid; gap: 1.1rem; }
+.oda-past li + li { padding-top: 1.1rem; border-top: 1px solid var(--oda-line); }
+.oda-past-date { font-size: 0.68rem; font-weight: 700; letter-spacing: 0.2em; text-transform: uppercase; color: var(--color-petal); }
+.oda-past-q { margin: 0.3rem 0 0.5rem; font-family: var(--font-serif); font-style: italic; color: var(--color-white); }
+.oda-past-a { font-size: 0.9rem; line-height: 1.55; color: var(--color-smoke); }
+.oda-past-a strong { color: var(--color-pearl); }
+
+/* ── Notes ── */
+.oda-notes { list-style: none; margin: 0; padding: 0; display: grid; gap: 0.6rem; }
+.oda-envelope {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  width: 100%;
+  padding: 1rem;
+  border: 1px dashed rgba(255, 181, 208, 0.55);
+  border-radius: 16px !important;
+  background: var(--oda-petal-soft);
+  text-align: left;
+  font-weight: 600;
+  color: var(--color-white) !important;
+}
+.oda-envelope span { font-size: 1.4rem; color: var(--color-petal); }
+.oda-envelope em { margin-left: auto; font-style: normal; font-weight: 400; font-size: 0.78rem; color: var(--color-ash); }
+.oda-note {
+  padding: 1rem;
+  border-radius: 16px !important;
+  background: linear-gradient(160deg, rgba(255, 181, 208, 0.16), rgba(217, 79, 124, 0.08));
+  animation: oda-pop 0.5s var(--ease-luxury) both;
+}
+.oda-note p { font-family: var(--font-serif); font-size: 1.05rem; line-height: 1.55; color: var(--color-white); white-space: pre-wrap; }
+.oda-note > span { display: flex; gap: 0.75rem; align-items: center; margin-top: 0.5rem; font-size: 0.75rem; color: var(--color-ash); }
+.oda-note-mine { background: rgba(255, 255, 255, 0.03); animation: none; }
+.oda-note .oda-link { margin-left: auto; font-size: 0.75rem; }
+
+/* ── Hours ── */
+.oda-hours { list-style: none; margin: 0.5rem 1rem 0; padding: 0; border-left: 1px solid rgba(255, 181, 208, 0.25); }
+.oda-hours li { position: relative; }
+.oda-hours li::before {
+  content: "";
+  position: absolute;
+  left: -5px;
+  top: 1.25rem;
+  width: 9px;
+  height: 9px;
+  border-radius: 999px !important;
+  background: #050505;
+  border: 1px solid rgba(255, 181, 208, 0.5);
+}
+.oda-hours li.is-now::before { background: var(--color-petal); box-shadow: 0 0 14px var(--color-petal); }
+.oda-hours button {
+  display: grid;
+  grid-template-columns: 4.6rem 1fr auto;
+  align-items: baseline;
+  gap: 0.6rem;
+  width: 100%;
+  padding: 1rem 0.25rem 1rem 1.1rem;
+  border: 0;
+  background: none;
+  text-align: left;
+}
+.oda-hour-time { font-family: var(--font-mono); font-size: 0.72rem; color: var(--color-petal); }
+.oda-hour-title { font-family: var(--font-serif); font-size: 1.05rem; color: var(--color-white); }
+.oda-now {
+  padding: 0.15rem 0.55rem;
+  border-radius: 999px !important;
+  background: var(--color-petal);
+  color: #080808;
+  font-size: 0.62rem;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+}
+.oda-hour-body { padding: 0 0.25rem 1.1rem 6.3rem; font-size: 0.92rem; line-height: 1.6; color: var(--color-smoke); }
+.oda-try { margin-top: 0.6rem; color: var(--color-blush); }
+.oda-try strong { color: var(--color-petal); }
+
+/* ── Us ── */
+.oda-stats { display: grid; grid-template-columns: 1fr 1fr; gap: 0.6rem; list-style: none; margin: 0.5rem 1rem 0; padding: 0; }
+.oda-stats li { padding: 1rem; border: 1px solid var(--oda-line); border-radius: 18px !important; }
+.oda-stats strong { display: block; font-family: var(--font-display); font-size: 2.4rem; font-weight: 400; line-height: 1; color: var(--color-petal); }
+.oda-stats span { font-size: 0.78rem; color: var(--color-smoke); }
+.oda-cal { display: grid; grid-template-columns: repeat(7, 1fr); gap: 6px; list-style: none; margin: 0; padding: 0; }
+.oda-cal li,
+.oda-legend i { aspect-ratio: 1; border-radius: 6px !important; background: rgba(255, 255, 255, 0.05); }
+.oda-cal .lv1,
+.oda-legend .lv1 { background: rgba(255, 181, 208, 0.35); }
+.oda-cal .lv2,
+.oda-legend .lv2 { background: linear-gradient(135deg, #ffb5d0, #d94f7c); }
+.oda-cal .is-today { outline: 1px solid var(--color-white); outline-offset: 2px; }
+.oda-legend { display: flex; flex-wrap: wrap; gap: 1rem; margin: 0.85rem 0 0.4rem; font-size: 0.75rem; color: var(--color-ash); }
+.oda-legend span { display: inline-flex; align-items: center; gap: 0.4rem; }
+.oda-legend i { display: inline-block; width: 12px; height: 12px; aspect-ratio: auto; border-radius: 3px !important; }
+.oda-care { margin: 1.5rem 1.25rem 0; font-size: 0.75rem; line-height: 1.6; color: var(--color-ash); }
+.oda-care a { color: var(--color-petal); }
+
+/* ── Tab bar ── */
+.oda-tabs {
+  position: fixed;
+  left: 50%;
+  bottom: 0;
+  z-index: 20;
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  width: 100%;
+  max-width: 480px;
+  transform: translateX(-50%);
+  padding: 0.4rem 0.5rem calc(0.5rem + env(safe-area-inset-bottom));
+  background: rgba(5, 5, 5, 0.92);
+  backdrop-filter: blur(16px);
+  border-top: 1px solid var(--oda-line);
+}
+.oda-tabs button {
+  position: relative;
+  display: grid;
+  justify-items: center;
+  gap: 0.2rem;
+  padding: 0.45rem 0;
+  border: 0;
+  background: none;
+  font-size: 0.66rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--color-ash) !important;
+  transition: color 0.2s;
+}
+.oda-tabs button[aria-current="page"] { color: var(--color-petal) !important; }
+.oda-dot { position: absolute; top: 0.35rem; right: calc(50% - 16px); width: 8px; height: 8px; border-radius: 999px !important; background: var(--color-carmine); }
+
+@media (prefers-reduced-motion: reduce) {
+  .oda *,
+  .oda *::before { animation: none !important; transition: none !important; }
+}
