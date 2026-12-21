@@ -882,3 +882,4 @@
   .odt-marquee p { white-space: normal; }
   .odt-marquee p[aria-hidden="true"] { display: none; }
 }
+.odt-app-open { margin-top: 1.75rem; }

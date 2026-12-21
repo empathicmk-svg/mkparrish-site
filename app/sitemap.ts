@@ -7,6 +7,7 @@ const staticRoutes = [
   { path: "/", changeFrequency: "weekly", priority: 1 },
   { path: "/rebecoming", changeFrequency: "weekly", priority: 0.95 },
   { path: "/one-day-at-a-time", changeFrequency: "weekly", priority: 0.9 },
+  { path: "/one-day-at-a-time/app", changeFrequency: "monthly", priority: 0.7 },
   { path: "/services", changeFrequency: "monthly", priority: 0.9 },
   { path: "/redesign", changeFrequency: "weekly", priority: 0.85 },
   { path: "/studio", changeFrequency: "monthly", priority: 0.8 },

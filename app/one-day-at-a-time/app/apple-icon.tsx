@@ -1,0 +1,10 @@
+import { ImageResponse } from "next/og";
+import { IconArt } from "./icon-art";
+
+// Home Screen icon when the app is added from Safari on iPhone.
+export const size = { width: 180, height: 180 };
+export const contentType = "image/png";
+
+export default function AppleIcon() {
+  return new ImageResponse(<IconArt size={size.width} />, size);
+}

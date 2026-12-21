@@ -10,19 +10,55 @@ export const TITLE = "One Day at a Time";
 export const SUBTITLE = "A love and health book for couples, and the app you share.";
 
 /** The book is laid out as one day together: each chapter is an hour you share. */
-export const CHAPTERS: { time: string; title: string; text: string }[] = [
-  { time: "6:10 AM", title: "Wake Up on the Same Side", text: "Before the phones, before the news, one minute that belongs to the two of you." },
-  { time: "6:45 AM", title: "Make Two Cups", text: "Love is mostly small, repeated and noticed. Start with the coffee." },
-  { time: "7:30 AM", title: "The Goodbye Kiss Counts", text: "Six seconds, not a peck. Leave the house like it matters, because it does." },
-  { time: "10:00 AM", title: "The Midday Text", text: "Not logistics. One line that says: I'm thinking about you, not the grocery list." },
-  { time: "12:30 PM", title: "Feed Each Other Well", text: "Health is easier when it's shared. Eat like you want the other one around for a long time." },
-  { time: "3:00 PM", title: "Your Moods Are Not a Verdict", text: "A bad afternoon is information, not proof the relationship is failing." },
-  { time: "5:45 PM", title: "The Reunion", text: "The first ten minutes home set the whole night. Arrive on purpose." },
-  { time: "6:30 PM", title: "Move Together", text: "A walk around the block is a workout, a date and a check-in at once." },
-  { time: "8:00 PM", title: "Fight Fair, or Don't Fight Tonight", text: "Say the hard thing kindly, or agree to say it tomorrow. Both are love." },
-  { time: "9:30 PM", title: "Love That Doesn't Cost Either of You Yourself", text: "Two whole people, not two halves. Keep your own light on." },
-  { time: "10:45 PM", title: "Phones Down, Faces Up", text: "Rest is a shared practice. Protect the last hour like a promise." },
-  { time: "11:59 PM", title: "Tomorrow Can Wait", text: "You loved each other today. That was the whole assignment." },
+export const CHAPTERS: { time: string; title: string; text: string; practice: string }[] = [
+  { time: "6:10 AM", title: "Wake Up on the Same Side", text: "Before the phones, before the news, one minute that belongs to the two of you.", practice: "Before either of you reaches for a phone, say good morning and one thing you're looking forward to." },
+  { time: "6:45 AM", title: "Make Two Cups", text: "Love is mostly small, repeated and noticed. Start with the coffee.", practice: "Make the other person's drink exactly how they like it, without being asked." },
+  { time: "7:30 AM", title: "The Goodbye Kiss Counts", text: "Six seconds, not a peck. Leave the house like it matters, because it does.", practice: "Count to six, out loud if you have to. Laugh about it. Do it anyway." },
+  { time: "10:00 AM", title: "The Midday Text", text: "Not logistics. One line that says: I'm thinking about you, not the grocery list.", practice: "Send one line that has nothing to do with logistics." },
+  { time: "12:30 PM", title: "Feed Each Other Well", text: "Health is easier when it's shared. Eat like you want the other one around for a long time.", practice: "Plan tonight's dinner together, with one vegetable you both like." },
+  { time: "3:00 PM", title: "Your Moods Are Not a Verdict", text: "A bad afternoon is information, not proof the relationship is failing.", practice: "Tell them your mood like weather: \"I'm cloudy, it's not about you.\"" },
+  { time: "5:45 PM", title: "The Reunion", text: "The first ten minutes home set the whole night. Arrive on purpose.", practice: "First ten minutes home: no chores, no news. Just ask how they really are." },
+  { time: "6:30 PM", title: "Move Together", text: "A walk around the block is a workout, a date and a check-in at once.", practice: "Walk around the block. Hold hands for at least one corner." },
+  { time: "8:00 PM", title: "Fight Fair, or Don't Fight Tonight", text: "Say the hard thing kindly, or agree to say it tomorrow. Both are love.", practice: "If it's heated, say \"Can we pick this up tomorrow at 10?\" and keep the date." },
+  { time: "9:30 PM", title: "Love That Doesn't Cost Either of You Yourself", text: "Two whole people, not two halves. Keep your own light on.", practice: "Tell them one thing you're doing just for you this week, and cheer theirs." },
+  { time: "10:45 PM", title: "Phones Down, Faces Up", text: "Rest is a shared practice. Protect the last hour like a promise.", practice: "Phones go to another room for the last thirty minutes." },
+  { time: "11:59 PM", title: "Tomorrow Can Wait", text: "You loved each other today. That was the whole assignment.", practice: "Say one thing that went right today. Then sleep." },
+];
+
+/** How each of you is today, said like weather so it isn't a verdict. */
+export const MOODS: { id: string; label: string; glyph: string; line: string }[] = [
+  { id: "sunny", label: "Sunny", glyph: "☀", line: "Good day. Lean on me." },
+  { id: "cloudy", label: "Cloudy", glyph: "☁", line: "A little low. Not about you." },
+  { id: "stormy", label: "Stormy", glyph: "⚡", line: "Rough one. Be gentle with me." },
+  { id: "tender", label: "Tender", glyph: "♡", line: "Soft today. I could use a hug." },
+];
+
+/** One question a day for the two of you. Answers stay hidden until you've both answered. */
+export const QUESTIONS: string[] = [
+  "What's one small thing I did recently that made you feel loved?",
+  "When do you feel most like yourself around me?",
+  "What's a memory of us you replay when you need a smile?",
+  "What's one thing you'd like more of from me this week?",
+  "What was the moment you knew this was real?",
+  "What's something you're proud of that I might not know about?",
+  "Where would you go with me tomorrow if money and time didn't matter?",
+  "What does a perfect lazy Sunday look like for you?",
+  "What's one habit of mine you secretly love?",
+  "What helps you most when you've had a hard day?",
+  "What's a dream you haven't said out loud yet?",
+  "What's one way we've grown together this year?",
+  "What song makes you think of us?",
+  "What's something we used to do that you miss?",
+  "How do you like to be comforted when you're upset?",
+  "What's one thing about our home that feels like us?",
+  "What's a fear you'd like me to understand better?",
+  "What's one thing you'd thank your younger self for?",
+  "What should we try for the first time together?",
+  "What makes you feel most respected by me?",
+  "What's your favourite way I say I love you, without saying it?",
+  "What does taking care of our health together look like to you?",
+  "What would you like us to stop worrying about?",
+  "What do you want our ordinary Tuesday to feel like a year from now?",
 ];
 
 /** The four kindnesses, practiced as a pair. */

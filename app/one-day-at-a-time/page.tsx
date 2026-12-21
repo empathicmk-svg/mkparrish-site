@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Link from "next/link";
 import Reveal from "@/app/components/home/Reveal";
 import { SITE_URL } from "@/app/lib/config";
 import AppPreview from "./AppPreview";
@@ -42,7 +43,7 @@ export default function OneDayAtATimePage() {
           <p className="odt-hero-body">{SUBTITLE}</p>
           <div className="odt-cta-row">
             <a href="#odt-offers" className="odt-btn odt-btn-solid">Reserve your copies</a>
-            <a href="#odt-app" className="odt-btn odt-btn-ghost">Try the app together</a>
+            <Link href="/one-day-at-a-time/app" className="odt-btn odt-btn-ghost">Open the app</Link>
           </div>
         </div>
 
@@ -161,6 +162,9 @@ export default function OneDayAtATimePage() {
                 Five kindnesses each, every day. Check off yours, watch theirs, and see two suns come up together.
                 This preview works: put in your names, try it, and it will remember today in this browser.
               </p>
+              <Link href="/one-day-at-a-time/app" className="odt-btn odt-btn-solid odt-app-open">
+                Open the full app
+              </Link>
             </Reveal>
             <ul className="odt-features">
               {APP_FEATURES.map((f, i) => (
