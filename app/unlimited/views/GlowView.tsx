@@ -1,6 +1,6 @@
 import { ArrowUpRight } from "lucide-react";
 import { LOOKS, SHOP_NAME, STORES, shopUrl } from "../lib/content";
-import { Grid, LinkList, Panel, Script, SectionHeader } from "../components/ui";
+import { Grid, LinkList, Panel, Script, SectionHeader } from "@/app/_kit/ui";
 
 export default function GlowView() {
   return (
@@ -15,17 +15,17 @@ export default function GlowView() {
         {LOOKS.map((look, i) => (
           <Panel key={look.title} tone={i === 0 ? "feature" : "default"}>
             <p className="eyebrow mb-2">Look {String(i + 1).padStart(2, "0")}</p>
-            <h3 className="unl-card-title font-display">{look.title}</h3>
-            <p className="unl-body-sm mt-1">{look.note}</p>
+            <h3 className="mk-card-title font-display">{look.title}</h3>
+            <p className="mk-body-sm mt-1">{look.note}</p>
             <ul className="mt-5">
               {look.items.map(([name, shop]) => (
-                <li key={name} className="unl-row flex-wrap">
+                <li key={name} className="mk-row flex-wrap">
                   <span className="min-w-0 flex-[1_1_55%]">{name}</span>
                   <span className="flex gap-3">
                     {[shop, ...(shop === "amazon" ? [] : (["amazon"] as const))].map((sh) => (
                       <a
                         key={sh}
-                        className="unl-shop-link"
+                        className="mk-shop-link"
                         href={shopUrl(sh, name)}
                         target="_blank"
                         rel="noopener noreferrer"
@@ -44,7 +44,7 @@ export default function GlowView() {
       </Grid>
       <section className="mt-20" aria-labelledby="stores-title">
         <p className="eyebrow mb-3">Where to shop</p>
-        <h2 id="stores-title" className="unl-title font-display mb-8">
+        <h2 id="stores-title" className="mk-title font-display mb-8">
           Stores, sorted
         </h2>
         <Grid min={260}>
@@ -57,7 +57,7 @@ export default function GlowView() {
             </Panel>
           ))}
         </Grid>
-        <p className="unl-hint mt-5">Links open each store&rsquo;s own site. Product names are popular, widely sold picks, not sponsored.</p>
+        <p className="mk-hint mt-5">Links open each store&rsquo;s own site. Product names are popular, widely sold picks, not sponsored.</p>
       </section>
     </>
   );

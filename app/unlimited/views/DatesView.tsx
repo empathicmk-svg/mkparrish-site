@@ -6,7 +6,7 @@ import * as A from "../lib/actions";
 import { DATES } from "../lib/content";
 import type { AppState } from "../lib/schema";
 import { update } from "../lib/store";
-import { Button, Chip, Grid, Panel, SectionHeader, Tag } from "../components/ui";
+import { Button, Chip, Grid, Panel, SectionHeader, Tag } from "@/app/_kit/ui";
 
 const FILTERS = ["All", "Home", "Out", "Away", "Favorites", "Not done yet"] as const;
 type Filter = (typeof FILTERS)[number];
@@ -33,17 +33,17 @@ export default function DatesView({ s }: { s: AppState }) {
         title="Romance on purpose"
         lede="Heart the ones you love, mark them done, or let the app choose for you."
       />
-      <div className="unl-hero-card mb-10 grid gap-5 p-6 md:p-10">
+      <div className="mk-hero-card mb-10 grid gap-5 p-6 md:p-10">
         <div className="flex flex-wrap items-center gap-2">
           <Tag accent>Tonight&rsquo;s pick</Tag>
           <Tag>
             {pick.where} · {pick.cost}
           </Tag>
         </div>
-        <div className="unl-spotlight font-display" aria-live="polite">
+        <div className="mk-spotlight font-display" aria-live="polite">
           {pick.t}
         </div>
-        <p className="unl-lede">{pick.d}</p>
+        <p className="mk-lede">{pick.d}</p>
         <div>
           <Button onClick={surprise} icon={<Shuffle size={16} strokeWidth={1.75} aria-hidden />}>
             Surprise me
@@ -68,13 +68,13 @@ export default function DatesView({ s }: { s: AppState }) {
                   {d.where} · {d.cost}
                 </Tag>
                 {done && (
-                  <span className="unl-done-badge">
+                  <span className="mk-done-badge">
                     <Check size={13} strokeWidth={2} aria-hidden /> Done
                   </span>
                 )}
               </div>
-              <h3 className="unl-script font-serif text-xl">{d.t}</h3>
-              <p className="unl-body-sm">{d.d}</p>
+              <h3 className="mk-script font-serif text-xl">{d.t}</h3>
+              <p className="mk-body-sm">{d.d}</p>
               <div className="mt-auto flex flex-wrap gap-2 pt-2">
                 <Chip on={fav} onClick={() => update((st) => A.setDateFav(st, i, !fav))}>
                   <Heart size={14} strokeWidth={1.75} fill={fav ? "currentColor" : "none"} aria-hidden /> {fav ? "Loved" : "Love it"}
@@ -89,7 +89,7 @@ export default function DatesView({ s }: { s: AppState }) {
           );
         })}
       </Grid>
-      {!shown.length && <p className="unl-body-sm mt-4">Nothing here yet.</p>}
+      {!shown.length && <p className="mk-body-sm mt-4">Nothing here yet.</p>}
     </>
   );
 }

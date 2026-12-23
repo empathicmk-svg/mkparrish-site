@@ -5,11 +5,11 @@ import { ArrowRight, Flame, Shuffle } from "lucide-react";
 import * as A from "../lib/actions";
 import { AFFIRMATIONS, HABITS, MOODS } from "../lib/content";
 import { dayKey, habitStreak } from "../lib/dates";
-import { useIsClient } from "../lib/hooks";
+import { useIsClient } from "@/app/_kit/hooks";
 import type { AppState } from "../lib/schema";
 import { update } from "../lib/store";
 import VisionTile from "../components/VisionTile";
-import { CheckRow, Chip, Eyebrow, Panel, ProgressBar, Script, Tag, TextButton } from "../components/ui";
+import { CheckRow, Chip, Eyebrow, Panel, ProgressBar, Script, Tag, TextButton } from "@/app/_kit/ui";
 
 export default function MeView({ s, onOpenTile }: { s: AppState; onOpenTile: (id: string) => void }) {
   const isClient = useIsClient();
@@ -27,23 +27,23 @@ export default function MeView({ s, onOpenTile }: { s: AppState; onOpenTile: (id
         Me, today
       </h2>
       <div className="grid gap-5 lg:grid-cols-[1.15fr_1fr]">
-        {/* Sticky lives on a wrapper: .unl-hero-card is position:relative for its gradient edge. */}
+        {/* Sticky lives on a wrapper: .mk-hero-card is position:relative for its gradient edge. */}
         <div className="lg:sticky lg:top-24 lg:self-start">
-          <div className="unl-hero-card flex min-h-[320px] flex-col justify-between gap-8 p-6 md:p-10 lg:min-h-[500px]">
+          <div className="mk-hero-card flex min-h-[320px] flex-col justify-between gap-8 p-6 md:p-10 lg:min-h-[500px]">
             <div className="flex flex-wrap items-center justify-between gap-3">
               <Tag accent>{isClient ? new Date().toLocaleDateString(undefined, { weekday: "long", month: "long", day: "numeric" }) : "Today"}</Tag>
               <TextButton onClick={() => setOffset(offset + 1)}>
                 <Shuffle size={14} strokeWidth={1.75} aria-hidden /> Another affirmation
               </TextButton>
             </div>
-            <blockquote className="unl-affirmation font-serif" aria-live="polite">
+            <blockquote className="mk-affirmation font-serif" aria-live="polite">
               &ldquo;{affirmation}&rdquo;
             </blockquote>
-            <div className="unl-field">
+            <div className="mk-field">
               <label htmlFor="iam">Who I am becoming</label>
               <input
                 id="iam"
-                className="unl-input unl-input-quiet"
+                className="mk-input mk-input-quiet"
                 value={s.iam}
                 maxLength={500}
                 onChange={(e) => update((st) => A.setIam(st, e.target.value))}
@@ -64,11 +64,11 @@ export default function MeView({ s, onOpenTile }: { s: AppState; onOpenTile: (id
 
           <div className="mt-9 flex items-baseline justify-between gap-3">
             <Script>Three things for me today</Script>
-            <span className="unl-count">{intentionsDone}/3</span>
+            <span className="mk-count">{intentionsDone}/3</span>
           </div>
           <ul className="mt-2">
             {day.int.map((t, i) => (
-              <li key={i} className={`unl-check ${day.id[i] ? "is-done" : ""}`}>
+              <li key={i} className={`mk-check ${day.id[i] ? "is-done" : ""}`}>
                 <input
                   type="checkbox"
                   aria-label={`Done: ${t || `intention ${i + 1}`}`}
@@ -80,7 +80,7 @@ export default function MeView({ s, onOpenTile }: { s: AppState; onOpenTile: (id
                   value={t}
                   maxLength={200}
                   onChange={(e) => update((st) => A.setIntention(st, key, i, e.target.value))}
-                  className="unl-input-bare min-w-0 flex-1"
+                  className="mk-input-bare min-w-0 flex-1"
                 />
               </li>
             ))}
@@ -89,7 +89,7 @@ export default function MeView({ s, onOpenTile }: { s: AppState; onOpenTile: (id
           <div className="mt-9 flex items-baseline justify-between gap-3">
             <Script>Body and soul</Script>
             {streak > 1 && (
-              <span className="unl-streak">
+              <span className="mk-streak">
                 <Flame size={14} strokeWidth={1.75} aria-hidden /> {streak}-day streak
               </span>
             )}
@@ -105,7 +105,7 @@ export default function MeView({ s, onOpenTile }: { s: AppState; onOpenTile: (id
             <div className="flex-1">
               <ProgressBar value={(day.h.length / HABITS.length) * 100} label="Habits done today" />
             </div>
-            <span className="unl-count">
+            <span className="mk-count">
               {day.h.length}/{HABITS.length}
             </span>
           </div>
@@ -115,11 +115,11 @@ export default function MeView({ s, onOpenTile }: { s: AppState; onOpenTile: (id
       <div className="mb-6 mt-16 flex flex-wrap items-end justify-between gap-4">
         <div>
           <Eyebrow>At a glance</Eyebrow>
-          <p className="unl-title font-display" role="presentation">
+          <p className="mk-title font-display" role="presentation">
             My 2027
           </p>
         </div>
-        <a href="#vision" className="btn-ghost unl-btn">
+        <a href="#vision" className="btn-ghost mk-btn">
           <span>Open my vision board</span>
           <ArrowRight size={16} strokeWidth={1.75} aria-hidden />
         </a>

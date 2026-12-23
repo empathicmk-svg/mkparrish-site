@@ -9,23 +9,21 @@ A private life planner at `mkparrish.com/unlimited`. It covers a daily check-in,
 ```
 page.tsx              Server entry: metadata, robots, manifest, theme colour
 UnlimitedApp.tsx      Client shell: header, section nav, focus management, error boundary, toasts
-unlimited.css         MK brand theme, all scoped under .unl (tokens and gradients documented at the top)
+unlimited.css         Styles only this app needs (the brand theme itself is ../_kit/kit.css)
 lib/
   schema.ts           Types, seed, sanitizer, schema versioning and migrations, backup format
-  store.ts            In-memory state with debounced persistence, save status, undo, cross-tab sync
+  store.ts            This app's configuration of the shared store (../_kit/persist.ts)
   actions.ts          Every state change as a pure function
   finance.ts          Car affordability maths
   dates.ts            Local-date keys and habit streaks
   content.ts          Static copy (affirmations, looks, stores, dates, weeks, apps)
   backup.ts           Backup file download and read
   image.ts            Photo resize to a small JPEG data URL
-  hooks.ts            useIsClient, useHash, usePrefersReducedMotion
-  icon-art.tsx        App icon artwork (rendered by icon.tsx, apple-icon.tsx and app-icon/[size])
-components/           UI building blocks, tiles, dialog, backup panel, status
+components/           Tiles and the tile dialog
 views/                One file per section
 app.webmanifest/      Install manifest scoped to /unlimited
-assets/               Bebas Neue (SIL OFL), used only to render icons at build time
 lib/__tests__/        Vitest unit tests
+../_kit/              Shared with /workday: design system, store engine, UI kit, status, backup panel, icons
 ../../e2e/            Playwright end-to-end and axe accessibility tests
 ```
 

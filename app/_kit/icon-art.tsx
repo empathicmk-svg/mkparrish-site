@@ -1,7 +1,7 @@
-// The app icon, drawn once and rendered at every size by next/og: the MK
+// App icons for the private apps, rendered at every size by next/og: the MK
 // signature gradient, full bleed (square, like the brand), with an obsidian
-// "MU" monogram in Bebas Neue. The font is vendored in ../assets (SIL OFL), so
-// icon builds never depend on the network.
+// two-letter monogram in Bebas Neue. The font is vendored in ./assets (SIL
+// OFL), so icon builds never depend on the network.
 
 import { readFile } from "node:fs/promises";
 import { join } from "node:path";
@@ -9,13 +9,13 @@ import { join } from "node:path";
 export const ICON_SIZES = [192, 512] as const;
 
 let font: Promise<Buffer> | null = null;
-const bebas = () => (font ??= readFile(join(process.cwd(), "app/unlimited/assets/BebasNeue-Regular.ttf")));
+const bebas = () => (font ??= readFile(join(process.cwd(), "app/_kit/assets/BebasNeue-Regular.ttf")));
 
 export async function iconOptions(px: number) {
   return { width: px, height: px, fonts: [{ name: "Bebas Neue", data: await bebas(), style: "normal" as const, weight: 400 as const }] };
 }
 
-export function IconArt({ size }: { size: number }) {
+export function IconArt({ size, monogram }: { size: number; monogram: string }) {
   return (
     <div
       style={{
@@ -33,7 +33,7 @@ export function IconArt({ size }: { size: number }) {
         paddingTop: size * 0.06, // Bebas sits high in its em box; this centres it optically.
       }}
     >
-      MU
+      {monogram}
     </div>
   );
 }
