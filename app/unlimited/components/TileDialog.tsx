@@ -6,7 +6,7 @@ import * as A from "../lib/actions";
 import { photoToDataUrl, ImageError } from "../lib/image";
 import type { Tile } from "../lib/schema";
 import { update } from "../lib/store";
-import { Button, Eyebrow, Field, Script, TextButton } from "./ui";
+import { Button, Eyebrow, Field, Script, TextButton } from "@/app/_kit/ui";
 
 /**
  * Edit one vision board tile in a native modal <dialog>: the browser handles
@@ -33,7 +33,7 @@ export default function TileDialog({ tile, onClose }: { tile: Tile; onClose: () 
   };
 
   return (
-    <dialog ref={attach} onClose={onClose} aria-labelledby="tile-dialog-title" className="unl-dialog">
+    <dialog ref={attach} onClose={onClose} aria-labelledby="tile-dialog-title" className="mk-dialog">
       <form
         className="p-6 md:p-8"
         onSubmit={(e) => {
@@ -50,7 +50,7 @@ export default function TileDialog({ tile, onClose }: { tile: Tile; onClose: () 
             {(id) => (
               <input
                 id={id}
-                className="unl-input"
+                className="mk-input"
                 value={draft.title}
                 maxLength={120}
                 required
@@ -59,13 +59,13 @@ export default function TileDialog({ tile, onClose }: { tile: Tile; onClose: () 
             )}
           </Field>
           <Field label="My very next step">
-            {(id) => <input id={id} className="unl-input" value={draft.step} maxLength={300} onChange={(e) => setDraft({ ...draft, step: e.target.value })} />}
+            {(id) => <input id={id} className="mk-input" value={draft.step} maxLength={300} onChange={(e) => setDraft({ ...draft, step: e.target.value })} />}
           </Field>
           <Field label="Why it matters to me">
             {(id) => (
               <textarea
                 id={id}
-                className="unl-input min-h-24"
+                className="mk-input min-h-24"
                 value={draft.why}
                 maxLength={2000}
                 onChange={(e) => setDraft({ ...draft, why: e.target.value })}
@@ -81,7 +81,7 @@ export default function TileDialog({ tile, onClose }: { tile: Tile; onClose: () 
                 max={100}
                 step={5}
                 value={draft.pct}
-                className="unl-range"
+                className="mk-range"
                 onChange={(e) => setDraft({ ...draft, pct: Number(e.target.value) })}
               />
             )}
@@ -90,7 +90,7 @@ export default function TileDialog({ tile, onClose }: { tile: Tile; onClose: () 
             label="My photo for this dream"
             hint={
               photoError ? (
-                <span role="alert" className="unl-error-text">
+                <span role="alert" className="mk-error-text">
                   {photoError}
                 </span>
               ) : (
@@ -100,7 +100,7 @@ export default function TileDialog({ tile, onClose }: { tile: Tile; onClose: () 
           >
             {(id) => (
               <div className="flex flex-wrap items-center gap-4">
-                <label htmlFor={id} className="unl-file-btn">
+                <label htmlFor={id} className="mk-file-btn">
                   <ImagePlus size={16} strokeWidth={1.75} aria-hidden />
                   {busy ? "Processing…" : draft.img ? "Change photo" : "Add a photo"}
                 </label>
@@ -131,7 +131,7 @@ export default function TileDialog({ tile, onClose }: { tile: Tile; onClose: () 
           </Field>
         </div>
         <div className="mt-8 flex flex-wrap items-center justify-between gap-3">
-          <TextButton onClick={remove} className="unl-danger">
+          <TextButton onClick={remove} className="mk-danger">
             <Trash2 size={15} strokeWidth={1.75} aria-hidden /> Remove
           </TextButton>
           <div className="flex gap-2">

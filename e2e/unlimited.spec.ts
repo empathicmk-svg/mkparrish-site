@@ -44,7 +44,7 @@ test("every section renders, without errors, overflow or serious accessibility i
     await expect(h2).toBeAttached();
     if (heading) await expect(h2).toHaveText(heading);
     expect(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth), `${hash} overflows`).toBe(true);
-    const axe = await new AxeBuilder({ page }).include(".unl").analyze();
+    const axe = await new AxeBuilder({ page }).include(".mk-app").analyze();
     const serious = axe.violations.filter((v) => v.impact === "serious" || v.impact === "critical");
     expect(serious.map((v) => `${hash}: ${v.id} (${v.nodes.length}) ${v.help}`)).toEqual([]);
   }

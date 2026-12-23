@@ -5,7 +5,7 @@ import * as A from "../lib/actions";
 import type { AppState } from "../lib/schema";
 import { update } from "../lib/store";
 import VisionTile from "../components/VisionTile";
-import { Button, SectionHeader } from "../components/ui";
+import { Button, SectionHeader } from "@/app/_kit/ui";
 
 export default function VisionView({ s, onOpenTile }: { s: AppState; onOpenTile: (id: string) => void }) {
   const average = s.tiles.length ? Math.round(s.tiles.reduce((n, t) => n + t.pct, 0) / s.tiles.length) : 0;

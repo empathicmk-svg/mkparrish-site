@@ -6,7 +6,7 @@ import { SEASONS } from "../lib/content";
 import { AFFORDABLE_SHARE, carAffordability, formatMoney, type CarInputs } from "../lib/finance";
 import type { AppState } from "../lib/schema";
 import { update } from "../lib/store";
-import { AddRow, CheckRow, Grid, Panel, ProgressBar, RemoveButton, Script, SectionHeader, Stat } from "../components/ui";
+import { AddRow, CheckRow, Grid, Panel, ProgressBar, RemoveButton, Script, SectionHeader, Stat } from "@/app/_kit/ui";
 
 function CarCalculator() {
   const [c, setC] = useState<CarInputs>({ price: 18000, down: 2000, apr: 8.5, months: 60, insurance: 150, takeHome: 3200 });
@@ -22,7 +22,7 @@ function CarCalculator() {
     <Panel>
       <Grid min={170}>
         {fields.map(([k, label, step]) => (
-          <div key={k} className="unl-field">
+          <div key={k} className="mk-field">
             <label htmlFor={`car-${k}`}>{label}</label>
             <input
               id={`car-${k}`}
@@ -30,15 +30,15 @@ function CarCalculator() {
               inputMode="decimal"
               min={0}
               step={step}
-              className="unl-input"
+              className="mk-input"
               value={Number.isFinite(c[k]) ? c[k] : ""}
               onChange={(e) => setC({ ...c, [k]: e.target.value === "" ? 0 : Number(e.target.value) })}
             />
           </div>
         ))}
-        <div className="unl-field">
+        <div className="mk-field">
           <label htmlFor="car-months">Loan length (months)</label>
-          <select id="car-months" className="unl-input" value={c.months} onChange={(e) => setC({ ...c, months: Number(e.target.value) })}>
+          <select id="car-months" className="mk-input" value={c.months} onChange={(e) => setC({ ...c, months: Number(e.target.value) })}>
             {[36, 48, 60, 72].map((n) => (
               <option key={n} value={n}>
                 {n}
@@ -47,13 +47,13 @@ function CarCalculator() {
           </select>
         </div>
       </Grid>
-      <div className="unl-rule my-8" aria-hidden />
+      <div className="mk-rule my-8" aria-hidden />
       <div className="flex flex-wrap items-end gap-x-12 gap-y-6" aria-live="polite">
         <Stat label="Monthly payment" value={formatMoney(r.payment)} />
         <Stat label="With insurance" value={formatMoney(r.monthlyTotal)} accent />
         <Stat label="Total interest" value={formatMoney(r.totalInterest)} />
         <div className="min-w-[240px] flex-1">
-          <div className="unl-body-sm mb-3">
+          <div className="mk-body-sm mb-3">
             {r.shareOfPay === null
               ? "Add your take-home pay to see if it fits."
               : `${r.shareOfPay.toFixed(1)}% of take-home. ${r.fits ? `Within the ${AFFORDABLE_SHARE}% guideline.` : `Above ${AFFORDABLE_SHARE}%: try a bigger down payment or a less expensive car.`}`}
@@ -61,7 +61,7 @@ function CarCalculator() {
           <ProgressBar value={((r.shareOfPay ?? 0) / (AFFORDABLE_SHARE * 2)) * 100} label="Share of take-home pay" tone={r.fits === false ? "warn" : "brand"} />
         </div>
       </div>
-      <p className="unl-hint mt-6">
+      <p className="mk-hint mt-6">
         Sample numbers. Compare at{" "}
         <a href="https://www.cargurus.com" target="_blank" rel="noopener noreferrer">
           CarGurus
@@ -92,8 +92,8 @@ export default function PlanView({ s }: { s: AppState }) {
       />
       <Panel tone="feature" className="mb-5">
         <div className="mb-4 flex flex-wrap items-baseline justify-between gap-4">
-          <span className="unl-stat font-display unl-gradient-text">{progress.pct}%</span>
-          <span className="unl-body-sm">
+          <span className="mk-stat font-display mk-gradient-text">{progress.pct}%</span>
+          <span className="mk-body-sm">
             {progress.done} of {progress.total} steps done for 2027
           </span>
         </div>
@@ -106,7 +106,7 @@ export default function PlanView({ s }: { s: AppState }) {
             <Panel key={season}>
               <div className="flex items-baseline justify-between gap-3">
                 <Script className="text-xl">{season}</Script>
-                <span className="unl-count">
+                <span className="mk-count">
                   {items.filter((p) => p.d).length}/{items.length}
                 </span>
               </div>
@@ -130,10 +130,10 @@ export default function PlanView({ s }: { s: AppState }) {
       <section className="mt-20" aria-labelledby="car-title">
         <header className="mb-8">
           <p className="eyebrow mb-3">Freedom</p>
-          <h2 id="car-title" className="unl-title font-display">
+          <h2 id="car-title" className="mk-title font-display">
             My car
           </h2>
-          <div className="unl-lede mt-4">
+          <div className="mk-lede mt-4">
             See what a car really costs each month before you shop. A common rule of thumb: keep the payment plus insurance under about 15% of take-home pay.
           </div>
         </header>

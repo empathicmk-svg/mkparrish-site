@@ -1,5 +1,5 @@
 import { APPS } from "../lib/content";
-import { Grid, LinkList, Panel, Script, SectionHeader } from "../components/ui";
+import { Grid, LinkList, Panel, Script, SectionHeader } from "@/app/_kit/ui";
 
 export default function AppsView() {
   return (

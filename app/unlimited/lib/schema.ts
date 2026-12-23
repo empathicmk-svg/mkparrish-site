@@ -15,7 +15,10 @@
 // MIGRATIONS that turns version N-1 data into version N, update the sanitizer,
 // and add a test in __tests__/schema.test.ts with a fixture of the old shape.
 
+import { BackupFormatError, FutureVersionError } from "@/app/_kit/codec";
 import { DATES, HABITS, WEEKS } from "./content";
+
+export { BackupFormatError, FutureVersionError };
 
 export const APP_ID = "me-unlimited";
 export const SCHEMA_VERSION = 2;
@@ -263,20 +266,6 @@ export function sanitizeState(input: unknown): AppState {
 // ─────────────────────────────────────────────────────────────────────────────
 // Versioning
 // ─────────────────────────────────────────────────────────────────────────────
-
-export class FutureVersionError extends Error {
-  constructor(readonly version: number) {
-    super(`Saved by a newer version of the app (schema v${version}).`);
-    this.name = "FutureVersionError";
-  }
-}
-
-export class BackupFormatError extends Error {
-  constructor(message = "That doesn't look like a backup from this app.") {
-    super(message);
-    this.name = "BackupFormatError";
-  }
-}
 
 /**
  * Steps that turn version N-1 data into version N, applied in order.

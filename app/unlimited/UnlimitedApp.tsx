@@ -1,15 +1,14 @@
 "use client";
 
 import { useEffect, useRef, useState, type ReactNode } from "react";
+import "@/app/_kit/kit.css";
 import "./unlimited.css";
 import * as A from "./lib/actions";
 import { downloadBackup } from "./lib/backup";
 import { TABS, type TabKey } from "./lib/content";
-import { useHash } from "./lib/hooks";
-import { getState, update, useAppState } from "./lib/store";
-import ErrorBoundary from "./components/ErrorBoundary";
-import SaveIndicator from "./components/SaveIndicator";
-import StatusToast from "./components/StatusToast";
+import { useHash } from "@/app/_kit/hooks";
+import { ErrorBoundary, SaveIndicator, StatusToast } from "@/app/_kit/status";
+import { getState, store, update, useAppState } from "./lib/store";
 import TileDialog from "./components/TileDialog";
 import AppsView from "./views/AppsView";
 import DatesView from "./views/DatesView";
@@ -40,7 +39,7 @@ export default function UnlimitedApp() {
     document.title = tab === "me" ? `${APP_TITLE} | MK Parrish` : `${label} · ${APP_TITLE}`;
     if (previous.current !== null && previous.current !== tab) {
       document.getElementById("section-title")?.focus({ preventScroll: true });
-      document.getElementById("unl-main")?.scrollIntoView({ block: "start" });
+      document.getElementById("mk-main")?.scrollIntoView({ block: "start" });
     }
     previous.current = tab;
   }, [tab, label]);
@@ -58,62 +57,64 @@ export default function UnlimitedApp() {
   };
 
   return (
-    <div className="unl">
+    <div className="mk-app">
       {/* The site layout already provides the page's <main>; this app's content area is a plain region inside it. */}
-      <a href="#unl-main" className="unl-skip">
+      <a href="#mk-main" className="mk-skip">
         Skip to content
       </a>
-      <div className="unl-aura" aria-hidden />
+      <div className="mk-aura" aria-hidden />
 
-      <header className="unl-container relative pb-10 pt-12 md:pb-14 md:pt-20">
+      <header className="mk-container relative pb-10 pt-12 md:pb-14 md:pt-20">
         <div className="flex flex-wrap items-end justify-between gap-10">
           <div className="min-w-0">
             <div className="mb-5 flex flex-wrap items-center gap-x-5 gap-y-2">
               <p className="eyebrow !mb-0">MK Parrish · 2027</p>
-              <SaveIndicator />
+              <SaveIndicator store={store} />
             </div>
-            <h1 className="unl-hero-title font-display">
-              Me, <span className="unl-gradient-text">Unlimited</span>
+            <h1 className="mk-hero-title font-display">
+              Me, <span className="mk-gradient-text">Unlimited</span>
             </h1>
-            <p className="unl-lede mt-6" style={{ maxWidth: "46ch" }}>
+            <p className="mk-lede mt-6" style={{ maxWidth: "46ch" }}>
               2027 is the year I finally live. I carry the love forward, leave the rest behind and choose myself every day.
             </p>
           </div>
-          <div className="unl-word w-full max-w-xs">
+          <div className="mk-word w-full max-w-xs">
             <label htmlFor="word">My word for 2027</label>
             <input
               id="word"
               value={s.word}
               maxLength={60}
               onChange={(e) => update((st) => A.setWord(st, e.target.value))}
-              className="unl-word-input font-display"
+              className="mk-word-input font-display"
             />
           </div>
         </div>
       </header>
 
-      <nav aria-label="Sections" className="unl-nav">
-        <div className="unl-container flex gap-1 overflow-x-auto [scrollbar-width:none]">
+      <nav aria-label="Sections" className="mk-nav">
+        <div className="mk-container flex gap-1 overflow-x-auto [scrollbar-width:none]">
           {TABS.map(([k, name]) => (
-            <a key={k} href={`#${k}`} aria-current={tab === k ? "page" : undefined} className={`unl-tab ${tab === k ? "is-on" : ""}`}>
+            <a key={k} href={`#${k}`} aria-current={tab === k ? "page" : undefined} className={`mk-tab ${tab === k ? "is-on" : ""}`}>
               {name}
             </a>
           ))}
         </div>
       </nav>
 
-      <div id="unl-main" className="unl-container relative scroll-mt-16 py-[clamp(2.5rem,6vw,5rem)]">
-        <ErrorBoundary resetKey={tab}>{views[tab]}</ErrorBoundary>
+      <div id="mk-main" className="mk-container relative scroll-mt-16 py-[clamp(2.5rem,6vw,5rem)]">
+        <ErrorBoundary resetKey={tab} store={store} rescueName="me-unlimited">
+          {views[tab]}
+        </ErrorBoundary>
       </div>
 
-      <footer className="unl-footer">
-        <div className="unl-container flex flex-wrap items-center justify-between gap-3 py-8">
+      <footer className="mk-footer">
+        <div className="mk-container flex flex-wrap items-center justify-between gap-3 py-8">
           <span className="font-display text-2xl tracking-[0.05em]">MK Parrish</span>
-          <span className="unl-body-sm">Private to this device. Every step counts, even the small ones.</span>
+          <span className="mk-body-sm">Private to this device. Every step counts, even the small ones.</span>
         </div>
       </footer>
 
-      <StatusToast onBackup={() => downloadBackup(getState())} />
+      <StatusToast store={store} onBackup={() => downloadBackup(getState())} />
       {tile && <TileDialog key={tile.id} tile={tile} onClose={() => setEditing(null)} />}
     </div>
   );

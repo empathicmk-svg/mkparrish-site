@@ -1,0 +1,809 @@
+/* ═══════════════════════════════════════════════════════════════════════════
+   MK tools kit: the design system shared by MK Parrish's private web apps
+   (/unlimited, /workday). Each app wraps its UI in <div class="mk-app"> and
+   imports this file before its own stylesheet.
+
+   Brand system (shared with globals.css):
+     Surfaces   void #080808 · obsidian #111 · carbon #1A1A1A · graphite #2C2C2C
+     Ink        white #FAFAF8 · pearl #F0F0EE · smoke #B0B0B0
+     Pinks      blush #FFE0EC · petal #FFB5D0 · rose #F58CAD · carmine #D94F7C · lipstick #B43259
+     Type       Bebas Neue (display, uppercase) · Playfair Display italic (editorial)
+                DM Sans (text) · JetBrains Mono (figures)
+     Shape      square corners, 1px hairlines, soft pink glow
+
+   Gradients are the only decoration, and there are four:
+     --mk-grad-signature  blush → petal → rose → carmine (buttons, fills, active states)
+     --mk-grad-text       the same ramp, tuned for type on black
+     --mk-grad-rule       a hairline that fades in and out (dividers, card tops)
+     --mk-grad-hero       obsidian with a petal glow and a lipstick undertone
+
+   Every value here is AA-checked against the surface it sits on; each app's
+   e2e suite runs axe on every section to keep it that way.
+
+   Why the scoping: globals.css is unlayered, so it beats Tailwind utilities.
+   Anything these apps need to differ from the site is restated under .mk-app.
+   ═══════════════════════════════════════════════════════════════════════════ */
+
+.mk-app {
+  --mk-void: #080808;
+  --mk-obsidian: #111111;
+  --mk-carbon: #1a1a1a;
+  --mk-graphite: #2c2c2c;
+  --mk-iron: #4a4a4a;
+
+  --mk-white: #fafaf8;
+  --mk-pearl: #f0f0ee;
+  --mk-smoke: #b0b0b0;
+  --mk-mute: #949494; /* 6.3:1 on obsidian, 5.9:1 on carbon */
+
+  --mk-blush: #ffe0ec;
+  --mk-petal: #ffb5d0;
+  --mk-rose: #f58cad;
+  --mk-carmine: #d94f7c;
+  --mk-lipstick: #b43259;
+
+  --mk-grad-signature: linear-gradient(135deg, var(--mk-blush) 0%, var(--mk-petal) 38%, var(--mk-rose) 70%, var(--mk-carmine) 100%);
+  --mk-grad-text: linear-gradient(100deg, var(--mk-blush) 0%, var(--mk-petal) 32%, var(--mk-rose) 64%, var(--mk-carmine) 100%);
+  --mk-grad-rule: linear-gradient(90deg, transparent, rgba(255, 181, 208, 0.55) 25%, rgba(217, 79, 124, 0.55) 75%, transparent);
+  --mk-grad-hero:
+    radial-gradient(110% 80% at 0% 0%, rgba(255, 181, 208, 0.2), transparent 55%),
+    radial-gradient(90% 90% at 100% 100%, rgba(180, 50, 89, 0.34), transparent 60%), linear-gradient(160deg, #1b1417 0%, #0e0c0d 100%);
+  --mk-grad-surface: linear-gradient(170deg, rgba(255, 181, 208, 0.05) 0%, rgba(255, 181, 208, 0) 40%), var(--mk-obsidian);
+
+  --mk-glow: 0 0 36px rgba(255, 181, 208, 0.22), 0 0 110px rgba(217, 79, 124, 0.14);
+  --mk-shadow: 0 18px 50px rgba(0, 0, 0, 0.55);
+  --mk-ease: cubic-bezier(0.16, 1, 0.3, 1);
+
+  position: relative;
+  min-height: 100vh;
+  overflow-x: clip;
+  background: var(--mk-void);
+  color: var(--mk-pearl);
+  font-family: var(--font-body);
+}
+
+.mk-container {
+  margin-inline: auto;
+  max-width: 1360px;
+  padding-inline: clamp(1.25rem, 5vw, 3rem);
+}
+
+/* Soft brand light behind the header */
+.mk-aura {
+  pointer-events: none;
+  position: absolute;
+  inset: 0 0 auto 0;
+  height: 90vh;
+  background:
+    radial-gradient(55% 60% at 12% 0%, rgba(255, 181, 208, 0.16), transparent 70%),
+    radial-gradient(45% 55% at 88% 8%, rgba(217, 79, 124, 0.16), transparent 70%),
+    radial-gradient(60% 40% at 50% 100%, rgba(180, 50, 89, 0.08), transparent 70%);
+}
+
+.mk-skip {
+  position: absolute;
+  left: 1rem;
+  top: -4rem;
+  z-index: 100;
+  padding: 0.75rem 1.25rem;
+  background: var(--mk-petal);
+  color: var(--mk-void);
+  font-weight: 700;
+}
+.mk-skip:focus {
+  top: 1rem;
+  color: var(--mk-void);
+}
+
+.mk-app :focus-visible {
+  outline: 2px solid var(--mk-petal);
+  outline-offset: 3px;
+}
+.mk-app ::selection {
+  background: var(--mk-petal);
+  color: var(--mk-void);
+}
+.mk-app p {
+  max-width: none;
+  color: inherit;
+  line-height: 1.65;
+}
+
+/* ── Type ─────────────────────────────────────────────────────────────────── */
+
+.mk-hero-title {
+  font-size: clamp(3.6rem, 11vw, 9.5rem);
+  line-height: 0.86;
+  letter-spacing: 0.01em;
+  color: var(--mk-white);
+}
+
+.mk-gradient-text {
+  background: var(--mk-grad-text);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  filter: drop-shadow(0 0 28px rgba(255, 181, 208, 0.22));
+}
+
+.mk-title {
+  font-size: clamp(2.6rem, 6vw, 4.75rem);
+  line-height: 0.92;
+  color: var(--mk-white);
+}
+.mk-title:focus {
+  outline: none;
+}
+
+.mk-card-title {
+  font-size: 2rem;
+  line-height: 0.95;
+  color: var(--mk-white);
+}
+
+.mk-script {
+  font-size: 1.5rem;
+  line-height: 1.2;
+  color: var(--mk-pearl);
+}
+
+.mk-lede {
+  max-width: 62ch;
+  font-size: clamp(1.02rem, 1.8vw, 1.2rem);
+  font-weight: 300;
+  line-height: 1.7;
+  color: var(--mk-smoke);
+}
+
+.mk-body {
+  font-size: 0.95rem;
+  line-height: 1.7;
+  color: var(--mk-smoke);
+}
+.mk-body-sm {
+  font-size: 0.875rem;
+  line-height: 1.6;
+  color: var(--mk-smoke);
+}
+.mk-hint {
+  font-size: 0.8rem;
+  line-height: 1.6;
+  color: var(--mk-mute);
+}
+.mk-error-text {
+  color: #ff9db8;
+}
+
+.mk-count,
+.mk-tile-pct {
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  letter-spacing: 0.08em;
+  color: var(--mk-mute);
+  font-variant-numeric: tabular-nums;
+}
+
+.mk-stat {
+  font-size: clamp(3rem, 6vw, 4.5rem);
+  line-height: 0.9;
+  color: var(--mk-white);
+  font-variant-numeric: tabular-nums;
+}
+
+.mk-rule {
+  height: 1px;
+  background: var(--mk-grad-rule);
+}
+
+/* ── Surfaces ─────────────────────────────────────────────────────────────── */
+
+.mk-panel {
+  position: relative;
+  background: var(--mk-grad-surface);
+  border: 1px solid var(--mk-graphite);
+  transition:
+    border-color 0.3s ease,
+    box-shadow 0.5s ease;
+}
+.mk-panel::before {
+  content: "";
+  position: absolute;
+  inset: -1px -1px auto -1px;
+  height: 1px;
+  background: var(--mk-grad-rule);
+  opacity: 0.55;
+}
+.mk-panel-feature {
+  background: radial-gradient(90% 120% at 100% 0%, rgba(217, 79, 124, 0.12), transparent 60%), var(--mk-grad-surface);
+  border-color: rgba(255, 181, 208, 0.22);
+}
+.mk-panel-feature::before {
+  opacity: 1;
+}
+.mk-panel.is-favorite {
+  border-color: rgba(255, 181, 208, 0.45);
+  box-shadow: var(--mk-glow);
+}
+
+.mk-hero-card {
+  position: relative;
+  background: var(--mk-grad-hero);
+  border: 1px solid rgba(255, 181, 208, 0.2);
+  box-shadow: var(--mk-shadow);
+}
+.mk-hero-card::before {
+  content: "";
+  position: absolute;
+  inset: -1px -1px auto -1px;
+  height: 2px;
+  background: var(--mk-grad-signature);
+}
+
+/* ── Rows and lists ───────────────────────────────────────────────────────── */
+
+.mk-row,
+.mk-check {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.75rem;
+  min-height: 48px;
+  padding-block: 0.5rem;
+  border-bottom: 1px solid var(--mk-graphite);
+  font-size: 0.95rem;
+  color: var(--mk-pearl);
+}
+.mk-row {
+  align-items: center;
+}
+.mk-check:has(.mk-input-bare) {
+  align-items: center;
+}
+.mk-check > input[type="checkbox"] {
+  margin-top: 0.2rem;
+}
+.mk-check:has(.mk-input-bare) > input[type="checkbox"] {
+  margin-top: 0;
+}
+.mk-row:last-child,
+.mk-check:last-child {
+  border-bottom: 0;
+}
+.mk-app label.mk-check {
+  margin: 0;
+  cursor: pointer;
+  font-size: 0.95rem;
+  font-weight: 400;
+  letter-spacing: 0;
+  text-transform: none;
+  color: var(--mk-pearl);
+}
+.mk-check.is-done,
+.mk-check.is-done .mk-input-bare,
+.mk-struck {
+  color: var(--mk-mute);
+  text-decoration: line-through;
+  text-decoration-color: rgba(255, 181, 208, 0.5);
+}
+
+.mk-links li {
+  border-bottom: 1px solid var(--mk-graphite);
+}
+.mk-links li:last-child {
+  border-bottom: 0;
+}
+.mk-links a {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 1rem;
+  min-height: 48px;
+  padding-block: 0.75rem;
+}
+.mk-links-name {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  font-weight: 600;
+  color: var(--mk-pearl);
+  transition: color 0.2s ease;
+}
+.mk-links-icon {
+  opacity: 0;
+  transform: translate(-2px, 2px);
+  transition:
+    opacity 0.2s,
+    transform 0.3s var(--mk-ease);
+}
+.mk-links a:hover .mk-links-name,
+.mk-links a:focus-visible .mk-links-name {
+  color: var(--mk-petal);
+}
+.mk-links a:hover .mk-links-icon {
+  opacity: 1;
+  transform: none;
+}
+.mk-links-note {
+  text-align: right;
+  font-size: 0.8rem;
+  color: var(--mk-mute);
+}
+
+.mk-entry {
+  padding-block: 1.1rem;
+  border-bottom: 1px solid var(--mk-graphite);
+}
+.mk-entry:last-child {
+  border-bottom: 0;
+}
+.mk-entry-date {
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--mk-pearl);
+}
+.mk-entry-prompt {
+  margin-top: 0.25rem;
+  font-size: 0.95rem;
+  font-style: italic;
+  color: var(--mk-mute);
+}
+.mk-entry-grateful {
+  font-size: 0.875rem;
+  color: var(--mk-petal);
+}
+
+.mk-streak,
+.mk-done-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  font-size: 0.68rem;
+  font-weight: 700;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--mk-petal);
+}
+
+/* ── Progress ─────────────────────────────────────────────────────────────── */
+
+.mk-bar {
+  height: 4px;
+  width: 100%;
+  background: var(--mk-graphite);
+  overflow: hidden;
+}
+.mk-bar-fill {
+  height: 100%;
+  background: var(--mk-grad-signature);
+  box-shadow: 0 0 12px rgba(255, 181, 208, 0.5);
+  transition: width 0.6s var(--mk-ease);
+}
+.mk-bar-fill.is-warn {
+  background: linear-gradient(90deg, var(--mk-rose), #ff8a65);
+  box-shadow: 0 0 12px rgba(255, 138, 101, 0.45);
+}
+
+/* ── Navigation ───────────────────────────────────────────────────────────── */
+
+.mk-nav {
+  position: sticky;
+  top: 0;
+  z-index: 40;
+  background: rgba(8, 8, 8, 0.82);
+  backdrop-filter: blur(16px) saturate(140%);
+  -webkit-backdrop-filter: blur(16px) saturate(140%);
+  border-block: 1px solid var(--mk-graphite);
+}
+.mk-tab {
+  position: relative;
+  display: flex;
+  flex: none;
+  align-items: center;
+  min-height: 52px;
+  padding-inline: 1rem;
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  white-space: nowrap;
+  color: var(--mk-smoke);
+  transition: color 0.2s ease;
+}
+.mk-tab::after {
+  content: "";
+  position: absolute;
+  inset: auto 1rem -1px 1rem;
+  height: 2px;
+  background: var(--mk-grad-signature);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 0.45s var(--mk-ease);
+}
+.mk-tab:hover {
+  color: var(--mk-white);
+}
+.mk-tab.is-on {
+  color: var(--mk-petal);
+}
+.mk-tab.is-on::after {
+  transform: scaleX(1);
+  box-shadow: 0 0 14px rgba(255, 181, 208, 0.6);
+}
+
+/* ── Controls ─────────────────────────────────────────────────────────────── */
+
+/* The site's .btn-primary / .btn-ghost, sized for an app instead of a hero. */
+.mk-app .mk-btn {
+  min-height: 46px;
+  padding: 0.75rem 1.6rem;
+  gap: 0.6rem;
+  font-size: 0.72rem;
+}
+.mk-app .mk-btn:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+  box-shadow: none;
+}
+.mk-app .btn-primary.mk-btn:disabled::before {
+  display: none;
+}
+.mk-app .btn-primary.mk-btn svg {
+  position: relative;
+  z-index: 1;
+}
+
+.mk-text-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  min-height: 44px;
+  padding: 0;
+  background: none;
+  border: 0;
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--mk-petal);
+  cursor: pointer;
+  transition: color 0.2s ease;
+}
+.mk-text-btn:hover {
+  color: var(--mk-blush);
+}
+.mk-text-btn.mk-danger {
+  color: var(--mk-mute);
+}
+.mk-text-btn.mk-danger:hover {
+  color: #ff9db8;
+}
+
+.mk-icon-btn {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  background: none;
+  border: 0;
+  color: var(--mk-mute);
+  cursor: pointer;
+  transition:
+    color 0.2s ease,
+    background 0.2s ease;
+}
+.mk-icon-btn:hover {
+  color: var(--mk-petal);
+  background: rgba(255, 181, 208, 0.06);
+}
+
+.mk-add-btn {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  width: 52px;
+  border: 1px solid rgba(255, 181, 208, 0.35);
+  background: rgba(255, 181, 208, 0.06);
+  color: var(--mk-petal);
+  cursor: pointer;
+  transition:
+    background 0.2s ease,
+    color 0.2s ease,
+    box-shadow 0.3s ease;
+}
+.mk-add-btn:hover {
+  background: var(--mk-grad-signature);
+  color: var(--mk-void);
+  box-shadow: var(--mk-glow);
+}
+
+.mk-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  min-height: 40px;
+  padding: 0 1rem;
+  border: 1px solid var(--mk-graphite);
+  background: transparent;
+  font-size: 0.68rem;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--mk-smoke);
+  cursor: pointer;
+  transition:
+    border-color 0.2s ease,
+    color 0.2s ease,
+    box-shadow 0.3s ease;
+}
+.mk-chip:hover {
+  border-color: var(--mk-petal);
+  color: var(--mk-white);
+}
+.mk-chip.is-on {
+  border-color: transparent;
+  background: var(--mk-grad-signature);
+  color: var(--mk-void);
+  box-shadow: 0 0 22px rgba(255, 181, 208, 0.28);
+}
+
+.mk-app .tag {
+  font-size: 0.62rem;
+}
+
+/* ── Fields ───────────────────────────────────────────────────────────────── */
+
+.mk-field label,
+.mk-word label {
+  color: var(--mk-smoke);
+}
+
+.mk-app .mk-input {
+  width: 100%;
+  padding: 0.85rem 1rem;
+  background: rgba(8, 8, 8, 0.6);
+  border: 1px solid var(--mk-graphite);
+  font-size: 1rem; /* 16px keeps iOS Safari from zooming on focus */
+  line-height: 1.5;
+  color: var(--mk-white);
+}
+.mk-app .mk-input:hover {
+  border-color: var(--mk-iron);
+}
+.mk-app .mk-input:focus {
+  border-color: var(--mk-petal);
+  box-shadow: 0 0 0 3px rgba(255, 181, 208, 0.12);
+}
+.mk-app .mk-input::placeholder {
+  color: #7d7d7d;
+  font-size: 0.95rem;
+  letter-spacing: 0;
+}
+.mk-app .mk-input-quiet {
+  background: rgba(8, 8, 8, 0.35);
+}
+.mk-app textarea.mk-input {
+  resize: vertical;
+}
+.mk-app select.mk-input {
+  appearance: auto;
+}
+
+.mk-app input.mk-input-bare {
+  width: auto;
+  padding: 0.35rem 0;
+  background: transparent;
+  border: 0;
+  border-bottom: 1px solid transparent;
+  box-shadow: none;
+  font-size: 1rem;
+  color: var(--mk-pearl);
+}
+.mk-app input.mk-input-bare:focus {
+  border-bottom-color: var(--mk-petal);
+  box-shadow: none;
+}
+
+.mk-app input[type="checkbox"] {
+  appearance: none;
+  display: inline-grid;
+  place-content: center;
+  flex: none;
+  width: 1.25rem;
+  height: 1.25rem;
+  margin: 0;
+  padding: 0;
+  border: 1px solid var(--mk-iron);
+  background: transparent;
+  cursor: pointer;
+  transition:
+    border-color 0.2s ease,
+    background 0.2s ease;
+}
+.mk-app input[type="checkbox"]::after {
+  content: "";
+  width: 0.7rem;
+  height: 0.4rem;
+  margin-top: -0.15rem;
+  border: solid var(--mk-void);
+  border-width: 0 0 2px 2px;
+  transform: rotate(-45deg) scale(0);
+  transition: transform 0.2s var(--mk-ease);
+}
+.mk-app input[type="checkbox"]:hover {
+  border-color: var(--mk-petal);
+}
+.mk-app input[type="checkbox"]:checked {
+  border-color: transparent;
+  background: var(--mk-grad-signature);
+}
+.mk-app input[type="checkbox"]:checked::after {
+  transform: rotate(-45deg) scale(1);
+}
+
+.mk-app input.mk-range {
+  width: 100%;
+  height: 28px;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  accent-color: var(--mk-petal);
+  box-shadow: none;
+}
+
+.mk-file-btn {
+  display: inline-flex !important;
+  align-items: center;
+  gap: 0.5rem;
+  min-height: 44px;
+  margin: 0 !important;
+  padding: 0 1.1rem;
+  border: 1px solid var(--mk-graphite);
+  color: var(--mk-pearl) !important;
+  cursor: pointer;
+  transition:
+    border-color 0.2s ease,
+    color 0.2s ease;
+}
+.mk-file-btn:hover {
+  border-color: var(--mk-petal);
+  color: var(--mk-petal) !important;
+}
+.mk-app input:focus-visible + .mk-file-btn,
+.mk-file-btn:has(+ input:focus-visible) {
+  outline: 2px solid var(--mk-petal);
+  outline-offset: 3px;
+}
+
+/* ── Status ───────────────────────────────────────────────────────────────── */
+
+.mk-save {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: 0.65rem;
+  font-weight: 600;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--mk-mute);
+}
+.mk-save-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50% !important;
+  background: var(--mk-petal);
+  box-shadow: 0 0 10px rgba(255, 181, 208, 0.8);
+}
+.mk-save.is-error {
+  color: #ff9db8;
+}
+.mk-save.is-error .mk-save-dot {
+  background: #ff6b8b;
+  box-shadow: 0 0 10px rgba(255, 107, 139, 0.8);
+}
+
+.mk-toasts {
+  position: fixed;
+  inset: auto 0 calc(env(safe-area-inset-bottom, 0px) + 5.5rem) 0;
+  z-index: 60;
+  display: grid;
+  justify-items: center;
+  gap: 0.5rem;
+  padding-inline: 1rem;
+  pointer-events: none;
+}
+@media (min-width: 768px) {
+  .mk-toasts {
+    bottom: 1.5rem;
+  }
+}
+.mk-toast {
+  pointer-events: auto;
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  width: min(560px, 100%);
+  padding: 0.5rem 0.5rem 0.5rem 1.1rem;
+  background: rgba(17, 17, 17, 0.96);
+  border: 1px solid rgba(255, 181, 208, 0.3);
+  box-shadow: var(--mk-shadow), var(--mk-glow);
+  font-size: 0.9rem;
+  color: var(--mk-pearl);
+  animation: mk-rise 0.4s var(--mk-ease);
+}
+.mk-toast.is-error {
+  border-color: rgba(255, 107, 139, 0.55);
+}
+.mk-toast-action {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  min-height: 40px;
+  padding: 0 0.9rem;
+  background: none;
+  border: 0;
+  font-size: 0.68rem;
+  font-weight: 700;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--mk-petal);
+  cursor: pointer;
+}
+.mk-toast-action:hover {
+  color: var(--mk-blush);
+}
+@keyframes mk-rise {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+}
+
+/* ── Dialog ───────────────────────────────────────────────────────────────── */
+
+.mk-dialog {
+  width: min(580px, 94vw);
+  max-height: 92vh;
+  margin: auto;
+  padding: 0;
+  overflow-y: auto;
+  background: var(--mk-grad-surface);
+  border: 1px solid rgba(255, 181, 208, 0.25);
+  box-shadow: var(--mk-shadow), var(--mk-glow);
+  color: var(--mk-pearl);
+}
+.mk-dialog::before {
+  content: "";
+  position: sticky;
+  top: 0;
+  display: block;
+  height: 2px;
+  background: var(--mk-grad-signature);
+}
+.mk-dialog::backdrop {
+  background: rgba(8, 8, 8, 0.75);
+  backdrop-filter: blur(6px);
+}
+
+.mk-footer {
+  position: relative;
+  border-top: 1px solid var(--mk-graphite);
+  color: var(--mk-pearl);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .mk-app *,
+  .mk-app *::before,
+  .mk-app *::after {
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+  }
+  .mk-tile:hover,
+  .mk-tile:hover > svg,
+  .mk-tile:hover > img {
+    transform: none;
+  }
+}

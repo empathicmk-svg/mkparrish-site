@@ -1,4 +1,4 @@
-import { ICON_SIZES } from "../lib/icon-art";
+import { ICON_SIZES } from "@/app/_kit/icon-art";
 
 // A manifest scoped to /unlimited, so "Add to Home Screen" installs this app
 // on its own (full screen, its own icon) instead of the whole website. The
